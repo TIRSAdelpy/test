@@ -402,7 +402,7 @@ header .head nav a{padding:8px 0;border:0;font-size:1rem}
 .pron-play svg{width:18px;height:18px;fill:#fff}.pron-play .i-pause,.pron-play.on .i-play{display:none}.pron-play.on .i-pause{display:block}
 .pron-play:focus-visible,.pron-ticks button:focus-visible,.pron-tabs button:focus-visible,.pron-dias li:focus-visible{outline:3px solid #f4a64a;outline-offset:2px}
 .pron-when{display:flex;justify-content:space-between;gap:10px;font-size:.92rem;font-weight:700;color:var(--ink);margin-bottom:6px}.pron-when span+span{color:#0b5f8a;text-align:right}
-.pron-ticks{display:grid;grid-template-columns:repeat(16,minmax(0,1fr));gap:3px;height:34px}
+.pron-ticks{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;height:34px}
 .pron-ticks button{all:unset;cursor:pointer;display:flex;align-items:flex-end;height:100%}
 .pron-ticks i{display:block;width:100%;border-radius:3px 3px 1px 1px;background:#bfd6e2;transition:background .2s,opacity .2s}
 .pron-ticks button.past i{background:#7fb6d3}.pron-ticks button.fuera i{opacity:.35}.pron-ticks button.now i{background:#f47230;box-shadow:0 0 0 2px #fde2d3;opacity:1}.pron-ticks button:hover i{background:#0b5f8a}
@@ -457,13 +457,37 @@ header .head nav a{padding:8px 0;border:0;font-size:1rem}
 .rainapp:has(.comparison-map[hidden]){grid-template-columns:1fr;gap:4px}
 .rainapp:has(.comparison-map[hidden]) .mapcol{grid-row:2}
 
-/* Diferentes grillas: comparar en paralelo, sin superposición. */
-.comparison-images.split{display:grid;grid-template-columns:1fr 1fr;gap:8px;aspect-ratio:auto;overflow:visible;background:transparent}
-.comparison-images.split img{position:relative;inset:auto;width:100%;height:auto;align-self:center;object-fit:contain;border-radius:8px}
-.comparison-images.split #rainMapPast{clip-path:none;grid-column:1;grid-row:1}
-.comparison-images.split #rainMapNow{grid-column:2;grid-row:1}
-.comparison-images.split .comparison-divider{display:none}
-.comparison-images.split .comparison-date{position:static;grid-row:2;text-align:center;background:none;color:var(--slate);padding:3px;font-size:.76rem}
-.comparison-images.split .comparison-date.left{grid-column:1}
-.comparison-images.split .comparison-date.right{grid-column:2}
-.comparison-label[hidden],#mapSlider[hidden]{display:none}
+/* Comparador deslizante con mapas alineados. */
+.swmap{aspect-ratio:900/902}
+.swmap img{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:fill;pointer-events:none}
+.swmap img.top{clip-path:inset(0 calc(100% - var(--p)) 0 0)}
+.swmap .pl{z-index:2}
+.swmap .swline{z-index:3}
+.swmap .swtag,.swmap .swhint{z-index:4}
+.swmap input{z-index:5}
+.swmap .swline.edge{opacity:0}
+@media(max-width:560px){.swtag{font-size:.77rem;padding:6px 7px}.swline span{width:44px;height:44px;margin:-22px}.swbtns button{font-size:.77rem;padding-inline:5px}.swmap .pl{font-size:.72rem}.swmap .pl.Pilar{font-size:.8rem}}
+@media(prefers-reduced-motion:reduce){.swmap:not(.used) .swline span:after{animation:none}}
+
+/* ===== Previsión arriba, evolución a todo el ancho ===== */
+.mainbody .panels{grid-template-columns:minmax(0,1fr)!important;gap:22px}
+.mainbody .forecast.fc-wide{border:1px solid var(--line);border-radius:19px;padding:24px 28px;background:var(--bg,#fff)}
+.fc-cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 clamp(20px,3vw,40px);align-items:start}
+.fc-col{min-width:0}
+.fc-col+.fc-col{border-left:1px solid var(--line);padding-left:clamp(20px,3vw,40px)}
+.fc-col .forecasthead h2{margin:0}
+.fc-col>#forecastIssue{margin-top:6px}
+.fc-sub{margin:0;font-size:1.18rem;line-height:1.25;color:var(--ink)}
+.forecast p.fc-subnote{margin-top:6px;font-size:.93rem;color:var(--slate)}
+.fc-col #fin-de-diciembre{margin-top:0}
+.fc-col>.link{display:inline-block;margin-top:10px}
+@media(max-width:980px){
+ .fc-cols{grid-template-columns:1fr 1fr}
+ .fc-col:nth-child(3){grid-column:1/-1;border-left:0;padding-left:0;border-top:1px solid var(--line);margin-top:20px;padding-top:16px}
+}
+@media(max-width:655px){
+ .mainbody .forecast.fc-wide{padding:20px 18px}
+ .fc-cols{grid-template-columns:1fr}
+ .fc-col+.fc-col{border-left:0;padding-left:0;border-top:1px solid var(--line);margin-top:20px;padding-top:16px}
+}
+.fc-col #fin-de-diciembre{border-top:0}

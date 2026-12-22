@@ -5,7 +5,7 @@ Página informativa del nivel del río Paraguay en el puerto de Pilar, previsió
 - Los niveles observados provienen de la Dirección de Meteorología e Hidrología (DMH), https://www.meteorologia.gov.py/
 - La previsión es experimental y orientativa. P10 y P90 se basan en errores históricos; P50 conserva la trayectoria central. No reemplaza los avisos oficiales de la DMH.
 - El archivo pluvial de 1981 a 2026 usa CHIRPS v3 (UCSB), con IMERG para el 1 al 20 de diciembre de 2026. El código está en `lluvia.js`, los mapas en `lluvia-datos.js` y cada crecida animada en `crecida-AAAA.js`.
-- La comparación de quincenas utiliza los promedios del archivo: 57,6 mm (1983), 43,1 mm (1992), 72,0 mm (2015) y 141,6 mm (2026). Los mapas históricos se generan desde GeoTIFF verificados, mientras que el de 2026 procede del archivo de lluvias. Véase LEEME_ACTUALIZACION.txt.
+- La comparación de quincenas utiliza los promedios del archivo: 57,6 mm (1983), 43,1 mm (1992), 72,0 mm (2015) y 141,6 mm (2026). Los mapas históricos se generan desde GeoTIFF verificados, mientras que el de 2026 procede del archivo de lluvias. Comparador deslizante con arrastre y barrido automático; los mapas se alinearon para visualización manteniendo las delimitaciones de origen. Véase LEEME_ACTUALIZACION.txt.
 - Los nombres del equipo se editan en `index.html`, en el bloque `AUTORES: NOMBRES`.
 - Sitio estático (HTML, CSS y JavaScript). No necesita servidor ni base de datos.
 

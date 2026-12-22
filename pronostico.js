@@ -142,9 +142,9 @@
  const btn = $('#pronPlay'), ticks = $('#pronTicks');
  const serieTab = () => tab === 'paraguay' && P.paraguay ? P.paraguay : P.cuenca;
  function dibujarTicks() {
-  const v = serieTab().diario, mx = Math.max(1, ...v.map(x => x || 0));
+  const N7 = RANGO[tab][1] + 1, v = serieTab().diario.slice(0, N7), mx = Math.max(1, ...v.map(x => x || 0));
   ticks.innerHTML = '';
-  P.dias.forEach((iso, i) => {
+  P.dias.slice(0, N7).forEach((iso, i) => {
    const b = document.createElement('button');
    b.type = 'button'; b.innerHTML = '<i></i>';
    b.setAttribute('aria-label', cap(fDia(iso)) + ' ' + fCorta(iso) + ': ' + mm(v[i]) + ' mm en promedio');

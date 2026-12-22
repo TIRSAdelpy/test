@@ -44,6 +44,19 @@
 <noscript><p>Consultá los niveles en la <a href="https://www.meteorologia.gov.py/nivel-rio/indexconvencional.php">página de la DMH</a>.</p></noscript>
 </section>
 <div class="panels">
+<section class="panel forecast fc-wide" id="prevision"><div class="fc-cols"><div class="fc-col"><div class="forecasthead"><h2 id="forecastTitle">Previsión del 23 al 25 dic</h2></div><p id="forecastIssue">Emisión experimental del 22 de diciembre. Niveles en metros en la escala de Pilar.</p><table class="preds percentile-table" id="forecastShort" aria-label="Percentiles de la previsión en metros"><thead><tr><th scope="col">Fecha</th><th scope="col">P10</th><th scope="col">P50</th><th scope="col">P90</th></tr></thead><tbody>
+<tr><th scope="row">23 dic</th><td>8,81</td><td class="p50">8,83</td><td>8,87</td></tr>
+<tr><th scope="row">24 dic</th><td>8,97</td><td class="p50">9,02</td><td>9,09</td></tr>
+<tr><th scope="row">25 dic</th><td>9,15</td><td class="p50">9,22</td><td>9,33</td></tr>
+</tbody></table><p class="hint">P50 es la estimación central. P10 y P90 muestran cómo variaron las estimaciones en la prueba histórica.</p></div><div class="fc-col"><h3 class="fc-sub" id="forecastLongTitle">Proyección exploratoria del 26 al 29 dic</h3><p class="fc-subnote">Exploratoria: la incertidumbre crece con los días.</p><table class="preds percentile-table" id="forecastLong" aria-label="Percentiles de la proyección exploratoria en metros"><thead><tr><th scope="col">Fecha</th><th scope="col">P10</th><th scope="col">P50</th><th scope="col">P90</th></tr></thead><tbody>
+<tr><th scope="row">26 dic</th><td>9,31</td><td class="p50">9,42</td><td>9,55</td></tr>
+<tr><th scope="row">27 dic</th><td>9,45</td><td class="p50">9,58</td><td>9,73</td></tr>
+<tr><th scope="row">28 dic</th><td>9,58</td><td class="p50">9,74</td><td>9,92</td></tr>
+<tr><th scope="row">29 dic</th><td>9,70</td><td class="p50">9,88</td><td>10,09</td></tr>
+</tbody></table><p id="forecastLongNote">Para el 28 y el 29, el ascenso de Alberdi queda fuera del rango del ajuste.</p></div><div class="fc-col"><details id="fin-de-diciembre"><summary>Escenarios del 30 y 31 dic · edición del 22</summary><div class="detailsbody"><table class="preds percentile-table" aria-label="Percentiles orientativos con CHIRPS3-GEFS en metros"><thead><tr><th scope="col">Fecha</th><th scope="col">P10</th><th scope="col">P50</th><th scope="col">P90</th></tr></thead><tbody>
+<tr><th scope="row">30 dic</th><td>9,75</td><td class="p50">9,95</td><td>10,15</td></tr>
+<tr><th scope="row">31 dic</th><td>9,76</td><td class="p50">10,00</td><td>10,22</td></tr>
+</tbody></table><p>Estos percentiles corresponden al escenario con CHIRPS3-GEFS. Con un escenario más lluvioso, la estimación central sube a <b>10,13 m</b> el 30 y a <b>10,23 m</b> el 31.</p><p><a href="#lluvia-prevista">Ver la lluvia prevista</a></p></div></details><p class="hint" id="archiveVerification">El 22 se observaron <b>8,65 m</b>. La emisión anterior estimó <b>8,68 m</b>.</p><a class="link" href="#confianza">Cómo se calcularon los percentiles</a></div></div></section>
 <section class="panel" id="evolucion">
 <div class="plothead"><h2>Evolución del nivel</h2><div class="tabs" aria-label="Período del gráfico" role="group"><button data-period="7" aria-pressed="true">7 días</button><button data-period="14" aria-pressed="false">14 días</button><button data-period="30" aria-pressed="false">30 días</button><button data-period="1" aria-pressed="false" title="Ampliar la previsión">Previsión</button></div></div>
 <div class="legend"><span>Observado</span><span>P50 · Estimación central</span><span class="percentile-legend">Franja P10–P90</span><label class="compare"><input type="checkbox" id="compare" checked><i></i>Crecida 1982–83</label></div>
@@ -53,27 +66,7 @@
 <noscript>El nivel pasó de 7,27 m el 15 de diciembre a 8,65 m el 22. Para ver la curva interactiva, activá JavaScript.</noscript>
 <div class="graphfoot"><span id="dates">16 al 29 de diciembre de 2026</span><button class="link" id="viewTable">Ver tabla</button></div><p class="vs" id="vs">El 22 de diciembre de 1982, Pilar marcaba <b>8,48 m</b> y el nivel bajaba. El mismo día de 2026 marcó <b>8,65 m</b> y seguía subiendo.</p>
 </section>
-<section class="panel forecast" id="prevision">
-<div class="forecasthead"><h2 id="forecastTitle">Previsión del 23 al 25 dic</h2></div>
-<p id="forecastIssue">Emisión experimental del 22 de diciembre. Niveles en metros en la escala de Pilar.</p>
-<table class="preds percentile-table" id="forecastShort" aria-label="Percentiles de la previsión en metros"><thead><tr><th scope="col">Fecha</th><th scope="col">P10</th><th scope="col">P50</th><th scope="col">P90</th></tr></thead><tbody>
-<tr><th scope="row">23 dic</th><td>8,81</td><td class="p50">8,83</td><td>8,87</td></tr>
-<tr><th scope="row">24 dic</th><td>8,97</td><td class="p50">9,02</td><td>9,09</td></tr>
-<tr><th scope="row">25 dic</th><td>9,15</td><td class="p50">9,22</td><td>9,33</td></tr>
-</tbody></table>
-<p class="hint">P50 es la estimación central. P10 y P90 muestran cómo variaron las estimaciones en la prueba histórica.</p>
-<details open><summary id="forecastLongTitle">Proyección exploratoria del 26 al 29 dic</summary><div class="detailsbody"><table class="preds percentile-table" id="forecastLong" aria-label="Percentiles de la proyección exploratoria en metros"><thead><tr><th scope="col">Fecha</th><th scope="col">P10</th><th scope="col">P50</th><th scope="col">P90</th></tr></thead><tbody>
-<tr><th scope="row">26 dic</th><td>9,31</td><td class="p50">9,42</td><td>9,55</td></tr>
-<tr><th scope="row">27 dic</th><td>9,45</td><td class="p50">9,58</td><td>9,73</td></tr>
-<tr><th scope="row">28 dic</th><td>9,58</td><td class="p50">9,74</td><td>9,92</td></tr>
-<tr><th scope="row">29 dic</th><td>9,70</td><td class="p50">9,88</td><td>10,09</td></tr>
-</tbody></table><p id="forecastLongNote">Para el 28 y el 29, el ascenso de Alberdi queda fuera del rango del ajuste.</p></div></details>
-<details id="fin-de-diciembre"><summary>Escenarios del 30 y 31 dic · edición del 22</summary><div class="detailsbody"><table class="preds percentile-table" aria-label="Percentiles orientativos con CHIRPS3-GEFS en metros"><thead><tr><th scope="col">Fecha</th><th scope="col">P10</th><th scope="col">P50</th><th scope="col">P90</th></tr></thead><tbody>
-<tr><th scope="row">30 dic</th><td>9,75</td><td class="p50">9,95</td><td>10,15</td></tr>
-<tr><th scope="row">31 dic</th><td>9,76</td><td class="p50">10,00</td><td>10,22</td></tr>
-</tbody></table><p>Estos percentiles corresponden al escenario con CHIRPS3-GEFS. Con un escenario más lluvioso, la estimación central sube a <b>10,13 m</b> el 30 y a <b>10,23 m</b> el 31.</p><p><a href="#lluvia-prevista">Ver la lluvia prevista</a></p></div></details>
-<p class="hint" id="archiveVerification">El 22 se observaron <b>8,65 m</b>. La emisión anterior estimó <b>8,68 m</b>.</p>
-<a class="link" href="#confianza">Cómo se calcularon los percentiles</a></section>
+
 </div>
 <div class="publicnote"><svg class="ico"><use href="#info"/></svg><div>Estas estimaciones no son alertas oficiales. Para tomar decisiones de seguridad, consultá los <a href="https://www.meteorologia.gov.py/">avisos de la DMH</a> y seguí las indicaciones de las autoridades locales.</div></div>
 <section class="pron2 is-loading" id="pron" aria-labelledby="pronTitle">
@@ -117,7 +110,7 @@
 <g class="rnames"><text x="368" y="190">Río Paraguay</text><text transform="translate(176 206) rotate(33)">Río Pilcomayo</text><text transform="translate(384 340) rotate(20)">Río Tebicuary</text><text x="420" y="448">Río Paraná</text></g>
 <g class="flowText"><text x="342" y="262">Asunción</text><text x="290" y="333" text-anchor="end">Alberdi</text><text x="363" y="324" text-anchor="middle">Villa Florida</text><text x="276" y="381" text-anchor="end" class="pname">Pilar</text><text x="283" y="441">Paso de Patria</text><text x="354" y="140" class="minor">Concepción</text></g>
 <g class="pins"><circle cx="331" cy="265" r="5"/><circle cx="300" cy="328" r="5"/><circle cx="363" cy="341" r="5"/><circle cx="272" cy="406" r="5"/><circle class="minorpin" cx="344" cy="136" r="3.5"/><circle cx="289" cy="374" r="11" stroke="none" fill="#ffdb92"/><circle cx="289" cy="374" r="6.5" fill="#9c4903"/></g></svg>
-<div class="caption">Esquema simplificado sobre el contorno de Paraguay. Los trazos de los ríos son aproximados.</div></div>
+</div>
 <div class="causes">
 <article class="cpy"><h3>Río Paraguay</h3><p>Trae el agua del Pantanal y del norte del país. Asunción y Alberdi están aguas arriba de Pilar: sus lecturas ayudan a seguir el avance de una crecida.</p></article>
 <article class="cpil"><h3>Río Pilcomayo</h3><p>Baja desde Bolivia, marca el límite con Argentina y desemboca en el Paraguay junto a Asunción. Gran parte de su agua se pierde en bañados y esteros del Chaco, por eso su aporte directo suele ser menor que el del Paraguay. Las estimaciones de esta página no usan lecturas del Pilcomayo.</p></article>
@@ -138,8 +131,15 @@
 <h3 class="rain-compare-title">Lluvia durante las crecidas</h3><p>Elegí una crecida para comparar su precipitación acumulada con el 1–15 de diciembre de 2026. <a href="#anios">Ver la animación de 1983 y el archivo anual</a>.</p>
 <div class="rainapp">
 <div class="mapcol"><div class="comparison-map" id="comparisonMap" hidden>
-<div class="comparison-images" id="comparisonImages"><img id="rainMapNow" alt="Mapa de precipitación del 1 al 15 de diciembre de 2026"><img id="rainMapPast" alt="Mapa de precipitación histórica"><span class="comparison-divider" aria-hidden="true"></span><span class="comparison-date left" id="comparisonPastDate"></span><span class="comparison-date right">1–15 dic 2026</span></div>
-<label class="comparison-label" for="mapSlider">Deslizá para comparar los mapas</label><input type="range" id="mapSlider" min="0" max="100" value="50" aria-label="Comparar mapas históricos y 2026">
+<div class="swmap" id="comparisonImages">
+<img id="rainMapNow" alt="Mapa de precipitación del 1 al 15 de diciembre de 2026">
+<img class="top" id="rainMapPast" alt="Mapa de precipitación histórica">
+<div class="swline" aria-hidden="true"><span><svg viewBox="0 0 24 24"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></span></div>
+<span class="swtag l" id="comparisonPastDate"></span><span class="swtag r" id="comparisonNowDate">1–15 dic 2026</span>
+<span class="swhint">Arrastrá para comparar</span>
+<input type="range" id="mapSlider" min="0" max="100" value="50" aria-label="Comparar mapas: a la izquierda la crecida histórica, a la derecha 2026">
+</div>
+<div class="swbtns"><button type="button" id="mapPastOnly">Solo 1982–83</button><button type="button" class="pp" id="mapPlay" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg><span>Barrido automático</span></button><button type="button" id="mapNowOnly">Solo 2026</button></div>
 <div class="rainlegend" data-legend role="img" aria-label="Escala de colores: de 0 a 450 milímetros acumulados en 15 días"></div>
 </div><p class="mapnote" id="mapNote"></p></div>
 <div class="rainside">
@@ -157,7 +157,7 @@
 <div><h3>La fecha elegida importa</h3><p>La crecida de 2015–16 recibió más lluvia después de esa quincena. En los 15 días previos a su pico en Pilar, del 26 de diciembre al 9 de enero, cayeron <b id="rainBeforePeak">124,6 mm</b>, según el archivo diario.</p></div>
 <div><h3>Un evento en curso</h3><p>Las crecidas de 1983, 1992 y 2015–16 ya terminaron. La de 2026–27 sigue: esta comparación corresponde al 1–15 de diciembre. La animación histórica muestra estimaciones hasta el 20 de diciembre.</p></div>
 </div>
-<details><summary>Fuentes de la comparación</summary><div class="detailsbody"><p>Los promedios provienen del archivo diario de la cuenca hasta Pilar: CHIRPS v3 para las quincenas históricas e IMERG para diciembre de 2026. Las quincenas de 1983 y 1992 son del 11 al 25 de mayo, la de 2015 del 11 al 25 de diciembre y la de 2026 del 1 al 15 de diciembre. No todas terminan justo antes del pico del río. Son estimaciones de productos satelitales distintos. Los mapas de 1983, 1992 y 2015 proceden de los rásteres originales; el de 2026 proviene del archivo de lluvias.</p><p>Más lluvia en 15 días no implica por sí sola una crecida mayor. El nivel en Pilar también depende del agua almacenada en la cuenca, del Pantanal y del río Paraná.</p><a href="https://www.chc.ucsb.edu/data/chirps3">CHIRPS v3</a> · <a href="https://gpm.nasa.gov/data/imerg">IMERG</a></div></details>
+<details><summary>Fuentes de la comparación</summary><div class="detailsbody"><p>Los promedios provienen del archivo diario de la cuenca hasta Pilar: CHIRPS v3 para las quincenas históricas e IMERG para diciembre de 2026. Las quincenas de 1983 y 1992 son del 11 al 25 de mayo, la de 2015 del 11 al 25 de diciembre y la de 2026 del 1 al 15 de diciembre. No todas terminan justo antes del pico del río. Son estimaciones de productos satelitales distintos. Los mapas de 1983, 1992 y 2015 proceden de los rásteres originales; el de 2026 proviene del archivo de lluvias. Los mapas se presentan en una misma vista para comparar su distribución; los límites originales presentan pequeñas diferencias. Los acumulados corresponden al archivo diario y no se recalculan a partir de los mapas.</p><p>Más lluvia en 15 días no implica por sí sola una crecida mayor. El nivel en Pilar también depende del agua almacenada en la cuenca, del Pantanal y del río Paraná.</p><a href="https://www.chc.ucsb.edu/data/chirps3">CHIRPS v3</a> · <a href="https://gpm.nasa.gov/data/imerg">IMERG</a></div></details>
 </section>
 <section class="rain years" id="anios" aria-labelledby="yearsTitle"><span class="kicker">Archivo diario · CHIRPS v3 e IMERG</span><h2 id="yearsTitle">La lluvia en la cuenca, de 1981 a 2026</h2>
 <p>La crecida de 1983 abre en el <b>29 de mayo</b>, cuando Pilar alcanzó <b>10,05 m</b>. Deslizá el control para recorrer el año y ver la lluvia acumulada en los 15 días previos a cada fecha.</p>

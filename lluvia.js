@@ -42,17 +42,36 @@ if(Q){
  const now=v[2026], mx=Math.max(...Object.values(v).filter(Number.isFinite),1);
  let year='1983';
  const maps=window.MAPAS_QUINCENAS||{}, panel=$('#comparisonMap'), note=$('#mapNote'), images=$('#comparisonImages'), slider=$('#mapSlider');
- const updateSlider=()=>images.style.setProperty('--p',slider.value+'%');
- slider.addEventListener('input',updateSlider);updateSlider();
+ const playBtn=$('#mapPlay'),line=$('.swline',images),pastTag=$('#comparisonPastDate'),nowTag=$('#comparisonNowDate');
+ const pts=window.PUNTOS_COMPARADOR||{};
+ images.insertAdjacentHTML('beforeend',Object.entries(PL).filter(([k])=>pts[k]).map(([k,[n,a]])=>`<span class="pl ${a} ${k}" style="left:${pts[k][0]}%;top:${pts[k][1]}%">${a==='r'?'<i></i>':''}<b>${n}</b></span>`).join(''));
+ let pos=50,raf=0,playing=false,drag=false;
+ const set=p=>{pos=Math.max(0,Math.min(100,p));images.style.setProperty('--p',pos+'%');slider.value=pos;
+  pastTag.style.opacity=pos<14?0:1;nowTag.style.opacity=pos>86?0:1;line.classList.toggle('edge',pos<1||pos>99);
+  slider.setAttribute('aria-valuetext',Math.round(pos)+'% mapa histórico, '+Math.round(100-pos)+'% mapa 2026');};
+ const stop=()=>{cancelAnimationFrame(raf);playing=false;playBtn.classList.remove('on');playBtn.setAttribute('aria-pressed','false');$('span',playBtn).textContent='Barrido automático'};
+ const go=(to,ms=650,then)=>{const f=pos,t0=performance.now();if(calm){set(to);return}
+  const st=t=>{const u=Math.min(1,Math.max(0,(t-t0)/ms)),e=u<.5?2*u*u:1-(2-2*u)**2/2;set(f+(to-f)*e);u<1?raf=requestAnimationFrame(st):then&&then()};raf=requestAnimationFrame(st)};
+ const loop=to=>go(to,2600,()=>playing&&loop(to>50?6:94));
+ const used=()=>images.classList.add('used');
+ const at=e=>{const r=images.getBoundingClientRect();set((e.clientX-r.left)/r.width*100)};
+ images.addEventListener('pointerdown',e=>{if(e.button)return;stop();used();drag=true;images.setPointerCapture(e.pointerId);at(e)});
+ images.addEventListener('pointermove',e=>{if(drag)at(e)});
+ ['pointerup','pointercancel','lostpointercapture'].forEach(n=>images.addEventListener(n,()=>drag=false));
+ slider.addEventListener('input',()=>{stop();used();set(+slider.value)});
+ $('#mapPastOnly').addEventListener('click',()=>{stop();used();go(100)});
+ $('#mapNowOnly').addEventListener('click',()=>{stop();used();go(0)});
+ playBtn.addEventListener('click',()=>{const was=playing;stop();used();if(was)return;if(calm){set(pos>50?10:90);return}
+  playing=true;playBtn.classList.add('on');playBtn.setAttribute('aria-pressed','true');$('span',playBtn).textContent='Detener';loop(94)});
+ seen(images,()=>{if(!calm&&!images.classList.contains('used'))go(82,900,()=>go(20,1300,()=>go(50,800)))});
  const renderMap=()=>{
   const a=maps[year],b=maps[2026];
-  if(!a||!b){panel.hidden=true;note.textContent='El archivo diario dispone del acumulado de esta quincena. Consultá los mapas disponibles en Archivo de lluvias.';return;}
-  const split=(a.grid||'archivo')!==(b.grid||'archivo');
-  images.classList.toggle('split',split);slider.hidden=split;$('.comparison-label').hidden=split;
+  stop();
+  if(!a||!b){panel.hidden=true;note.textContent='El archivo diario dispone del acumulado de esta quincena. Consultá los mapas disponibles en Archivo de lluvias.';return}
   panel.hidden=false;$('#rainMapPast').src=a.src;$('#rainMapNow').src=b.src;
   $('#rainMapPast').alt='Distribución de lluvia acumulada: '+Y[year][1];
-  $('#comparisonPastDate').textContent=Y[year][1];slider.value=50;updateSlider();
-  note.textContent=a.source===b.source?a.source:a.source+' · '+b.source;
+  pastTag.textContent=Y[year][1];$('#mapPastOnly').textContent='Solo '+Y[year][0];set(50);
+  note.textContent=a.source+' '+b.source+' Límites de origen ligeramente distintos.';
  };
  const row=()=>{
   $('#zoneText').textContent='Promedio ponderado por superficie de la cuenca hasta Pilar · 15 días.';
