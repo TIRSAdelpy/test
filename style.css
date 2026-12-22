@@ -518,7 +518,6 @@ header .head nav a{padding:8px 0;border:0;font-size:1rem}
 }
 @media(max-width:655px){
  .mainbody .forecast.fcv{padding:20px 16px 16px}
- .fcv-table col.c-f{width:62px}.fcv-table col.c-p{width:46px}
  .fcv-table .fcv-rh,.fcv-table td.fcv-bar{padding-left:10px}
  .fcv-rh span{display:none}
  .fcv-key{gap:12px;font-size:.8rem}
@@ -527,4 +526,110 @@ header .head nav a{padding:8px 0;border:0;font-size:1rem}
  .fcv-table col.c-r{width:0}
  .fcv-table .fcv-rh,.fcv-table td.fcv-bar,.fcv-table tr.fcv-axis{display:none}
  .fcv-key li:last-child{display:none}
+}
+
+/* ===================================================================
+   Estructura en dos pestañas · encabezado fijo · cierre
+   =================================================================== */
+html{scroll-padding-top:calc(var(--hh,90px) + 10px)}
+.vista[hidden]{display:none!important}
+
+/* Encabezado fijo */
+header.sitehead{position:sticky;top:0;z-index:60;background:#ffffffee;-webkit-backdrop-filter:saturate(1.4) blur(10px);backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--line);box-shadow:0 6px 18px #0f2d420d}
+.sitehead .head{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:20px;height:78px}
+.sitehead .head{padding:0}
+.sitehead .brand{grid-column:1;grid-row:1;justify-self:start;justify-content:flex-start;margin:0;gap:14px}
+.sitehead .maintabs{grid-column:2;grid-row:1}
+.sitehead .tools{grid-column:3;grid-row:1}
+.sitehead .brand #cpi{width:50px}
+.sitehead .ctcbox{width:94px;height:36px}
+.sitehead .brand #ctc{width:116px;height:116px}
+.sitehead .brand #logo{width:124px;margin-left:-6px}
+.sitehead .tools{justify-self:end;display:flex!important}
+.maintabs{display:flex;gap:4px;padding:4px;border-radius:15px;background:#eaf1f5;border:1px solid #d8e5ec}
+.maintab{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:9px;padding:11px 22px;border-radius:11px;font-weight:700;font-size:1rem;line-height:1.1;color:#244a62;white-space:nowrap;transition:background .15s,color .15s}
+.maintab:hover{background:#fff;color:var(--blue)}
+.maintab[aria-selected="true"]{background:var(--blue);color:#fff;box-shadow:0 3px 10px #00689040}
+.maintab .ico{width:21px;height:21px;margin:0;color:currentColor;stroke-width:2}
+.maintab:focus-visible{outline:3px solid #f4a64a;outline-offset:2px}
+
+/* Separación al empezar la pestaña de lluvias */
+#vista-lluvia .mainbody{padding-top:30px}
+#vista-lluvia .pron2{margin-top:0}
+
+/* Previsión: unidad en metros y P50 destacado */
+.fcv-table td:not(.fcv-bar)::after{content:"\00a0m";font-size:.78em;font-weight:400;color:var(--slate)}
+.fcv-table col.c-p{width:86px}
+.fcv-table td.p50{font-size:1.16rem;font-weight:800;color:#b2530a}
+.fcv-table td.p50::after{color:#b2530a}
+
+/* La lluvia acumulada como sección propia */
+.daily-rain.solo{margin:40px 0 0;padding:28px 30px;border-radius:19px;background:#fff}
+.daily-rain.solo h2{margin-top:8px;font-size:clamp(1.5rem,2.3vw,2rem)}
+.daily-rain.solo .kicker{display:block}
+
+/* ---------- Cierre: fuentes, autores y pie (fijo al final, otro color) ---------- */
+.cierre{margin-top:60px;background:#0f2d42;color:#cfdde6}
+.cierre .methods{margin:0;padding:46px 0 18px;background:transparent;border:0;border-radius:0;color:inherit}
+.cierre .methods h2{color:#fff}
+.cierre .kicker{color:#86d0ea}
+.cierre p,.cierre .detailsbody p{color:#c6d6e0}
+.cierre strong,.cierre b{color:#fff}
+.cierre a{color:#9fdcf2}
+.cierre a:hover{color:#fff}
+.cierre details{border-top-color:#ffffff24}
+.cierre summary{color:#fff}
+.cierre summary:hover{color:#9fdcf2}
+.cierre summary:after{border-color:#9fdcf2}
+.cierre .resources a{color:#9fdcf2}
+.cierre .team{background:transparent;padding:20px 0 18px;border-top:1px solid #ffffff24}
+.cierre .team .wrap{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 18px}
+.cierre .team h2{margin:0;font-size:.78rem;text-transform:uppercase;letter-spacing:.1em;color:#86d0ea}
+.cierre .team ul{display:flex;flex-wrap:wrap;margin:0;padding:0;gap:4px 0}
+.cierre .team li{font-size:.84rem;font-weight:600;color:#e5eef3;white-space:nowrap}
+.cierre .team li:not(:last-child)::after{content:"·";margin:0 10px;color:#5f8ba3;font-weight:400}
+.cierre footer{display:block;padding:16px 0 26px;border-top:1px solid #ffffff24;color:#9db5c4}
+.cierre .foot{font-size:.85rem}
+.cierre .foot span{color:#9db5c4}
+@media print{.cierre{background:#fff;color:#000}.sitehead{position:static}.vista[hidden]{display:block!important}}
+
+/* ---------- Tablet ---------- */
+@media(max-width:1020px){
+ .maintab{padding:10px 15px;font-size:.95rem}
+}
+/* ---------- Tablet y celular: dos filas (logos + compartir / pestañas) ---------- */
+@media(max-width:1020px){
+ .sitehead .head{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"brand tools" "tabs tabs";height:auto;gap:8px 10px;padding:8px 0 10px}
+ .sitehead .brand{grid-area:brand}
+ .sitehead .tools{grid-area:tools}
+ .sitehead .maintabs{grid-area:tabs}
+ .maintab{flex:1 1 0;padding:10px 8px;font-size:.93rem;gap:7px}
+ .maintab .ico{width:19px;height:19px}
+ .sitehead .brand{gap:10px}
+ .sitehead .brand #cpi{width:38px}
+ .sitehead .ctcbox{width:74px;height:32px}
+ .sitehead .brand #ctc{width:84px;height:84px}
+ .sitehead .brand #logo{width:92px;margin-left:-4px}
+}
+@media(max-width:520px){
+ .sitehead .head .action{font-size:0;gap:0;padding:0;width:40px;min-height:38px}
+ .sitehead .head .action .ico{margin:0;width:20px;height:20px}
+ .maintab{font-size:.9rem;padding:10px 6px}
+ #vista-lluvia .mainbody{padding-top:20px}
+ .daily-rain.solo{padding:18px 14px}
+ .fcv-table col.c-f{width:62px}
+ .fcv-table col.c-p{width:auto}
+ .fcv-table td.p50{font-size:1.06rem}
+ .fcv-table :is(th,td){padding-left:4px;padding-right:4px}
+ .cierre{margin-top:40px}
+ .cierre .methods{padding:32px 0 12px}
+ .cierre .team li{font-size:.8rem}
+ .cierre .team li:not(:last-child)::after{margin:0 7px}
+}
+@media(max-width:360px){
+ .maintab .ico{display:none}
+ .sitehead .brand #logo{width:80px}
+}
+@media(max-width:1020px) and (min-width:521px){
+ .maintabs{max-width:560px;justify-self:center;width:100%}
 }

@@ -8,6 +8,10 @@ Página informativa del nivel del río Paraguay en el puerto de Pilar, previsió
 - La comparación de quincenas utiliza los promedios del archivo: 57,6 mm (1983), 43,1 mm (1992), 72,0 mm (2015) y 141,6 mm (2026). Los mapas históricos se generan desde GeoTIFF verificados, mientras que el de 2026 procede del archivo de lluvias. Comparador deslizante con arrastre y barrido automático; los mapas se alinearon para visualización manteniendo las delimitaciones de origen. Véase LEEME_ACTUALIZACION.txt.
 - Los nombres del equipo se editan en `index.html`, en el bloque `AUTORES: NOMBRES`.
 - Sitio estático (HTML, CSS y JavaScript). No necesita servidor ni base de datos.
+- La página tiene un encabezado fijo con dos pestañas (`vistas.js`):
+  - **Nivel del río**: nivel actual, niveles medidos (DMH), evolución del nivel, previsión (`prevision.js`), qué mide la escala, qué influye en Pilar y la crecida de 1983.
+  - **Pronóstico de lluvias** (enlace directo: `#lluvias`): mapa animado CHIRPS-GEFS (`pronostico.js`), la lluvia de diciembre, la lluvia en la cuenca de 1981 a 2026 y la lluvia acumulada día por día (`lluvia.js`).
+  - Fuentes, autores y pie quedan siempre al final, en ambas pestañas.
 
 ## Lo que se actualiza solo (GitHub Actions)
 

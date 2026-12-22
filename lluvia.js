@@ -140,7 +140,7 @@ if(R&&L.daily){
  for(const y of Object.keys(L.daily))year.add(new Option(y,y,y==='1983',y==='1983'));
  let values=[], coord;
  const utc=i=>new Date(Date.UTC(Number(year.value),0,1+i));
- const x=i=>48+i*728/(values.length-1);
+ let VW=800;const x=i=>48+i*(VW-72)/(values.length-1);
  function active(){
   const i=Number(date.value),mm=values[i],d=utc(i),label=fd(d)+' '+d.getUTCFullYear();
   const point=$('#rainArchivePoint',svg);
@@ -151,13 +151,14 @@ if(R&&L.daily){
  }
  function draw(){
   values=L.daily[year.value];
+  VW=svg.clientWidth&&svg.clientWidth<560?440:800;svg.setAttribute('viewBox','0 0 '+VW+' 235');
   date.max=values.length-1;
   date.value=year.value==='1983'?148:values.lastIndexOf(Math.max(...values));
   const ymax=Math.ceil(Math.max(...values)/25)*25;
   coord=v=>200-176*v/ymax;
   const svgText=(a,b,t,anchor)=>'<text x="'+a+'" y="'+b+'" text-anchor="'+anchor+'">'+t+'</text>';
   let plot=svgText(48,15,'mm','start');
-  for(let v=0;v<=ymax;v+=25){const y=coord(v);plot+='<path d="M48 '+y+'H776"/>'+svgText(42,y+4,v,'end');}
+  for(let v=0;v<=ymax;v+=(VW<800&&ymax>100?50:25)){const y=coord(v);plot+='<path d="M48 '+y+'H'+(VW-24)+'"/>'+svgText(42,y+4,v,'end');}
   for(const m of [0,2,4,6,8,10]){
    const i=(Date.UTC(Number(year.value),m,1)-Date.UTC(Number(year.value),0,1))/DAY;
    if(i<values.length)plot+=svgText(x(i),222,MES[m],m===0?'start':'middle');
@@ -167,6 +168,8 @@ if(R&&L.daily){
   svg.innerHTML=plot+'<path class="daily-rain-trace" d="'+trace+'"/><circle id="rainArchivePoint" r="5"/>';
   active();
  }
+ const keep=()=>{const i=date.value;draw();date.value=i;active()};
  year.addEventListener('change',draw);date.addEventListener('input',active);draw();
+ let lastW=0;if('ResizeObserver' in window)new ResizeObserver(()=>{const w=svg.clientWidth;if(!w||(w<560)===(lastW<560)&&lastW){lastW=w||lastW;return}lastW=w;keep()}).observe(svg);
 }
 })();

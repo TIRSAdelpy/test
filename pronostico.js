@@ -65,6 +65,7 @@
   maxZoom: 12, attribution: 'Mapa: Esri, HERE, Garmin, © OpenStreetMap · Lluvia: CHIRPS-GEFS (UCSB)'
  }).addTo(mapa);
  function limitarZoom() {
+  const s = mapa.getSize(); if (!s.x || !s.y) return;     // pestaña oculta: todavía sin tamaño
   const z = mapa.getBoundsZoom(LIMITE, true);           // el menor zoom con el que la vista entra en el recuadro
   mapa.setMinZoom(z);
   if (mapa.getZoom() < z) mapa.setZoom(z);
@@ -255,7 +256,7 @@
   }
   dibujarTicks();
   irA(RANGO[id][0]);
-  if (!reducir) { pausar(); reproducir(); }
+  if (!reducir && aLaVista()) { pausar(); reproducir(); }
  }
  function titulo(b, n) {
   const cl = b.clase[String(n)];
@@ -348,6 +349,18 @@
    }).catch(() => { $('#pronCuando').textContent = 'No se pudo cargar el mapa de lluvia'; });
   });
  }
+ // Pestaña «Pronóstico de lluvias»: el mapa se arma oculto; al mostrarla se recalcula su tamaño
+ function aLaVista() { const v = document.getElementById('vista-lluvia'); return !v || !v.hidden; }
+ addEventListener('vista', e => {
+  if (e.detail !== 'lluvia') { pausar(); return; }
+  requestAnimationFrame(() => {
+   mapa.invalidateSize({pan: false}); limitarZoom();
+   if (tab === 'paraguay') mapa.fitBounds(PY, {padding: [10, 10], animate: false});
+   else mapa.setView(PILAR, Math.max(mapa.getMinZoom(), 8), {animate: false});
+   if (G && !reducir) reproducir();
+  });
+ });
+
  elegir('pilar', false);
  cargar();
  setInterval(cargar, REFRESCO_MS);
