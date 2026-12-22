@@ -10,7 +10,7 @@
 <meta property="og:image" content="https://tirsadelpy.github.io/Niveles_Pilar/pilar.webp">
 <link rel="preload" href="pilar.webp" as="image"><link rel="preload" href="bold.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="stylesheet" href="style.css">
-<script defer src="niveles.js"></script><script defer src="app.js"></script><script defer src="lluvia-datos.js"></script><script defer src="mapas-quincenas.js"></script><script defer src="lluvia.js"></script><script defer src="dmh.js"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css"><script defer src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script><script defer src="pronostico.js"></script>
+<script defer src="niveles.js"></script><script defer src="app.js"></script><script defer src="lluvia-datos.js"></script><script defer src="mapas-quincenas.js"></script><script defer src="lluvia.js"></script><script defer src="dmh.js"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css"><script defer src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script><script defer src="pronostico.js"></script><script defer src="prevision.js"></script>
 </head>
 <body id="inicio">
 <svg xmlns="http://www.w3.org/2000/svg" class="icons" aria-hidden="true">
@@ -44,19 +44,29 @@
 <noscript><p>Consultá los niveles en la <a href="https://www.meteorologia.gov.py/nivel-rio/indexconvencional.php">página de la DMH</a>.</p></noscript>
 </section>
 <div class="panels">
-<section class="panel forecast fc-wide" id="prevision"><div class="fc-cols"><div class="fc-col"><div class="forecasthead"><h2 id="forecastTitle">Previsión del 23 al 25 dic</h2></div><p id="forecastIssue">Emisión experimental del 22 de diciembre. Niveles en metros en la escala de Pilar.</p><table class="preds percentile-table" id="forecastShort" aria-label="Percentiles de la previsión en metros"><thead><tr><th scope="col">Fecha</th><th scope="col">P10</th><th scope="col">P50</th><th scope="col">P90</th></tr></thead><tbody>
+<section class="panel forecast fcv" id="prevision" aria-labelledby="fcvTitle">
+<header class="fcv-head"><div><span class="kicker">Previsión experimental · nivel en metros, escala de Pilar</span><h2 id="fcvTitle">¿Hasta dónde puede subir el río?</h2><p id="forecastIssue">Emisión experimental del 22 de diciembre. Niveles en metros en la escala de Pilar.</p></div>
+<ul class="fcv-key" aria-label="Cómo leer la tabla"><li><b class="k50"></b>P50: estimación central</li><li><b class="k1090"></b>P10–P90: rango probable</li></ul></header>
+<div class="fcv-group g1"><div class="fcv-label"><span class="fcv-step">1</span><h3 id="forecastTitle">Previsión del 23 al 25 dic</h3><p>P50 es la estimación central. P10 y P90 muestran cómo variaron las estimaciones en la prueba histórica.</p></div>
+<table class="preds percentile-table fcv-table" id="forecastShort" aria-label="Percentiles de la previsión en metros"><colgroup><col class="c-f"><col class="c-p"><col class="c-p"><col class="c-p"><col class="c-r"></colgroup><thead><tr><th scope="col">Fecha</th><th scope="col">P10</th><th scope="col">P50</th><th scope="col">P90</th><th scope="col" class="fcv-rh">Rango P10–P90 <span>· punto = P50</span></th></tr></thead><tbody>
 <tr><th scope="row">23 dic</th><td>8,81</td><td class="p50">8,83</td><td>8,87</td></tr>
 <tr><th scope="row">24 dic</th><td>8,97</td><td class="p50">9,02</td><td>9,09</td></tr>
 <tr><th scope="row">25 dic</th><td>9,15</td><td class="p50">9,22</td><td>9,33</td></tr>
-</tbody></table><p class="hint">P50 es la estimación central. P10 y P90 muestran cómo variaron las estimaciones en la prueba histórica.</p></div><div class="fc-col"><h3 class="fc-sub" id="forecastLongTitle">Proyección exploratoria del 26 al 29 dic</h3><p class="fc-subnote">Exploratoria: la incertidumbre crece con los días.</p><table class="preds percentile-table" id="forecastLong" aria-label="Percentiles de la proyección exploratoria en metros"><thead><tr><th scope="col">Fecha</th><th scope="col">P10</th><th scope="col">P50</th><th scope="col">P90</th></tr></thead><tbody>
+</tbody></table></div>
+<div class="fcv-group g2"><div class="fcv-label"><span class="fcv-step">2</span><h3 id="forecastLongTitle">Proyección exploratoria del 26 al 29 dic</h3><p>Exploratoria: la incertidumbre crece con los días.</p><p id="forecastLongNote">Para el 28 y el 29, el ascenso de Alberdi queda fuera del rango del ajuste.</p></div>
+<table class="preds percentile-table fcv-table" id="forecastLong" aria-label="Percentiles de la proyección exploratoria en metros"><colgroup><col class="c-f"><col class="c-p"><col class="c-p"><col class="c-p"><col class="c-r"></colgroup><thead><tr><th scope="col">Fecha</th><th scope="col">P10</th><th scope="col">P50</th><th scope="col">P90</th><th scope="col" class="fcv-rh">Rango P10–P90 <span>· punto = P50</span></th></tr></thead><tbody>
 <tr><th scope="row">26 dic</th><td>9,31</td><td class="p50">9,42</td><td>9,55</td></tr>
 <tr><th scope="row">27 dic</th><td>9,45</td><td class="p50">9,58</td><td>9,73</td></tr>
 <tr><th scope="row">28 dic</th><td>9,58</td><td class="p50">9,74</td><td>9,92</td></tr>
 <tr><th scope="row">29 dic</th><td>9,70</td><td class="p50">9,88</td><td>10,09</td></tr>
-</tbody></table><p id="forecastLongNote">Para el 28 y el 29, el ascenso de Alberdi queda fuera del rango del ajuste.</p></div><div class="fc-col"><details id="fin-de-diciembre"><summary>Escenarios del 30 y 31 dic · edición del 22</summary><div class="detailsbody"><table class="preds percentile-table" aria-label="Percentiles orientativos con CHIRPS3-GEFS en metros"><thead><tr><th scope="col">Fecha</th><th scope="col">P10</th><th scope="col">P50</th><th scope="col">P90</th></tr></thead><tbody>
+</tbody></table></div>
+<div class="fcv-group g3" id="fin-de-diciembre"><div class="fcv-label"><span class="fcv-step">3</span><h3>Escenarios del 30 y 31 dic · edición del 22</h3><p>Estos percentiles corresponden al escenario con CHIRPS3-GEFS. Con un escenario más lluvioso, la estimación central sube a <b>10,13 m</b> el 30 y a <b>10,23 m</b> el 31.</p><p><a href="#pron">Ver la lluvia prevista</a></p></div>
+<table class="preds percentile-table fcv-table" aria-label="Percentiles orientativos con CHIRPS3-GEFS en metros"><colgroup><col class="c-f"><col class="c-p"><col class="c-p"><col class="c-p"><col class="c-r"></colgroup><thead><tr><th scope="col">Fecha</th><th scope="col">P10</th><th scope="col">P50</th><th scope="col">P90</th><th scope="col" class="fcv-rh">Rango P10–P90 <span>· punto = P50</span></th></tr></thead><tbody>
 <tr><th scope="row">30 dic</th><td>9,75</td><td class="p50">9,95</td><td>10,15</td></tr>
 <tr><th scope="row">31 dic</th><td>9,76</td><td class="p50">10,00</td><td>10,22</td></tr>
-</tbody></table><p>Estos percentiles corresponden al escenario con CHIRPS3-GEFS. Con un escenario más lluvioso, la estimación central sube a <b>10,13 m</b> el 30 y a <b>10,23 m</b> el 31.</p><p><a href="#lluvia-prevista">Ver la lluvia prevista</a></p></div></details><p class="hint" id="archiveVerification">El 22 se observaron <b>8,65 m</b>. La emisión anterior estimó <b>8,68 m</b>.</p><a class="link" href="#confianza">Cómo se calcularon los percentiles</a></div></div></section>
+</tbody></table></div>
+<footer class="fcv-foot"><p class="hint" id="archiveVerification">El 22 se observaron <b>8,65 m</b>. La emisión anterior estimó <b>8,68 m</b>.</p><a class="link" href="#confianza">Cómo se calcularon los percentiles</a></footer>
+</section>
 <section class="panel" id="evolucion">
 <div class="plothead"><h2>Evolución del nivel</h2><div class="tabs" aria-label="Período del gráfico" role="group"><button data-period="7" aria-pressed="true">7 días</button><button data-period="14" aria-pressed="false">14 días</button><button data-period="30" aria-pressed="false">30 días</button><button data-period="1" aria-pressed="false" title="Ampliar la previsión">Previsión</button></div></div>
 <div class="legend"><span>Observado</span><span>P50 · Estimación central</span><span class="percentile-legend">Franja P10–P90</span><label class="compare"><input type="checkbox" id="compare" checked><i></i>Crecida 1982–83</label></div>
@@ -160,7 +170,7 @@
 <details><summary>Fuentes de la comparación</summary><div class="detailsbody"><p>Los promedios provienen del archivo diario de la cuenca hasta Pilar: CHIRPS v3 para las quincenas históricas e IMERG para diciembre de 2026. Las quincenas de 1983 y 1992 son del 11 al 25 de mayo, la de 2015 del 11 al 25 de diciembre y la de 2026 del 1 al 15 de diciembre. No todas terminan justo antes del pico del río. Son estimaciones de productos satelitales distintos. Los mapas de 1983, 1992 y 2015 proceden de los rásteres originales; el de 2026 proviene del archivo de lluvias. Los mapas se presentan en una misma vista para comparar su distribución; los límites originales presentan pequeñas diferencias. Los acumulados corresponden al archivo diario y no se recalculan a partir de los mapas.</p><p>Más lluvia en 15 días no implica por sí sola una crecida mayor. El nivel en Pilar también depende del agua almacenada en la cuenca, del Pantanal y del río Paraná.</p><a href="https://www.chc.ucsb.edu/data/chirps3">CHIRPS v3</a> · <a href="https://gpm.nasa.gov/data/imerg">IMERG</a></div></details>
 </section>
 <section class="rain years" id="anios" aria-labelledby="yearsTitle"><span class="kicker">Archivo diario · CHIRPS v3 e IMERG</span><h2 id="yearsTitle">La lluvia en la cuenca, de 1981 a 2026</h2>
-<p>La crecida de 1983 abre en el <b>29 de mayo</b>, cuando Pilar alcanzó <b>10,05 m</b>. Deslizá el control para recorrer el año y ver la lluvia acumulada en los 15 días previos a cada fecha.</p>
+<p>La animación recorre cada crecida de principio a fin y pasa sola a la siguiente: 1983, 1998, 2014, 2015–16, 2019 y 2026. Muestra la lluvia acumulada en los 15 días previos a cada fecha. En 1983, Pilar alcanzó <b>10,05 m</b> el <b>29 de mayo</b>. Podés pausarla o mover el control para ir a una fecha.</p>
 <div class="peli" id="pelicula">
 <div class="pmap"><canvas role="img" aria-label="Mapa animado de la lluvia acumulada en 15 días en la cuenca"></canvas></div>
 <div class="pside">

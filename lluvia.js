@@ -99,7 +99,7 @@ if(P){
  const octx=off.getContext('2d'),im=octx.createImageData(L.cols,L.rows),N=L.cols*L.rows;
  const lut=new Uint32Array(1024),buf=new Uint32Array(im.data.buffer);
  for(let i=0;i<1024;i++){const mm=(i/8/3)**2;let c=0;while(c<9&&mm>=LIM[c+1])c++;const h=COL[c];lut[i]=(255<<24|parseInt(h.slice(5,7),16)<<16|parseInt(h.slice(3,5),16)<<8|parseInt(h.slice(1,3),16))>>>0}
- const ready={};let E=null,t=0,on=false,raf=0,last=0,cur='';
+ const ready={};let E=null,t=0,on=false,raf=0,last=0,cur='',auto=!calm,vis=false,hold=0;const orden=$$('[data-crecida]',P).map(b=>b.dataset.crecida);
  const get=k=>ready[k]||(ready[k]=new Promise((ok,no)=>{const s=document.createElement('script');s.src='crecida-'+k+'.js';s.onerror=()=>{delete ready[k];no()};s.onload=()=>{const e=window.CRECIDAS[k];load(e.img).then(i=>{const c=document.createElement('canvas');c.width=i.width;c.height=i.height;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(i,0,0);
   e.fr=e.f.map((_,n)=>{const d=x.getImageData(n%e.nc*L.cols,(n/e.nc|0)*L.rows,L.cols,L.rows).data,u=new Uint8Array(N);for(let j=0;j<N;j++)u[j]=d[j*4];return u});
   e.d=e.f.map(day);e.t0=+day(e.l0);e.t1=e.t0+(e.l.length-1)*DAY;ok(e)},no)};document.head.append(s)}));
@@ -120,16 +120,17 @@ if(P){
   $('#pcr').setAttribute('width',Math.max(0,x));const l=$('#pcl');l.setAttribute('x1',x);l.setAttribute('x2',x);const c=$('#pcd');c.setAttribute('cx',x);c.setAttribute('cy',q==null?-20:YY(q));
   rg.value=t/n*1000;rg.style.setProperty('--f',t/n*100+'%');rg.setAttribute('aria-valuetext',span(add(e,-14),e))}
  const state=v=>{on=v;pb.classList.toggle('on',v);$('span',pb).textContent=v?'Pausa':'Reproducir';if(v){last=0;raf=requestAnimationFrame(tick)}else cancelAnimationFrame(raf)};
- function tick(ts){if(!on)return;if(last)t+=Math.min(80,ts-last)/430;last=ts;const n=E.f.length-1;if(t>=n){t=n;show();state(false);return}show();raf=requestAnimationFrame(tick)}
+ function tick(ts){if(!on)return;if(last)t+=Math.min(80,ts-last)/430;last=ts;const n=E.f.length-1;if(t>=n){t=n;show();state(false);if(auto){clearTimeout(hold);hold=setTimeout(()=>{if(auto&&vis&&!on)pick(orden[(orden.indexOf(cur)+1)%orden.length],true)},1400)}return}show();raf=requestAnimationFrame(tick)}
  const pick=(k,auto)=>{cur=k;state(false);$$('[data-crecida]',P).forEach(b=>b.setAttribute('aria-pressed',b.dataset.crecida===k));P.classList.add('wait');
-  return get(k).then(e=>{if(cur!==k)return;P.classList.remove('wait');E=e;t=E.focus?Math.max(0,E.f.indexOf(E.focus)):0;chart();show();if(auto&&!calm&&!E.focus)state(true)},()=>{if(cur===k){P.classList.remove('wait');$('#peliFecha').textContent='No se pudo cargar esta crecida'}})};
- $$('[data-crecida]',P).forEach(b=>b.addEventListener('click',()=>pick(b.dataset.crecida,true)));
- pb.addEventListener('click',()=>{if(!E)return;if(!on&&t>=E.f.length-1)t=0;state(!on)});
- rg.addEventListener('input',()=>{if(!E)return;state(false);t=rg.value/1000*(E.f.length-1);show()});
- const scrub=e=>{if(!E)return;const r=svg.getBoundingClientRect(),ms=E.t0+Math.max(0,Math.min(1,(e.clientX-r.left)/r.width))*(E.t1-E.t0);state(false);let i=0;while(i<E.d.length-2&&+E.d[i+1]<=ms)i++;t=Math.min(E.d.length-1,i+(ms-E.d[i])/(E.d[i+1]-E.d[i]));show()};
+  return get(k).then(e=>{if(cur!==k)return;P.classList.remove('wait');E=e;t=0;chart();show();if(auto&&!calm&&vis)state(true)},()=>{if(cur===k){P.classList.remove('wait');$('#peliFecha').textContent='No se pudo cargar esta crecida'}})};
+ $$('[data-crecida]',P).forEach(b=>b.addEventListener('click',()=>{clearTimeout(hold);auto=!calm;pick(b.dataset.crecida,true)}));
+ pb.addEventListener('click',()=>{if(!E)return;clearTimeout(hold);if(!on&&t>=E.f.length-1)t=0;auto=!on&&!calm;state(!on)});
+ rg.addEventListener('input',()=>{if(!E)return;auto=false;clearTimeout(hold);state(false);t=rg.value/1000*(E.f.length-1);show()});
+ const scrub=e=>{if(!E)return;auto=false;clearTimeout(hold);const r=svg.getBoundingClientRect(),ms=E.t0+Math.max(0,Math.min(1,(e.clientX-r.left)/r.width))*(E.t1-E.t0);state(false);let i=0;while(i<E.d.length-2&&+E.d[i+1]<=ms)i++;t=Math.min(E.d.length-1,i+(ms-E.d[i])/(E.d[i+1]-E.d[i]));show()};
  let sd=false;svg.addEventListener('pointerdown',e=>{sd=true;svg.setPointerCapture(e.pointerId);scrub(e)});svg.addEventListener('pointermove',e=>sd&&scrub(e));['pointerup','pointercancel'].forEach(n=>svg.addEventListener(n,()=>sd=false));
  new ResizeObserver(show).observe(cv);
- seen(P,()=>{if(!cur)pick('1983')},'500px');
+ seen(P,()=>{if(!cur)pick(orden[0]||'1983',true)},'500px');
+ new IntersectionObserver(es=>{const v=es.some(x=>x.isIntersecting);if(v===vis)return;vis=v;if(!E)return;if(v){if(auto&&!on){if(t>=E.f.length-1)pick(orden[(orden.indexOf(cur)+1)%orden.length],true);else state(true)}}else if(on)state(false)},{threshold:.35}).observe(P);
 }
 
 /* 3. Serie diaria en toda la cuenca */
