@@ -60,28 +60,25 @@
 <a class="link" href="#confianza">¿Qué tan precisa es la previsión?</a></section>
 </div>
 <div class="publicnote"><svg class="ico"><use href="#info"/></svg><div>Estas estimaciones no son alertas oficiales. Para tomar decisiones de seguridad, consultá los <a href="https://www.meteorologia.gov.py/">avisos de la DMH</a> y seguí las indicaciones de las autoridades locales.</div></div>
-<section class="panel dmh" id="dmh" aria-labelledby="dmhTitle">
-<div class="plothead"><div><span class="kicker">Niveles medidos · DMH</span><h2 id="dmhTitle">Niveles del río en las estaciones de la DMH</h2></div></div>
-<p class="dmhintro">Estos niveles se actualizan solos cada hora con lo que publica la Dirección de Meteorología e Hidrología. El resto del informe corresponde a la edición del 21 de diciembre de 2026.</p>
+<section class="dmhbar" id="dmh" aria-labelledby="dmhTitle">
+<div class="dmhbar-head"><h2 id="dmhTitle"><span class="kicker">Niveles medidos · DMH</span>Nivel del río hoy</h2><p class="dmhmeta" id="dmhMeta" role="status"></p></div>
 <div class="dmhgrid" id="dmhGrid" aria-busy="true" aria-live="polite"><p class="dmhmsg">Cargando niveles…</p></div>
-<p class="dmhmeta" id="dmhMeta" role="status"></p>
-<noscript><p>Para ver los niveles actualizados activá JavaScript o consultá las estaciones en la <a href="https://www.meteorologia.gov.py/nivel-rio/indexconvencional.php">página de la DMH</a>.</p></noscript>
+<noscript><p>Consultá los niveles en la <a href="https://www.meteorologia.gov.py/nivel-rio/indexconvencional.php">página de la DMH</a>.</p></noscript>
 </section>
 <section class="pron2 is-loading" id="pron" aria-labelledby="pronTitle">
 <span class="kicker">Pronóstico de lluvia · se actualiza todos los días</span>
 <h2 id="pronTitle">¿Cuánta lluvia viene para la cuenca del río Paraguay?</h2>
-<p class="pron-sub">Mirá cómo avanza la lluvia día por día. Acercate con el zoom y tocá el mapa para ver la lluvia en tu zona.</p>
+<p class="pron-sub">Mirá cómo avanza la lluvia día por día. Elegí el período en las pestañas y acercate con el zoom para ver tu zona.</p>
 <div class="pron-grid">
 <div class="pron-mapbox">
 <div class="pron-map"><div id="pronMapa" role="region" aria-label="Mapa de la lluvia prevista en la cuenca del río Paraguay hasta Pilar"></div>
-<div class="pron-chips" role="group" aria-label="Qué lluvia mostrar"><button type="button" data-modo="dia" aria-pressed="true">Día por día</button><button type="button" data-modo="acum" aria-pressed="false">Acumulado</button></div>
 <div class="pron-ley" id="pronLey"></div></div>
 <div class="pron-player"><button type="button" class="pron-play" id="pronPlay" aria-label="Reproducir la animación"><svg class="i-play" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3l12 7-12 7z"/></svg><svg class="i-pause" viewBox="0 0 20 20" aria-hidden="true"><rect x="4" y="3" width="4" height="14" rx="1"/><rect x="12" y="3" width="4" height="14" rx="1"/></svg></button>
 <div class="pron-tl"><div class="pron-when"><span id="pronCuando" aria-live="polite">Cargando mapa…</span><span id="pronModo"></span></div><div class="pron-ticks" id="pronTicks"></div></div></div>
 </div>
 <div class="pron-side">
 <div class="pron-tabs" role="tablist" aria-label="Período del pronóstico"><button type="button" role="tab" data-tab="hoy" aria-selected="true">Hoy<span class="pron-xs"> y mañana</span></button><button type="button" role="tab" data-tab="d7" aria-selected="false" tabindex="-1">7 días</button><button type="button" role="tab" data-tab="d15" aria-selected="false" tabindex="-1">15 días</button><button type="button" role="tab" data-tab="pilar" aria-selected="false" tabindex="-1">Para Pilar</button></div>
-<div class="pron-card" id="pronCard" role="tabpanel" aria-live="polite"><span class="pron-tag">Pronóstico de lluvia</span><h3>Cargando…</h3></div>
+<div class="pron-card" id="pronCard" role="tabpanel"><canvas class="pron-lluvia" id="pronLluvia" aria-hidden="true"></canvas><div class="pron-body" id="pronCardBody"><span class="pron-tag">Pronóstico de lluvia</span><h3>Cargando…</h3></div></div>
 <p class="pron-meta" id="pronMeta"></p>
 </div>
 </div>

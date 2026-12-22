@@ -40,8 +40,9 @@ ACUMULADOS = [2, 3, 5, 7, 10, 15]
 VENTANAS_NORMAL = [5, 10, 15]
 HORA_PUBLICACION_UTC = 9
 PAUSA_S = 1.0
-# Recuadro del mapa: la cuenca (-67,0 a -53,1 / -27,1 a -14,1) con un margen para ver alrededor al hacer zoom.
-CAJA = (-67.50, -27.60, -52.60, -13.65)
+# Recuadro del mapa: la cuenca (-67,0 a -53,1 / -27,1 a -14,1) con margen amplio alrededor.
+# La página no deja alejarse más allá de este recuadro (así el mapa siempre queda cubierto de lluvia).
+CAJA = (-69.50, -31.00, -50.50, -11.00)
 PILAR = (-58.30, -26.86)
 RAIZ = Path(__file__).resolve().parent.parent
 
