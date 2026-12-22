@@ -1,0 +1,98 @@
+fecha,estacion_id,estacion,nivel_m,precip_mm
+2026-12-08,alberdi,Alberdi,6.35,
+2026-12-09,alberdi,Alberdi,6.50,
+2026-12-10,alberdi,Alberdi,6.62,
+2026-12-11,alberdi,Alberdi,6.74,
+2026-12-12,alberdi,Alberdi,6.91,
+2026-12-13,alberdi,Alberdi,7.10,
+2026-12-14,alberdi,Alberdi,7.26,
+2026-12-15,alberdi,Alberdi,7.57,
+2026-12-16,alberdi,Alberdi,7.78,
+2026-12-17,alberdi,Alberdi,8.01,
+2026-12-18,alberdi,Alberdi,8.25,
+2026-12-19,alberdi,Alberdi,8.60,
+2026-12-20,alberdi,Alberdi,8.83,
+2026-12-21,alberdi,Alberdi,9.10,
+2026-12-22,alberdi,Alberdi,9.34,
+2026-12-08,asuncion,Asunción,5.50,
+2026-12-09,asuncion,Asunción,5.73,
+2026-12-10,asuncion,Asunción,5.87,
+2026-12-11,asuncion,Asunción,6.08,
+2026-12-12,asuncion,Asunción,6.38,
+2026-12-13,asuncion,Asunción,6.63,
+2026-12-14,asuncion,Asunción,6.82,
+2026-12-15,asuncion,Asunción,7.10,
+2026-12-16,asuncion,Asunción,7.30,
+2026-12-17,asuncion,Asunción,7.50,
+2026-12-18,asuncion,Asunción,7.70,
+2026-12-19,asuncion,Asunción,8.07,
+2026-12-20,asuncion,Asunción,8.26,
+2026-12-21,asuncion,Asunción,8.50,
+2026-12-22,asuncion,Asunción,8.68,
+2026-12-08,paso-de-patria,Paso de Patria,6.00,
+2026-12-09,paso-de-patria,Paso de Patria,5.90,
+2026-12-10,paso-de-patria,Paso de Patria,5.85,
+2026-12-11,paso-de-patria,Paso de Patria,5.85,
+2026-12-12,paso-de-patria,Paso de Patria,5.90,
+2026-12-13,paso-de-patria,Paso de Patria,6.18,
+2026-12-14,paso-de-patria,Paso de Patria,6.47,
+2026-12-15,paso-de-patria,Paso de Patria,6.88,
+2026-12-16,paso-de-patria,Paso de Patria,7.10,
+2026-12-17,paso-de-patria,Paso de Patria,7.50,
+2026-12-18,paso-de-patria,Paso de Patria,7.90,
+2026-12-19,paso-de-patria,Paso de Patria,8.20,
+2026-12-20,paso-de-patria,Paso de Patria,8.50,
+2026-12-21,paso-de-patria,Paso de Patria,8.62,
+2026-12-22,paso-de-patria,Paso de Patria,8.70,
+2026-12-08,pilar,Pilar,6.34,
+2026-12-09,pilar,Pilar,6.41,
+2026-12-10,pilar,Pilar,6.50,
+2026-12-11,pilar,Pilar,6.57,
+2026-12-12,pilar,Pilar,6.67,
+2026-12-13,pilar,Pilar,6.79,
+2026-12-14,pilar,Pilar,7.03,
+2026-12-15,pilar,Pilar,7.27,
+2026-12-16,pilar,Pilar,7.41,
+2026-12-17,pilar,Pilar,7.58,
+2026-12-18,pilar,Pilar,7.75,
+2026-12-19,pilar,Pilar,8.04,
+2026-12-20,pilar,Pilar,8.28,
+2026-12-21,pilar,Pilar,8.47,
+2026-12-22,pilar,Pilar,8.65,
+2026-12-07,pozo-hondo,Pozo Hondo,4.08,
+2026-12-08,pozo-hondo,Pozo Hondo,4.18,
+2026-12-09,pozo-hondo,Pozo Hondo,3.72,
+2026-12-10,pozo-hondo,Pozo Hondo,3.52,
+2026-12-11,pozo-hondo,Pozo Hondo,3.46,
+2026-12-12,pozo-hondo,Pozo Hondo,3.41,
+2026-12-13,pozo-hondo,Pozo Hondo,3.25,
+2026-12-14,pozo-hondo,Pozo Hondo,3.18,
+2026-12-15,pozo-hondo,Pozo Hondo,3.06,
+2026-12-16,pozo-hondo,Pozo Hondo,3.12,
+2026-12-17,pozo-hondo,Pozo Hondo,3.49,
+2026-12-18,pozo-hondo,Pozo Hondo,3.49,
+2026-12-19,pozo-hondo,Pozo Hondo,3.51,
+2026-12-21,pozo-hondo,Pozo Hondo,3.29,
+2026-12-22,pozo-hondo,Pozo Hondo,3.19,
+2026-12-01,villa-florida,Villa Florida,4.27,27.3
+2026-12-02,villa-florida,Villa Florida,4.42,1.0
+2026-12-03,villa-florida,Villa Florida,4.49,0.0
+2026-12-04,villa-florida,Villa Florida,4.54,0.0
+2026-12-05,villa-florida,Villa Florida,4.59,0.0
+2026-12-06,villa-florida,Villa Florida,4.74,48.7
+2026-12-07,villa-florida,Villa Florida,4.94,0.0
+2026-12-08,villa-florida,Villa Florida,5.07,0.0
+2026-12-09,villa-florida,Villa Florida,5.23,3.9
+2026-12-10,villa-florida,Villa Florida,5.34,0.0
+2026-12-11,villa-florida,Villa Florida,5.37,0.0
+2026-12-12,villa-florida,Villa Florida,5.37,49.7
+2026-12-13,villa-florida,Villa Florida,5.38,0.0
+2026-12-14,villa-florida,Villa Florida,5.40,35.8
+2026-12-15,villa-florida,Villa Florida,5.53,0.0
+2026-12-16,villa-florida,Villa Florida,5.63,0.0
+2026-12-17,villa-florida,Villa Florida,5.72,0.0
+2026-12-18,villa-florida,Villa Florida,5.73,25.9
+2026-12-19,villa-florida,Villa Florida,5.81,14.1
+2026-12-20,villa-florida,Villa Florida,5.79,0.0
+2026-12-21,villa-florida,Villa Florida,5.80,0.0
+2026-12-22,villa-florida,Villa Florida,5.82,0.0
