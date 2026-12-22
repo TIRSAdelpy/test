@@ -441,3 +441,29 @@ header .head nav a{padding:8px 0;border:0;font-size:1rem}
 .pron-tabs button{font-size:.74rem;padding:10px 2px}.pron-ley{display:none}.pron-body{padding:18px 14px}.pron-dias li,.pron-dias.con-pilar li{grid-template-columns:112px minmax(0,1fr) 58px;gap:6px}.pron-dias:not(.con-pilar) li{grid-template-columns:104px minmax(0,1fr)}.pron-dias .d{font-size:.8rem}.pron-dias .d b{font-size:.86rem}}
 @media(prefers-reduced-motion:reduce){.pron-ov{transition:none}}
 .pron-card a{color:#bae6fd}
+
+/* Comparación consistente con el archivo diario */
+.rain-overview{grid-template-columns:1fr}
+.comparison-map[hidden]{display:none}
+.comparison-images{--p:50%;position:relative;overflow:hidden;border-radius:12px;background:#eff4f6;aspect-ratio:1/1}
+.comparison-images img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+#rainMapPast{clip-path:inset(0 calc(100% - var(--p)) 0 0)}
+.comparison-divider{position:absolute;left:var(--p);width:2px;top:0;bottom:0;background:white;box-shadow:0 0 3px #123}
+.comparison-date{position:absolute;top:12px;background:#103047e8;color:white;font-size:.82rem;border-radius:6px;padding:5px 8px}
+.comparison-date.left{left:12px}.comparison-date.right{right:12px}
+.comparison-label{display:block;font-size:.85rem;margin:12px 0 5px;color:var(--slate)}
+#mapSlider{width:100%;accent-color:#16748e}
+.mapnote{font-size:.85rem;color:var(--slate);line-height:1.5;margin:10px 0}
+.rainapp:has(.comparison-map[hidden]){grid-template-columns:1fr;gap:4px}
+.rainapp:has(.comparison-map[hidden]) .mapcol{grid-row:2}
+
+/* Diferentes grillas: comparar en paralelo, sin superposición. */
+.comparison-images.split{display:grid;grid-template-columns:1fr 1fr;gap:8px;aspect-ratio:auto;overflow:visible;background:transparent}
+.comparison-images.split img{position:relative;inset:auto;width:100%;height:auto;align-self:center;object-fit:contain;border-radius:8px}
+.comparison-images.split #rainMapPast{clip-path:none;grid-column:1;grid-row:1}
+.comparison-images.split #rainMapNow{grid-column:2;grid-row:1}
+.comparison-images.split .comparison-divider{display:none}
+.comparison-images.split .comparison-date{position:static;grid-row:2;text-align:center;background:none;color:var(--slate);padding:3px;font-size:.76rem}
+.comparison-images.split .comparison-date.left{grid-column:1}
+.comparison-images.split .comparison-date.right{grid-column:2}
+.comparison-label[hidden],#mapSlider[hidden]{display:none}
