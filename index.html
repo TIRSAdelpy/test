@@ -10,7 +10,7 @@
 <meta property="og:image" content="https://tirsadelpy.github.io/Niveles_Pilar/pilar.webp">
 <link rel="preload" href="pilar.webp" as="image"><link rel="preload" href="bold.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="stylesheet" href="style.css">
-<script defer src="niveles.js"></script><script defer src="app.js"></script><script defer src="lluvia-datos.js"></script><script defer src="lluvia.js"></script><script defer src="dmh.js"></script>
+<script defer src="niveles.js"></script><script defer src="app.js"></script><script defer src="lluvia-datos.js"></script><script defer src="lluvia.js"></script><script defer src="dmh.js"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css"><script defer src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script><script defer src="pronostico.js"></script>
 </head>
 <body id="inicio">
 <svg xmlns="http://www.w3.org/2000/svg" class="icons" aria-hidden="true">
@@ -25,7 +25,7 @@
 <a class="skip" href="#nivel">Ir al nivel del río</a>
 <header><div class="wrap head">
 <a href="#inicio" class="brand" aria-label="CPI-CTC-TIRSA S.A., inicio"><img id="cpi" src="cpi.webp" alt="Centro Paraguayo de Ingenieros"><span class="ctcbox"><img id="ctc" src="ctc.webp" alt="CTC"></span><img id="logo" src="tirsa.webp" alt="TIRSA S.A."></a>
-<nav id="nav" aria-label="Secciones"><a href="#evolucion">Nivel y previsión</a><a href="#dmh">Estaciones</a><a href="#historica">Crecida de 1983</a><a href="#cuenca">La cuenca</a><a href="#lluvia">Lluvia</a><a href="#anios">28 años</a><a href="#datos">Fuentes y previsión</a></nav>
+<nav id="nav" aria-label="Secciones"><a href="#evolucion">Nivel y previsión</a><a href="#dmh">Estaciones</a><a href="#pron">Lluvia prevista</a><a href="#historica">Crecida de 1983</a><a href="#cuenca">La cuenca</a><a href="#lluvia">Lluvia</a><a href="#anios">28 años</a><a href="#datos">Fuentes y previsión</a></nav>
 <div class="tools"><button class="action" id="share" aria-label="Compartir"><svg class="ico"><use href="#shareIcon"/></svg>Compartir</button><button id="menu" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav"><svg class="ico" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button></div>
 </div></header>
 <aside class="older" hidden id="past"><div class="wrap">Estás viendo el informe del 21 de diciembre de 2026. <a href="https://www.meteorologia.gov.py/nivel-rio/vermas_convencional.php?code=2000086255">Consultá la última lectura de la DMH</a>.</div></aside>
@@ -66,6 +66,26 @@
 <div class="dmhgrid" id="dmhGrid" aria-busy="true" aria-live="polite"><p class="dmhmsg">Cargando niveles…</p></div>
 <p class="dmhmeta" id="dmhMeta" role="status"></p>
 <noscript><p>Para ver los niveles actualizados activá JavaScript o consultá las estaciones en la <a href="https://www.meteorologia.gov.py/nivel-rio/indexconvencional.php">página de la DMH</a>.</p></noscript>
+</section>
+<section class="pron2 is-loading" id="pron" aria-labelledby="pronTitle">
+<span class="kicker">Pronóstico de lluvia · se actualiza todos los días</span>
+<h2 id="pronTitle">¿Cuánta lluvia viene para la cuenca del río Paraguay?</h2>
+<p class="pron-sub">Mirá cómo avanza la lluvia día por día. Acercate con el zoom y tocá el mapa para ver la lluvia en tu zona.</p>
+<div class="pron-grid">
+<div class="pron-mapbox">
+<div class="pron-map"><div id="pronMapa" role="region" aria-label="Mapa de la lluvia prevista en la cuenca del río Paraguay hasta Pilar"></div>
+<div class="pron-chips" role="group" aria-label="Qué lluvia mostrar"><button type="button" data-modo="dia" aria-pressed="true">Día por día</button><button type="button" data-modo="acum" aria-pressed="false">Acumulado</button></div>
+<div class="pron-ley" id="pronLey"></div></div>
+<div class="pron-player"><button type="button" class="pron-play" id="pronPlay" aria-label="Reproducir la animación"><svg class="i-play" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3l12 7-12 7z"/></svg><svg class="i-pause" viewBox="0 0 20 20" aria-hidden="true"><rect x="4" y="3" width="4" height="14" rx="1"/><rect x="12" y="3" width="4" height="14" rx="1"/></svg></button>
+<div class="pron-tl"><div class="pron-when"><span id="pronCuando" aria-live="polite">Cargando mapa…</span><span id="pronModo"></span></div><div class="pron-ticks" id="pronTicks"></div></div></div>
+</div>
+<div class="pron-side">
+<div class="pron-tabs" role="tablist" aria-label="Período del pronóstico"><button type="button" role="tab" data-tab="hoy" aria-selected="true">Hoy<span class="pron-xs"> y mañana</span></button><button type="button" role="tab" data-tab="d7" aria-selected="false" tabindex="-1">7 días</button><button type="button" role="tab" data-tab="d15" aria-selected="false" tabindex="-1">15 días</button><button type="button" role="tab" data-tab="pilar" aria-selected="false" tabindex="-1">Para Pilar</button></div>
+<div class="pron-card" id="pronCard" role="tabpanel" aria-live="polite"><span class="pron-tag">Pronóstico de lluvia</span><h3>Cargando…</h3></div>
+<p class="pron-meta" id="pronMeta"></p>
+</div>
+</div>
+<noscript><p>Para ver el mapa de lluvia activá JavaScript.</p></noscript>
 </section>
 <section class="explain" aria-labelledby="understand"><div><span class="kicker">La lectura del puerto</span><h2 id="understand">¿Qué significan los 8,47 metros?</h2>
 <p>Es la altura que marca la regla de medición del puerto de Pilar. Cada puerto tiene su propio punto de referencia. Esta cifra por sí sola no indica la profundidad del río ni cuánto podría inundarse una calle.</p></div>
@@ -153,7 +173,7 @@
 <details><summary>¿Qué muestran los intervalos de confianza?</summary><div class="detailsbody"><p>Las franjas del 50 %, 80 % y 95 % reflejan la incertidumbre de la estimación estadística. El nivel real puede quedar fuera de ellas, especialmente durante crecidas extremas.</p><p>Los intervalos se refieren al ajuste del modelo. No representan una garantía ni una probabilidad de que el río permanezca dentro de esas franjas.</p></div></details>
 
 <details><summary>Fuentes de información</summary><div class="detailsbody">
-<p>La Dirección de Meteorología e Hidrología (DMH) publica las observaciones. El equipo de CPI-CTC-TIRSA S.A. elaboró las estimaciones para Pilar con datos hasta el 21 de diciembre de 2026. Esta edición del informe es fija: solo la sección «Niveles medidos» se actualiza sola.</p>
+<p>La Dirección de Meteorología e Hidrología (DMH) publica las observaciones. El equipo de CPI-CTC-TIRSA S.A. elaboró las estimaciones para Pilar con datos hasta el 21 de diciembre de 2026. Esta edición del informe es fija: solo las secciones «Niveles medidos» y «Lluvia prevista» se actualizan solas.</p>
 <ul class="resources"><li><a href="https://www.meteorologia.gov.py/nivel-rio/vermas_convencional.php?code=2000086255">Escala de Pilar</a></li><li><a href="https://www.meteorologia.gov.py/nivel-rio/indexconvencional.php">Estaciones del Paraguay y del Paraná</a></li><li><a href="https://www.meteorologia.gov.py/nivel-rio/vermas_diario.php?code=2000086260">Estación de Villa Florida</a></li><li><a href="https://www.meteorologia.gov.py/wp-content/uploads/2026/12/INFORME_FINAL_IV_FORO_HIDROCLIMATICO_LUQUE2026-1.pdf#page=4">Perspectiva trimestral del IV Foro Hidroclimático (PDF)</a></li><li><a href="https://www.chc.ucsb.edu/data/chirps3">Lluvia estimada CHIRPS v3 (UCSB)</a></li></ul>
 <p>La serie histórica de Pilar incluye registros desde 1932. Las observaciones y las previsiones se identifican por separado en los gráficos.</p>
 </div></details>

@@ -13,6 +13,13 @@ Edición del 21 de diciembre de 2026.
   - `data/niveles_dmh.json`: las 5 últimas mediciones de cada estación (lo que muestra la página).
   - `data/historial_dmh.csv`: todas las mediciones vistas, acumuladas (base de datos que crece sola).
 - Las estaciones se editan en la lista `ESTACIONES` de `scripts/actualizar_niveles_dmh.py`.
+- La sección «Lluvia prevista» (`pronostico.js`, mapa con Leaflet) también se actualiza sola. El workflow `.github/workflows/actualizar-pronostico.yml` corre cada 2 horas `scripts/actualizar_pronostico_lluvia.py`; cuando el Climate Hazards Center publica la emisión del día (cerca de las 06:30 de Paraguay) lee el pronóstico CHIRPS3-GEFS a 16 días (celdas de 5 km) solo para el recuadro de la cuenca y guarda:
+  - `data/lluvia/grilla.png`: la lluvia de los 16 días en una imagen en grises (la página la colorea y la anima; mm = (valor / 5)²).
+  - `data/pronostico_lluvia.json`: cifras de la cuenca y de Pilar para las pestañas, y el normal climatológico.
+  - `data/historial_pronostico.csv`: una fila por emisión para la cuenca entera, las 9 cuencas y las 26 subcuencas (archivo para verificar el pronóstico y entrenar el modelo).
+  - Geometrías en `data/cuencas/`: `cuenca_pilar.geojson` (unión de las 26 subcuencas de `Cuencas_pagina.shp`), `paraguay.geojson`, `cuencas_principales.geojson` y `subcuencas.geojson`.
+  - Mapa base: Esri World Street Map (sin clave, con atribución). Dependencias del script: `scripts/requirements-pronostico.txt`.
+- GitHub desactiva los workflows programados si el repositorio pasa unos 60 días sin actividad; los commits automáticos cuentan como actividad.
 
 Elaborado por CPI-CTC-TIRSA S.A.
 
