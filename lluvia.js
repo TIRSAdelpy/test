@@ -1,5 +1,5 @@
 'use strict';
-/* Mapas de lluvia: comparador, crecidas animadas y mosaico de años. Datos en lluvia-datos.js y crecida-AAAA.js */
+/* Comparación de lluvia, crecidas animadas y serie histórica diaria. */
 (()=>{
 const L=window.LLUVIA;if(!L)return;
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
@@ -91,7 +91,7 @@ if(P){
  const ready={};let E=null,t=0,on=false,raf=0,last=0,cur='';
  const get=k=>ready[k]||(ready[k]=new Promise((ok,no)=>{const s=document.createElement('script');s.src='crecida-'+k+'.js';s.onerror=()=>{delete ready[k];no()};s.onload=()=>{const e=window.CRECIDAS[k];load(e.img).then(i=>{const c=document.createElement('canvas');c.width=i.width;c.height=i.height;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(i,0,0);
   e.fr=e.f.map((_,n)=>{const d=x.getImageData(n%e.nc*L.cols,(n/e.nc|0)*L.rows,L.cols,L.rows).data,u=new Uint8Array(N);for(let j=0;j<N;j++)u[j]=d[j*4];return u});
-  e.d=e.f.map(day);e.t0=+e.d[0];e.t1=e.t0+(e.l.length-1)*DAY;ok(e)},no)};document.head.append(s)}));
+  e.d=e.f.map(day);e.t0=+day(e.l0);e.t1=e.t0+(e.l.length-1)*DAY;ok(e)},no)};document.head.append(s)}));
  const X=ms=>(ms-E.t0)/(E.t1-E.t0)*600,YY=v=>190-(v-2)/8.6*170;
  function chart(){
   let p='',mx=-1,mi=0;E.l.forEach((v,i)=>{if(v==null)return;p+=(p?'L':'M')+X(E.t0+i*DAY).toFixed(1)+' '+YY(v).toFixed(1);if(v>mx){mx=v;mi=i}});
@@ -105,39 +105,56 @@ if(P){
   const a=E.fr[i],b=E.fr[j];for(let k=0;k<N;k++)buf[k]=lut[((a[k]+(b[k]-a[k])*u)*8)|0];
   octx.putImageData(im,0,0);paint(cv,off,{line:'#9fc3d03d',edge:'#d7edf4'});
   const w=i+Math.round(u),e=E.d[w],now=+E.d[i]+(E.d[j]-E.d[i])*(t-i),q=E.l[Math.min(E.l.length-1,Math.round((now-E.t0)/DAY))],x=X(now);
-  $('#peliFecha').textContent=span(add(e,-14),e);$('#peliMm').innerHTML=num(E.mm[w])+' <small>mm</small>';$('#peliM').innerHTML=(q==null?'–':num(q,2))+' <small>m</small>';
+  $('#peliFecha').textContent=span(add(e,-14),e);const source=e>=day(E.imergDesde)?(add(e,-14)<day(E.imergDesde)?'CHIRPS v3 + IMERG':'IMERG'):'CHIRPS v3';$('#peliFuente').textContent=source;$('#peliMm').innerHTML=num(E.mm[w])+' <small>mm</small>';$('#peliM').innerHTML=(q==null?'–':num(q,2))+' <small>m</small>';
   $('#pcr').setAttribute('width',Math.max(0,x));const l=$('#pcl');l.setAttribute('x1',x);l.setAttribute('x2',x);const c=$('#pcd');c.setAttribute('cx',x);c.setAttribute('cy',q==null?-20:YY(q));
   rg.value=t/n*1000;rg.style.setProperty('--f',t/n*100+'%');rg.setAttribute('aria-valuetext',span(add(e,-14),e))}
  const state=v=>{on=v;pb.classList.toggle('on',v);$('span',pb).textContent=v?'Pausa':'Reproducir';if(v){last=0;raf=requestAnimationFrame(tick)}else cancelAnimationFrame(raf)};
  function tick(ts){if(!on)return;if(last)t+=Math.min(80,ts-last)/430;last=ts;const n=E.f.length-1;if(t>=n){t=n;show();state(false);return}show();raf=requestAnimationFrame(tick)}
  const pick=(k,auto)=>{cur=k;state(false);$$('[data-crecida]',P).forEach(b=>b.setAttribute('aria-pressed',b.dataset.crecida===k));P.classList.add('wait');
-  return get(k).then(e=>{if(cur!==k)return;P.classList.remove('wait');E=e;t=0;chart();show();if(auto&&!calm)state(true)},()=>{if(cur===k){P.classList.remove('wait');$('#peliFecha').textContent='No se pudo cargar esta crecida'}})};
+  return get(k).then(e=>{if(cur!==k)return;P.classList.remove('wait');E=e;t=E.focus?Math.max(0,E.f.indexOf(E.focus)):0;chart();show();if(auto&&!calm&&!E.focus)state(true)},()=>{if(cur===k){P.classList.remove('wait');$('#peliFecha').textContent='No se pudo cargar esta crecida'}})};
  $$('[data-crecida]',P).forEach(b=>b.addEventListener('click',()=>pick(b.dataset.crecida,true)));
  pb.addEventListener('click',()=>{if(!E)return;if(!on&&t>=E.f.length-1)t=0;state(!on)});
  rg.addEventListener('input',()=>{if(!E)return;state(false);t=rg.value/1000*(E.f.length-1);show()});
  const scrub=e=>{if(!E)return;const r=svg.getBoundingClientRect(),ms=E.t0+Math.max(0,Math.min(1,(e.clientX-r.left)/r.width))*(E.t1-E.t0);state(false);let i=0;while(i<E.d.length-2&&+E.d[i+1]<=ms)i++;t=Math.min(E.d.length-1,i+(ms-E.d[i])/(E.d[i+1]-E.d[i]));show()};
  let sd=false;svg.addEventListener('pointerdown',e=>{sd=true;svg.setPointerCapture(e.pointerId);scrub(e)});svg.addEventListener('pointermove',e=>sd&&scrub(e));['pointerup','pointercancel'].forEach(n=>svg.addEventListener(n,()=>sd=false));
  new ResizeObserver(show).observe(cv);
- seen(P,()=>pick('2015').then(()=>seen(cv,()=>{if(!calm&&cur==='2015'&&t===0)state(true)})),'500px');
+ seen(P,()=>{if(!cur)pick('1983')},'500px');
 }
 
-/* 3. Mosaico de años */
-const M=$('#mosaico');
-if(M){
- const g=$('.mos',M),box=$('.sw',M),yrs=Object.keys(L.an);
- seen(M,()=>{
-  const sw=swipe(box,load(L.an[2026].i),'2026');
-  const pick=(y,mv)=>{const a=L.an[y];sw.left(a.i,y,y);$$('.mo',g).forEach(b=>b.setAttribute('aria-pressed',b.dataset.y===y));
-   $('#mosTxt').innerHTML=`<b>${y}</b> · ${span(day(a.a),day(a.e))} · <b>${num(a.mm)} mm</b> frente a <b>${num(L.an[2026].mm)} mm</b> del 1 al 15 de diciembre de 2026`;
-   if(mv){const r=box.getBoundingClientRect();if(r.top<0||r.top>innerHeight*.7)box.scrollIntoView({behavior:calm?'auto':'smooth',block:'center'})}};
-  yrs.forEach(y=>{const b=document.createElement(y==='2026'?'div':'button');b.className='mo'+(y==='2026'?' now':'');b.dataset.y=y;b.innerHTML=`<canvas></canvas><b>${y}</b><small>${Math.round(L.an[y].mm)} mm</small>`;g.append(b);
-   load(L.an[y].i).then(i=>{const c=$('canvas',b),f=()=>paint(c,i,{smooth:true,mini:true});new ResizeObserver(f).observe(c)});
-   if(y!=='2026'){b.setAttribute('aria-label',`Comparar ${y} con 2026`);b.addEventListener('click',()=>pick(y,true))}});
-  $$('[data-orden]',M).forEach(o=>o.addEventListener('click',()=>{$$('[data-orden]',M).forEach(x=>x.setAttribute('aria-pressed',x===o));
-   const el=$$('.mo',g),A=el.map(e=>e.getBoundingClientRect());
-   el.slice().sort((a,b)=>o.dataset.orden==='mm'?L.an[b.dataset.y].mm-L.an[a.dataset.y].mm:a.dataset.y-b.dataset.y).forEach(e=>g.append(e));
-   if(!calm)el.forEach((e,i)=>{const r=e.getBoundingClientRect();e.animate([{transform:`translate(${A[i].left-r.left}px,${A[i].top-r.top}px)`},{transform:'none'}],{duration:650,easing:'cubic-bezier(.2,.8,.2,1)'})})}));
-  pick('2008')},'300px');
+/* 3. Serie diaria en toda la cuenca */
+const R=$('#lluvia-diaria');
+if(R&&L.daily){
+ const year=$('#rainArchiveYear',R),date=$('#rainArchiveDay',R),out=$('#rainArchiveValue',R),svg=$('#rainArchiveChart',R);
+ for(const y of Object.keys(L.daily))year.add(new Option(y,y,y==='1983',y==='1983'));
+ let values=[], coord;
+ const utc=i=>new Date(Date.UTC(Number(year.value),0,1+i));
+ const x=i=>48+i*728/(values.length-1);
+ function active(){
+  const i=Number(date.value),mm=values[i],d=utc(i),label=fd(d)+' '+d.getUTCFullYear();
+  const point=$('#rainArchivePoint',svg);
+  point.setAttribute('visibility',mm==null?'hidden':'visible');
+  if(mm!=null){point.setAttribute('cx',x(i));point.setAttribute('cy',coord(mm));}
+  out.textContent=label+' · '+(mm==null?'sin 15 días completos':num(mm)+' mm');
+  date.setAttribute('aria-valuetext',out.textContent);
+ }
+ function draw(){
+  values=L.daily[year.value];
+  date.max=values.length-1;
+  date.value=year.value==='1983'?148:values.lastIndexOf(Math.max(...values));
+  const ymax=Math.ceil(Math.max(...values)/25)*25;
+  coord=v=>200-176*v/ymax;
+  const svgText=(a,b,t,anchor)=>'<text x="'+a+'" y="'+b+'" text-anchor="'+anchor+'">'+t+'</text>';
+  let plot=svgText(48,15,'mm','start');
+  for(let v=0;v<=ymax;v+=25){const y=coord(v);plot+='<path d="M48 '+y+'H776"/>'+svgText(42,y+4,v,'end');}
+  for(const m of [0,2,4,6,8,10]){
+   const i=(Date.UTC(Number(year.value),m,1)-Date.UTC(Number(year.value),0,1))/DAY;
+   if(i<values.length)plot+=svgText(x(i),222,MES[m],m===0?'start':'middle');
+  }
+  let trace='', open=false;
+  values.forEach((v,i)=>{if(v==null){open=false;return;}trace+=(open?'L':'M')+x(i).toFixed(1)+' '+coord(v).toFixed(1);open=true;});
+  svg.innerHTML=plot+'<path class="daily-rain-trace" d="'+trace+'"/><circle id="rainArchivePoint" r="5"/>';
+  active();
+ }
+ year.addEventListener('change',draw);date.addEventListener('input',active);draw();
 }
-
 })();

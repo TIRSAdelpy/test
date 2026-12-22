@@ -1,25 +1,31 @@
 # Río Paraguay en Pilar
 
-Página informativa del nivel del río Paraguay en el puerto de Pilar y previsión orientativa a tres días.
-Edición del 21 de diciembre de 2026.
+Página informativa del nivel del río Paraguay en el puerto de Pilar, previsión orientativa a tres días y proyección exploratoria hasta siete días, niveles de las estaciones de la DMH y lluvia prevista en la cuenca.
 
 - Los niveles observados provienen de la Dirección de Meteorología e Hidrología (DMH), https://www.meteorologia.gov.py/
-- La previsión es experimental y orientativa. No reemplaza los avisos oficiales de la DMH.
-- La sección de lluvia y la de «28 años» usan CHIRPS v3 (UCSB). El código está en `lluvia.js`, los mapas en `lluvia-datos.js` y cada crecida animada en `crecida-AAAA.js`.
-- Los nombres del equipo se editan en `index.html`, en el bloque `EQUIPO: NOMBRES`.
+- La previsión es experimental y orientativa. P10 y P90 se basan en errores históricos; P50 conserva la trayectoria central. No reemplaza los avisos oficiales de la DMH.
+- El archivo pluvial de 1981 a 2026 usa CHIRPS v3 (UCSB), con IMERG para el 1 al 20 de diciembre de 2026. El código está en `lluvia.js`, los mapas en `lluvia-datos.js` y cada crecida animada en `crecida-AAAA.js`.
+- Los nombres del equipo se editan en `index.html`, en el bloque `AUTORES: NOMBRES`.
 - Sitio estático (HTML, CSS y JavaScript). No necesita servidor ni base de datos.
-- El informe y el pronóstico de 3 días son una edición fija: cada nueva edición requiere recalcular los valores y reemplazar `index.html` y `niveles.js`.
-- La sección «Niveles medidos» (`dmh.js`) SÍ se actualiza sola. Un workflow de GitHub Actions (`.github/workflows/actualizar-niveles.yml`) corre cada hora `scripts/actualizar_niveles_dmh.py`, que lee las 6 estaciones de la DMH y guarda:
-  - `data/niveles_dmh.json`: las 5 últimas mediciones de cada estación (lo que muestra la página).
-  - `data/historial_dmh.csv`: todas las mediciones vistas, acumuladas (base de datos que crece sola).
-- Las estaciones se editan en la lista `ESTACIONES` de `scripts/actualizar_niveles_dmh.py`.
-- La sección «Lluvia prevista» (`pronostico.js`, mapa con Leaflet) también se actualiza sola. El workflow `.github/workflows/actualizar-pronostico.yml` corre cada 2 horas `scripts/actualizar_pronostico_lluvia.py`; cuando el Climate Hazards Center publica la emisión del día (cerca de las 06:30 de Paraguay) lee el pronóstico CHIRPS3-GEFS a 16 días (celdas de 5 km) solo para el recuadro de la cuenca y guarda:
-  - `data/lluvia/grilla.png`: la lluvia de los 16 días en una imagen en grises (la página la colorea y la anima; mm = (valor / 5)²).
-  - `data/pronostico_lluvia.json`: cifras de la cuenca y de Pilar para las pestañas, y el normal climatológico.
-  - `data/historial_pronostico.csv`: una fila por emisión para la cuenca entera, las 9 cuencas y las 26 subcuencas (archivo para verificar el pronóstico y entrenar el modelo).
-  - Geometrías en `data/cuencas/`: `cuenca_pilar.geojson` (unión de las 26 subcuencas de `Cuencas_pagina.shp`), `paraguay.geojson`, `cuencas_principales.geojson` y `subcuencas.geojson`.
-  - Mapa base: Esri World Street Map (sin clave, con atribución). Dependencias del script: `scripts/requirements-pronostico.txt`.
-- GitHub desactiva los workflows programados si el repositorio pasa unos 60 días sin actividad; los commits automáticos cuentan como actividad.
+
+## Lo que se actualiza solo (GitHub Actions)
+
+### Niveles y previsión de Pilar — `.github/workflows/actualizar-niveles.yml`
+Todos los días a las 9:00 (hora de Paraguay):
+1. `scripts/actualizar_niveles_dmh.py` lee las 6 estaciones de la DMH (Pilar, Asunción, Alberdi, Paso de Patria, Villa Florida y Pozo Hondo) y guarda `data/niveles_dmh.json` (últimas 8 lecturas) y `data/historial_dmh.csv` (todas las lecturas, se acumula).
+2. `scripts/pronosticar_pilar.py` recalcula la previsión de 7 días (P10, P50, P90) con `data/base_pilar_2026.csv` + el historial, y guarda `data/pronostico_pilar.json`.
+
+Lo usan la portada y el gráfico (`app.js`) y la barra de estaciones (`dmh.js`). Sin datos nuevos se conservan la última lectura y la última emisión.
+
+### Lluvia prevista CHIRPS-GEFS — `.github/workflows/actualizar-pronostico.yml`
+Cada 2 horas revisa si el Climate Hazards Center (UCSB) publicó la corrida del día (cerca de las 06:30 de Paraguay). Si ya está guardada, termina sin descargar nada. Si hay una nueva, `scripts/actualizar_pronostico_lluvia.py` lee el pronóstico a 16 días (celdas de 5 km) para el recuadro de la cuenca, todo Paraguay y el sur hasta Uruguay, y guarda:
+- `data/lluvia/grilla.png`: la lluvia de los 16 días en una imagen en grises (la página la colorea y la anima; mm = (valor / 5)²).
+- `data/pronostico_lluvia.json`: lluvia diaria de la cuenca hasta Pilar, de Paraguay, de Pilar y de Asunción, y el normal climatológico.
+- `data/historial_pronostico.csv`: una fila por corrida para la cuenca, las 9 cuencas y las 26 subcuencas (para verificar el pronóstico y entrenar modelos).
+
+Lo usan el mapa animado (`pronostico.js`, con Leaflet y el mapa de calles de Esri) y la tarjeta «Lluvia prevista» de la sección Lluvia. Geometrías en `data/cuencas/`. Dependencias: `scripts/requirements-pronostico.txt`.
+
+GitHub desactiva los workflows programados si el repositorio pasa unos 60 días sin actividad; los commits automáticos cuentan como actividad.
 
 Elaborado por CPI-CTC-TIRSA S.A.
 

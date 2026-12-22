@@ -1,9 +1,32 @@
 'use strict';
 /* Sección "Lluvia prevista" (CHIRPS-GEFS).
    Izquierda: mapa de calles (Esri) con la lluvia de cada celda de 5 km, animada día por día.
-   Derecha: pestañas Hoy y mañana / 7 días / 15 días / Para Pilar, con los mm de cada día y una animación de lluvia
+   Derecha: pestañas Para Pilar / Para Paraguay, con los mm de cada día y una animación de lluvia
    que se hace más intensa cuantos más mm caen en el día que muestra el mapa.
    Datos: data/pronostico_lluvia.json + data/lluvia/grilla.png (workflow de GitHub) y data/niveles_dmh.json. */
+/* Tarjeta "Lluvia prevista" de la sección Lluvia: se completa sola con la última corrida (10 días). */
+(function () {
+ const card = document.getElementById('lluvia-prevista');
+ if (!card) return;
+ const MES = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
+ const f = iso => { const d = new Date(iso + 'T12:00:00Z'); return d.getUTCDate() + ' ' + MES[d.getUTCMonth()]; };
+ const n1 = v => v == null ? '–' : v.toFixed(1).replace('.', ',');
+ fetch('data/pronostico_lluvia.json', {cache: 'no-cache'}).then(r => r.ok ? r.json() : null).then(p => {
+  if (!p || !p.cuenca) return;
+  const d = p.dias.slice(0, 10), v = p.cuenca.diario.slice(0, 10);
+  let k = 0;
+  for (let i = 1; i < v.length - 1; i++) if ((v[i] || 0) + (v[i + 1] || 0) > (v[k] || 0) + (v[k + 1] || 0)) k = i;
+  const a = d[0].slice(0, 4), em = p.emision.split('-');
+  card.querySelector('#rpPeriodo').textContent = f(d[0]) + '–' + f(d[9]) + ' ' + d[9].slice(0, 4) + ' · CHIRPS3-GEFS';
+  card.querySelector('#rpValor').textContent = n1(p.cuenca.acum['10']);
+  card.querySelector('#rpTexto').innerHTML = 'El ' + f(d[k]) + ' y ' + f(d[k + 1]) + ' concentran <b>' + n1((v[k] || 0) + (v[k + 1] || 0)) + ' mm</b>.';
+  card.querySelector('#rpTabla').innerHTML = d.map((x, i) => '<tr><th scope="row">' + f(x) + '</th><td>' + n1(v[i]) + '</td></tr>').join('');
+  const l = card.querySelector('#rpCorrida');
+  l.href = 'https://data.chc.ucsb.edu/products/CHIRPS-GEFS/v3/daily/global/' + em.join('/') + '/';
+  l.textContent = 'Corrida del ' + f(p.emision);
+ }).catch(() => {});
+})();
+
 (function () {
  const root = document.getElementById('pron');
  if (!root || !window.L) return;
@@ -16,7 +39,8 @@
  const PASO_MS = 1300, REFRESCO_MS = 30 * 60 * 1000;
  const PILAR = [-26.86, -58.30];
  const reducir = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
- const RANGO = {hoy: [0, 1], d7: [0, 6], d15: [0, 14], pilar: [0, 6]};
+ const RANGO = {pilar: [0, 6], paraguay: [0, 6]};
+ const PY = [[-27.7, -62.8], [-19.2, -54.1]];
 
  const iso2d = iso => new Date(iso + 'T12:00:00Z');
  const fCorta = iso => { const d = iso2d(iso); return d.getUTCDate() + ' ' + MES[d.getUTCMonth()]; };
@@ -26,14 +50,13 @@
  const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
  const etiqueta = i => i === 0 ? 'Hoy' : i === 1 ? 'Mañana' : null;
 
- let P = null, N = null, G = null, dia = 0, timer = null, tab = 'hoy';
+ let P = null, N = null, G = null, dia = 0, timer = null, tab = 'pilar';
  const DEC = new Float32Array(256);
  for (let v = 0; v < 256; v++) DEC[v] = (v / 5) ** 2;
 
  /* ---------------- mapa ---------------- */
  // Recuadro del raster (el mismo que usa el script). No se deja alejar más allá: el mapa siempre queda cubierto.
- let LIMITE = L.latLngBounds([[-31.0, -69.5], [-11.0, -50.5]]);
- const VISTA = L.latLngBounds([[-27.6, -66.0], [-14.2, -53.5]]);
+ let LIMITE = L.latLngBounds([[-35.5, -69.5], [-11.0, -50.5]]);
  const mapa = L.map($('#pronMapa'), {zoomControl: false, scrollWheelZoom: false, maxZoom: 12, zoomSnap: 0.25,
   maxBounds: LIMITE, maxBoundsViscosity: 1, worldCopyJump: false});
  L.control.zoom({position: 'topright', zoomInTitle: 'Acercar', zoomOutTitle: 'Alejar'}).addTo(mapa);
@@ -48,8 +71,7 @@
  }
  function vistaInicial() {
   limitarZoom();
-  const z = Math.max(mapa.getMinZoom(), mapa.getBoundsZoom(VISTA, false));
-  mapa.setView(VISTA.getCenter(), z, {animate: false});
+  mapa.setView(PILAR, Math.max(mapa.getMinZoom(), 8), {animate: false});
  }
  vistaInicial();
  mapa.on('resize', limitarZoom);
@@ -118,8 +140,9 @@
 
  /* ---------------- reproductor ---------------- */
  const btn = $('#pronPlay'), ticks = $('#pronTicks');
+ const serieTab = () => tab === 'paraguay' && P.paraguay ? P.paraguay : P.cuenca;
  function dibujarTicks() {
-  const v = P.cuenca.diario, mx = Math.max(1, ...v.map(x => x || 0));
+  const v = serieTab().diario, mx = Math.max(1, ...v.map(x => x || 0));
   ticks.innerHTML = '';
   P.dias.forEach((iso, i) => {
    const b = document.createElement('button');
@@ -139,9 +162,9 @@
   });
   const iso = P.dias[i], et = etiqueta(i);
   $('#pronCuando').textContent = cap(fDia(iso)) + ' ' + fCorta(iso) + (et ? ' · ' + et : '');
-  $('#pronModo').textContent = mm(P.cuenca.diario[i]) + ' mm en promedio';
+  $('#pronModo').textContent = mm(serieTab().diario[i]) + ' mm ' + (tab === 'paraguay' ? 'en Paraguay' : 'en la cuenca');
   root.querySelectorAll('.pron-dias [data-d]').forEach(r => r.classList.toggle('now', +r.dataset.d === i));
-  lluvia.objetivo(tab === 'pilar' ? (P.pilar.diario[i] || 0) : (P.cuenca.diario[i] || 0));
+  lluvia.objetivo(tab === 'pilar' ? (P.pilar.diario[i] || 0) : ((P.paraguay || P.cuenca).diario[i] || 0));
  }
  function siguiente() {
   const [ini, fin] = RANGO[tab];
@@ -227,72 +250,71 @@
   tarjeta();
   if (!G) return;
   if (delUsuario) {
-   if (id === 'pilar') mapa.flyTo(PILAR, 9, {duration: reducir ? 0 : 1.2});
-   else if (mapa.getZoom() > mapa.getBoundsZoom(VISTA) + 0.5) mapa.flyToBounds(VISTA, {duration: reducir ? 0 : 1});
+   if (id === 'pilar') mapa.flyTo(PILAR, 8, {duration: reducir ? 0 : 1.2});
+   else mapa.flyToBounds(PY, {padding: [10, 10], duration: reducir ? 0 : 1.2});
   }
+  dibujarTicks();
   irA(RANGO[id][0]);
   if (!reducir) { pausar(); reproducir(); }
  }
- function titulo(n) {
-  const c = P.cuenca, cl = c.clase[String(n)], s = n >= 15 ? 'Quincena' : 'Semana';
-  if (cl === 'muy_alta') return s + ' muy lluviosa en la cuenca';
-  if (cl === 'alta') return s + ' más lluviosa que lo normal';
-  if (cl === 'baja') return s + ' con poca lluvia';
-  if (cl === 'normal') return s + ' con lluvias normales';
-  return 'Lluvia prevista en la cuenca';
+ function titulo(b, n) {
+  const cl = b.clase[String(n)];
+  if (cl === 'muy_alta') return 'Semana muy lluviosa';
+  if (cl === 'alta') return 'Semana más lluviosa que lo normal';
+  if (cl === 'baja') return 'Semana con poca lluvia';
+  if (cl === 'normal') return 'Semana con lluvias normales';
+  return 'Lluvia prevista para la semana';
  }
  function pill(clase, pct) {
   const t = {muy_alta: ['▲▲', 'Mucha más lluvia que lo normal', 'up'], alta: ['▲', 'Más lluvia que lo normal', 'up'],
    normal: ['●', 'Normal para esta época', 'flat'], baja: ['▼', 'Menos lluvia que lo normal', 'down']}[clase];
   return t ? '<span class="pron-pill ' + t[2] + '"><i aria-hidden="true">' + t[0] + '</i>' + t[1] + (pct != null && clase !== 'normal' ? ' (' + pct + ' %)' : '') + '</span>' : '';
  }
- // Lista día por día: fecha, barra y mm. La fila del día que muestra el mapa queda resaltada.
- function listaDias(n, conPilar) {
-  const v = P.cuenca.diario.slice(0, n), pv = P.pilar.diario.slice(0, n);
-  const mx = Math.max(5, ...v.map(x => x || 0), ...(conPilar ? pv.map(x => x || 0) : []));
-  return '<ol class="pron-dias' + (n > 7 ? ' compacta' : '') + (conPilar ? ' con-pilar' : '') + '">' +
-   (conPilar ? '<li class="cab"><span></span><span>Cuenca (promedio)</span><span>Pilar</span></li>' : '') +
+ // Lista día por día: fecha, barra y mm (serie principal) y una segunda columna (ciudad).
+ // La fila del día que muestra el mapa queda resaltada.
+ function listaDias(n, serie, nombre, serie2, nombre2) {
+  const v = serie.slice(0, n), pv = serie2 ? serie2.slice(0, n) : [];
+  const mx = Math.max(5, ...v.map(x => x || 0), ...pv.map(x => x || 0));
+  return '<ol class="pron-dias con-pilar">' +
+   '<li class="cab"><span></span><span>' + nombre + '</span><span>' + (nombre2 || '') + '</span></li>' +
    v.map((x, i) => {
     const iso = P.dias[i], et = etiqueta(i);
-    const fila = '<span class="d"><b>' + (et || cap(fDiaC(iso))) + '</b> ' + fCorta(iso) + '</span>' +
-     '<span class="b"><i style="width:' + Math.max(2, (x || 0) / mx * 100).toFixed(0) + '%"></i><em>' + mm(x) + ' mm</em></span>';
-    return '<li data-d="' + i + '" tabindex="0" role="button" aria-label="Ver ' + fDia(iso) + ' ' + fCorta(iso) + ' en el mapa">' + fila +
-     (conPilar ? '<span class="p">' + mm(pv[i]) + ' mm</span>' : '') + '</li>';
+    return '<li data-d="' + i + '" tabindex="0" role="button" aria-label="Ver ' + fDia(iso) + ' ' + fCorta(iso) + ' en el mapa">' +
+     '<span class="d"><b>' + (et || cap(fDiaC(iso))) + '</b> ' + fCorta(iso) + '</span>' +
+     '<span class="b"><i style="width:' + Math.max(2, (x || 0) / mx * 100).toFixed(0) + '%"></i><em>' + mm(x) + ' mm</em></span>' +
+     '<span class="p">' + (serie2 ? mm(pv[i]) + ' mm' : '') + '</span></li>';
    }).join('') + '</ol>';
  }
  function tarjeta() {
   const c = P.cuenca, body = $('#pronCardBody');
   let h = '';
-  if (tab === 'hoy') {
-   const t = (c.diario[0] || 0) + (c.diario[1] || 0);
-   const head = t < 2 ? 'Casi sin lluvia hoy y mañana' : t < 8 ? 'Lluvias aisladas hoy y mañana' : t < 20 ? 'Llueve en buena parte de la cuenca' : 'Lluvias fuertes hoy y mañana';
-   h = '<span class="pron-tag">Hoy y mañana</span><h3>' + head + '</h3>' + listaDias(2, true) +
-    '<p class="pron-say">Promedio sobre la cuenca del río Paraguay hasta Pilar, y la lluvia prevista en la ciudad de Pilar.</p>';
-  } else if (tab === 'd7' || tab === 'd15') {
-   const n = tab === 'd7' ? 7 : 15, k = String(n);
-   h = '<span class="pron-tag">Próximos ' + n + ' días</span><h3>' + titulo(n) + '</h3>' +
-    '<p class="pron-tot"><b>' + mm(c.acum[k]) + ' mm</b> en total ' + pill(c.clase[k], c.pct_normal[k]) + '</p>' + listaDias(n, false) +
-    '<p class="pron-say">mm por día, en promedio sobre la cuenca hasta Pilar.</p>';
+  if (tab === 'paraguay') {
+   const py = P.paraguay || c;
+   h = '<span class="pron-tag">Para Paraguay · próximos 7 días</span><h3>' + titulo(py, 7) + '</h3>' +
+    '<p class="pron-tot"><b>' + mm(py.acum['7']) + ' mm</b> en promedio en todo el país ' + pill(py.clase['7'], py.pct_normal['7']) + '</p>' +
+    listaDias(7, py.diario, 'Paraguay (promedio)', P.asuncion && P.asuncion.diario, 'Asunción') +
+    '<p class="pron-say">mm de lluvia por día: promedio sobre todo el territorio paraguayo y en la celda de 5 km de Asunción.</p>';
   } else {
    const e = ((N && N.estaciones) || []).find(s => s.id === 'pilar'), ms = (e && e.mediciones) || [];
-   if (!ms.length) h = '<span class="pron-tag">Para Pilar</span><h3>Sin datos recientes del nivel en Pilar</h3>' + listaDias(7, true);
+   let cab = '<span class="pron-tag">Para Pilar · próximos 7 días</span>';
+   if (!ms.length) cab += '<h3>Lluvia prevista para Pilar y la cuenca</h3>';
    else {
-    const u = ms[0], prev = ms[1], viejo = ms[ms.length - 1];
+    const u = ms[0], prev = ms[1], viejo = ms[Math.min(ms.length - 1, 4)];
     const dAyer = prev ? Math.round((u.nivel_m - prev.nivel_m) * 100) : null;
     const nd = Math.max(1, Math.round((iso2d(u.fecha) - iso2d(viejo.fecha)) / 864e5));
     const tasa = (u.nivel_m - viejo.nivel_m) * 100 / nd;
     const arriba = ['asuncion', 'alberdi'].map(id => ((N && N.estaciones) || []).find(s => s.id === id)).filter(s => s && s.mediciones && s.mediciones.length > 1)
-     .map(s => { const a = s.mediciones, d = Math.max(1, Math.round((iso2d(a[0].fecha) - iso2d(a[a.length - 1].fecha)) / 864e5)); return (a[0].nivel_m - a[a.length - 1].nivel_m) * 100 / d; });
+     .map(s => { const a = s.mediciones, k = Math.min(a.length - 1, 4), d = Math.max(1, Math.round((iso2d(a[0].fecha) - iso2d(a[k].fecha)) / 864e5)); return (a[0].nivel_m - a[k].nivel_m) * 100 / d; });
     const tA = arriba.length ? arriba.reduce((x, y) => x + y, 0) / arriba.length : 0, cl7 = c.clase['7'];
     const head = tasa >= 3 ? 'El río en Pilar sigue subiendo' : tasa <= -3 ? 'El río en Pilar está bajando' : 'El río en Pilar está estable';
-    const sigue = tA >= 3 ? (cl7 === 'alta' || cl7 === 'muy_alta' ? 'Aguas arriba también sube y se espera más lluvia que lo normal: <b>la subida seguiría.</b>' : 'Aguas arriba también sube: <b>la subida seguiría.</b>')
-     : tA <= -3 ? (cl7 === 'baja' ? 'Aguas arriba baja y se espera poca lluvia: <b>el descenso seguiría.</b>' : 'Aguas arriba el río baja.') : 'Aguas arriba el río está estable.';
-    h = '<span class="pron-tag">Para Pilar</span><h3>' + head + '</h3>' +
-     '<p class="pron-tot"><b>' + u.nivel_m.toFixed(2).replace('.', ',') + ' m</b> el ' + fCorta(u.fecha) +
-     (dAyer != null ? ' <span class="pron-pill ' + (dAyer > 0 ? 'up' : dAyer < 0 ? 'down' : 'flat') + '">' + (dAyer >= 0 ? '+' : '−') + Math.abs(dAyer) + ' cm</span>' : '') + '</p>' +
-     '<p class="pron-say">' + sigue + '</p>' + listaDias(7, true) +
-     '<p class="pron-foot">Nivel medido por la DMH. Lectura orientativa: no es un pronóstico numérico del nivel.</p>';
+    const sigue = tA >= 3 ? (cl7 === 'alta' || cl7 === 'muy_alta' ? 'Aguas arriba también sube y en la cuenca se espera más lluvia que lo normal.' : 'Aguas arriba también sube.')
+     : tA <= -3 ? (cl7 === 'baja' ? 'Aguas arriba baja y en la cuenca se espera poca lluvia.' : 'Aguas arriba el río baja.') : 'Aguas arriba el río está estable.';
+    cab += '<h3>' + head + '</h3><p class="pron-tot"><b>' + u.nivel_m.toFixed(2).replace('.', ',') + ' m</b> el ' + fCorta(u.fecha) +
+     (dAyer != null ? ' <span class="pron-pill ' + (dAyer > 0 ? 'up' : dAyer < 0 ? 'down' : 'flat') + '">' + (dAyer >= 0 ? '+' : '−') + Math.abs(dAyer) + ' cm</span>' : '') +
+     '</p><p class="pron-say">' + sigue + ' <a href="#prevision">Ver la previsión del nivel</a></p>';
    }
+   h = cab + listaDias(7, c.diario, 'Cuenca hasta Pilar (promedio)', P.pilar.diario, 'Pilar') +
+    '<p class="pron-foot">mm de lluvia por día. Nivel medido por la DMH.</p>';
   }
   body.innerHTML = h;
   body.querySelectorAll('.pron-dias [data-d]').forEach(r => {
@@ -321,12 +343,12 @@
    cargarGrilla(p.grilla, p.emision).then(g => {
     G = g; root.classList.remove('is-loading');
     LIMITE = g.bounds; mapa.setMaxBounds(LIMITE); limitarZoom();
-    dibujarTicks(); elegir(tab, false);
+    elegir(tab, false);
     if (reducir) irA(0);
    }).catch(() => { $('#pronCuando').textContent = 'No se pudo cargar el mapa de lluvia'; });
   });
  }
- elegir('hoy', false);
+ elegir('pilar', false);
  cargar();
  setInterval(cargar, REFRESCO_MS);
  document.addEventListener('visibilitychange', () => { if (document.hidden) pausar(); });

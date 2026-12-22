@@ -2,11 +2,11 @@
 <html lang="es-PY">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Río Paraguay en Pilar · 21 de diciembre de 2026 | CPI-CTC-TIRSA S.A.</title>
-<meta name="description" content="Nivel en el puerto de Pilar, evolución del río Paraguay y previsión orientativa del 22 al 24 de diciembre de 2026. Datos de la DMH y análisis de CPI-CTC-TIRSA S.A.">
+<title>Río Paraguay en Pilar · 22 de diciembre de 2026 | CPI-CTC-TIRSA S.A.</title>
+<meta name="description" content="Nivel en el puerto de Pilar, evolución del río Paraguay y previsión orientativa hasta el 25 y proyección exploratoria hasta el 29 de diciembre de 2026. Datos de la DMH y análisis de CPI-CTC-TIRSA S.A.">
 <meta name="theme-color" content="#075e89">
 <meta property="og:title" content="Río Paraguay en Pilar · CPI-CTC-TIRSA S.A.">
-<meta property="og:description" content="La escala marcó 8,47 m. Consultá la evolución del río y la previsión para el 22, 23 y 24 de diciembre.">
+<meta property="og:description" content="La escala marcó 8,65 m el 22 de diciembre. Consultá la evolución del río y la previsión emitida el 22.">
 <meta property="og:image" content="https://tirsadelpy.github.io/Niveles_Pilar/pilar.webp">
 <link rel="preload" href="pilar.webp" as="image"><link rel="preload" href="bold.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="stylesheet" href="style.css">
@@ -25,50 +25,61 @@
 <a class="skip" href="#nivel">Ir al nivel del río</a>
 <header><div class="wrap head">
 <a href="#inicio" class="brand" aria-label="CPI-CTC-TIRSA S.A., inicio"><img id="cpi" src="cpi.webp" alt="Centro Paraguayo de Ingenieros"><span class="ctcbox"><img id="ctc" src="ctc.webp" alt="CTC"></span><img id="logo" src="tirsa.webp" alt="TIRSA S.A."></a>
-<nav id="nav" aria-label="Secciones"><a href="#evolucion">Nivel y previsión</a><a href="#dmh">Estaciones</a><a href="#pron">Lluvia prevista</a><a href="#historica">Crecida de 1983</a><a href="#cuenca">La cuenca</a><a href="#lluvia">Lluvia</a><a href="#anios">28 años</a><a href="#datos">Fuentes y previsión</a></nav>
+<nav id="nav" aria-label="Secciones"><a href="#evolucion">Nivel y previsión</a><a href="#dmh">Estaciones</a><a href="#pron">Lluvia prevista</a><a href="#historica">Crecida de 1983</a><a href="#cuenca">La cuenca</a><a href="#lluvia">Lluvia</a><a href="#anios">Archivo de lluvias</a><a href="#datos">Fuentes y previsión</a></nav>
 <div class="tools"><button class="action" id="share" aria-label="Compartir"><svg class="ico"><use href="#shareIcon"/></svg>Compartir</button><button id="menu" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav"><svg class="ico" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button></div>
 </div></header>
-<aside class="older" hidden id="past"><div class="wrap">Estás viendo el informe del 21 de diciembre de 2026. <a href="https://www.meteorologia.gov.py/nivel-rio/vermas_convencional.php?code=2000086255">Consultá la última lectura de la DMH</a>.</div></aside>
+<aside class="older" hidden id="past"><div class="wrap"><span id="editionNotice">El gráfico y la previsión corresponden a la edición del 22 de diciembre de 2026.</span> <a href="#nivel">Ver la última lectura en la portada</a>.</div></aside>
 <main>
 <section class="hero" id="nivel"><div class="wrap"><div class="heroText">
-<div class="date"><time datetime="2026-12-21">21 de diciembre de 2026</time><span>Ñeembucú, Paraguay</span></div>
+<div class="date"><time id="readingDate" datetime="2026-12-22">22 de diciembre de 2026</time><span>Ñeembucú, Paraguay</span></div>
 <h1>Río Paraguay en Pilar</h1>
-<div class="reading"><strong>8,47 <span>m</span></strong><div class="changes"><div><svg class="ico"><use href="#trend"/></svg><b>+19 cm</b> en 24 horas</div><div><svg class="ico"><use href="#trend"/></svg><b>+1,44 m</b> en 7 días</div></div></div>
-<p>El río sigue subiendo, pero cada vez más despacio.</p>
-<div class="source">Nivel observado en el puerto de Pilar · DMH</div>
+<div class="reading"><strong id="readingLevel">8,65 <span>m</span></strong><div class="changes" id="readingChanges"><div><svg class="ico"><use href="#trend"/></svg><b id="readingDayChange">+18 cm</b> en 24 horas</div><div><svg class="ico"><use href="#trend"/></svg><b id="readingWeekChange">+1,38 m</b> en 7 días</div></div></div>
+<p id="readingStatus" role="status" hidden></p>
+<div class="source">Última lectura disponible en el puerto de Pilar · <a href="https://www.meteorologia.gov.py/nivel-rio/vermas_convencional.php?code=2000086255">DMH</a></div>
 </div><div class="photo"><img src="pilar.webp" id="landscape" alt="Vista aérea de la ciudad de Pilar y su defensa costera" fetchpriority="high"></div></div></section>
 <div class="wrap mainbody">
-<div class="panels">
-<section class="panel" id="evolucion">
-<div class="plothead"><h2>Evolución del nivel</h2><div class="tabs" aria-label="Período del gráfico" role="group"><button data-period="7" aria-pressed="true">7 días</button><button data-period="14" aria-pressed="false">14 días</button><button data-period="30" aria-pressed="false">30 días</button><button data-period="1" aria-pressed="false" title="Ampliar la previsión del 22 al 24 de diciembre">Previsión</button></div></div>
-<div class="legend"><span>Observado</span><span>Estimado</span><div class="icLegend" title="Intervalos de confianza del ajuste">IC <i class="ci50"></i>50 % <i class="ci80"></i>80 % <i class="ci95"></i>95 %</div><label class="compare"><input type="checkbox" id="compare" checked><i></i>Crecida 1982–83</label></div>
-<div class="plot" id="plot">
-<svg id="chart" aria-label="Nivel diario en metros. Usá las flechas del teclado para consultar cada día." tabindex="0" role="slider" aria-valuemin="0" aria-valuemax="9" aria-valuenow="6"></svg><div class="tip" id="tip" hidden></div>
-</div>
-<noscript>El nivel pasó de 7,03 m el 14 de diciembre a 8,47 m el 21. Para ver la curva interactiva, activá JavaScript.</noscript>
-<div class="graphfoot"><span id="dates">15 al 24 de diciembre de 2026</span><button class="link" id="viewTable">Ver tabla</button></div><p class="vs" id="vs">El 21 de diciembre de 1982, Pilar marcaba <b>8,49 m</b> y el nivel bajaba. El mismo día de 2026 marcó <b>8,47 m</b> y seguía subiendo.</p>
-</section>
-<section class="panel forecast" id="prevision"><div class="forecasthead"><h2>Próximos 3 días</h2></div>
-<p>El río podría seguir subiendo. Todavía no se sabe cuándo alcanzará su punto más alto.</p>
-<table class="preds" aria-label="Nivel estimado e intervalos de confianza en metros"><thead><tr><th scope="col">Metros</th><th scope="col">22 dic</th><th scope="col">23 dic</th><th scope="col">24 dic</th></tr></thead>
-<tbody><tr class="estimate"><th scope="row">Nivel</th><td>8,68</td><td>8,91</td><td>9,15</td></tr>
-<tr><th scope="row"><i class="ci50"></i>IC 50 %</th><td>8,67–8,69</td><td>8,87–8,91</td><td>9,06–9,16</td></tr>
-<tr><th scope="row"><i class="ci80"></i>IC 80 %</th><td>8,66–8,70</td><td>8,84–8,94</td><td>9,01–9,20</td></tr>
-<tr><th scope="row"><i class="ci95"></i>IC 95 %</th><td>8,65–8,71</td><td>8,81–8,96</td><td>8,93–9,25</td></tr>
-</tbody></table>
-<p class="hint"><b>¿Cómo leer las franjas?</b> Los intervalos de confianza (IC) muestran cuánto cambia la estimación al repetir el ajuste. La franja oscura reúne el 50 % central de los resultados. Las más claras abarcan el 80 % y el 95 %. El nivel real puede quedar fuera de las tres.</p>
-<a class="link" href="#confianza">¿Qué tan precisa es la previsión?</a></section>
-</div>
-<div class="publicnote"><svg class="ico"><use href="#info"/></svg><div>Estas estimaciones no son alertas oficiales. Para tomar decisiones de seguridad, consultá los <a href="https://www.meteorologia.gov.py/">avisos de la DMH</a> y seguí las indicaciones de las autoridades locales.</div></div>
 <section class="dmhbar" id="dmh" aria-labelledby="dmhTitle">
 <div class="dmhbar-head"><h2 id="dmhTitle"><span class="kicker">Niveles medidos · DMH</span>Nivel del río hoy</h2><p class="dmhmeta" id="dmhMeta" role="status"></p></div>
 <div class="dmhgrid" id="dmhGrid" aria-busy="true" aria-live="polite"><p class="dmhmsg">Cargando niveles…</p></div>
 <noscript><p>Consultá los niveles en la <a href="https://www.meteorologia.gov.py/nivel-rio/indexconvencional.php">página de la DMH</a>.</p></noscript>
 </section>
+<div class="panels">
+<section class="panel" id="evolucion">
+<div class="plothead"><h2>Evolución del nivel</h2><div class="tabs" aria-label="Período del gráfico" role="group"><button data-period="7" aria-pressed="true">7 días</button><button data-period="14" aria-pressed="false">14 días</button><button data-period="30" aria-pressed="false">30 días</button><button data-period="1" aria-pressed="false" title="Ampliar la previsión">Previsión</button></div></div>
+<div class="legend"><span>Observado</span><span>P50 · Estimación central</span><span class="percentile-legend">Franja P10–P90</span><label class="compare"><input type="checkbox" id="compare" checked><i></i>Crecida 1982–83</label></div>
+<div class="plot" id="plot">
+<svg id="chart" aria-label="Nivel diario en metros. Usá las flechas del teclado para consultar cada día." tabindex="0" role="slider" aria-valuemin="0" aria-valuemax="13" aria-valuenow="6"></svg><div class="tip" id="tip" hidden></div>
+</div>
+<noscript>El nivel pasó de 7,27 m el 15 de diciembre a 8,65 m el 22. Para ver la curva interactiva, activá JavaScript.</noscript>
+<div class="graphfoot"><span id="dates">16 al 29 de diciembre de 2026</span><button class="link" id="viewTable">Ver tabla</button></div><p class="vs" id="vs">El 22 de diciembre de 1982, Pilar marcaba <b>8,48 m</b> y el nivel bajaba. El mismo día de 2026 marcó <b>8,65 m</b> y seguía subiendo.</p>
+</section>
+<section class="panel forecast" id="prevision">
+<div class="forecasthead"><h2 id="forecastTitle">Previsión del 23 al 25 dic</h2></div>
+<p id="forecastIssue">Emisión experimental del 22 de diciembre. Niveles en metros en la escala de Pilar.</p>
+<table class="preds percentile-table" id="forecastShort" aria-label="Percentiles de la previsión en metros"><thead><tr><th scope="col">Fecha</th><th scope="col">P10</th><th scope="col">P50</th><th scope="col">P90</th></tr></thead><tbody>
+<tr><th scope="row">23 dic</th><td>8,81</td><td class="p50">8,83</td><td>8,87</td></tr>
+<tr><th scope="row">24 dic</th><td>8,97</td><td class="p50">9,02</td><td>9,09</td></tr>
+<tr><th scope="row">25 dic</th><td>9,15</td><td class="p50">9,22</td><td>9,33</td></tr>
+</tbody></table>
+<p class="hint">P50 es la estimación central. P10 y P90 muestran cómo variaron las estimaciones en la prueba histórica.</p>
+<details open><summary id="forecastLongTitle">Proyección exploratoria del 26 al 29 dic</summary><div class="detailsbody"><table class="preds percentile-table" id="forecastLong" aria-label="Percentiles de la proyección exploratoria en metros"><thead><tr><th scope="col">Fecha</th><th scope="col">P10</th><th scope="col">P50</th><th scope="col">P90</th></tr></thead><tbody>
+<tr><th scope="row">26 dic</th><td>9,31</td><td class="p50">9,42</td><td>9,55</td></tr>
+<tr><th scope="row">27 dic</th><td>9,45</td><td class="p50">9,58</td><td>9,73</td></tr>
+<tr><th scope="row">28 dic</th><td>9,58</td><td class="p50">9,74</td><td>9,92</td></tr>
+<tr><th scope="row">29 dic</th><td>9,70</td><td class="p50">9,88</td><td>10,09</td></tr>
+</tbody></table><p id="forecastLongNote">Para el 28 y el 29, el ascenso de Alberdi queda fuera del rango del ajuste.</p></div></details>
+<details id="fin-de-diciembre"><summary>Escenarios del 30 y 31 dic · edición del 22</summary><div class="detailsbody"><table class="preds percentile-table" aria-label="Percentiles orientativos con CHIRPS3-GEFS en metros"><thead><tr><th scope="col">Fecha</th><th scope="col">P10</th><th scope="col">P50</th><th scope="col">P90</th></tr></thead><tbody>
+<tr><th scope="row">30 dic</th><td>9,75</td><td class="p50">9,95</td><td>10,15</td></tr>
+<tr><th scope="row">31 dic</th><td>9,76</td><td class="p50">10,00</td><td>10,22</td></tr>
+</tbody></table><p>Estos percentiles corresponden al escenario con CHIRPS3-GEFS. Con un escenario más lluvioso, la estimación central sube a <b>10,13 m</b> el 30 y a <b>10,23 m</b> el 31.</p><p><a href="#lluvia-prevista">Ver la lluvia prevista</a></p></div></details>
+<p class="hint" id="archiveVerification">El 22 se observaron <b>8,65 m</b>. La emisión anterior estimó <b>8,68 m</b>.</p>
+<a class="link" href="#confianza">Cómo se calcularon los percentiles</a></section>
+</div>
+<div class="publicnote"><svg class="ico"><use href="#info"/></svg><div>Estas estimaciones no son alertas oficiales. Para tomar decisiones de seguridad, consultá los <a href="https://www.meteorologia.gov.py/">avisos de la DMH</a> y seguí las indicaciones de las autoridades locales.</div></div>
 <section class="pron2 is-loading" id="pron" aria-labelledby="pronTitle">
 <span class="kicker">Pronóstico de lluvia · se actualiza todos los días</span>
-<h2 id="pronTitle">¿Cuánta lluvia viene para la cuenca del río Paraguay?</h2>
-<p class="pron-sub">Mirá cómo avanza la lluvia día por día. Elegí el período en las pestañas y acercate con el zoom para ver tu zona.</p>
+<h2 id="pronTitle">¿Cuánta lluvia viene?</h2>
+<p class="pron-sub">Mirá cómo avanza la lluvia día por día en los próximos 7 días. Elegí Pilar o todo Paraguay y acercate con el zoom para ver tu zona.</p>
 <div class="pron-grid">
 <div class="pron-mapbox">
 <div class="pron-map"><div id="pronMapa" role="region" aria-label="Mapa de la lluvia prevista en la cuenca del río Paraguay hasta Pilar"></div>
@@ -77,17 +88,17 @@
 <div class="pron-tl"><div class="pron-when"><span id="pronCuando" aria-live="polite">Cargando mapa…</span><span id="pronModo"></span></div><div class="pron-ticks" id="pronTicks"></div></div></div>
 </div>
 <div class="pron-side">
-<div class="pron-tabs" role="tablist" aria-label="Período del pronóstico"><button type="button" role="tab" data-tab="hoy" aria-selected="true">Hoy<span class="pron-xs"> y mañana</span></button><button type="button" role="tab" data-tab="d7" aria-selected="false" tabindex="-1">7 días</button><button type="button" role="tab" data-tab="d15" aria-selected="false" tabindex="-1">15 días</button><button type="button" role="tab" data-tab="pilar" aria-selected="false" tabindex="-1">Para Pilar</button></div>
+<div class="pron-tabs" role="tablist" aria-label="Lugar"><button type="button" role="tab" data-tab="pilar" aria-selected="true">Para Pilar</button><button type="button" role="tab" data-tab="paraguay" aria-selected="false" tabindex="-1">Para Paraguay</button></div>
 <div class="pron-card" id="pronCard" role="tabpanel"><canvas class="pron-lluvia" id="pronLluvia" aria-hidden="true"></canvas><div class="pron-body" id="pronCardBody"><span class="pron-tag">Pronóstico de lluvia</span><h3>Cargando…</h3></div></div>
 <p class="pron-meta" id="pronMeta"></p>
 </div>
 </div>
 <noscript><p>Para ver el mapa de lluvia activá JavaScript.</p></noscript>
 </section>
-<section class="explain" aria-labelledby="understand"><div><span class="kicker">La lectura del puerto</span><h2 id="understand">¿Qué significan los 8,47 metros?</h2>
+<section class="explain" aria-labelledby="understand"><div><span class="kicker">La lectura del puerto</span><h2 id="understand">¿Qué mide la escala de Pilar?</h2>
 <p>Es la altura que marca la regla de medición del puerto de Pilar. Cada puerto tiene su propio punto de referencia. Esta cifra por sí sola no indica la profundidad del río ni cuánto podría inundarse una calle.</p></div>
-<div class="speeds"><h3>¿Está bajando el río?</h3><p>El nivel aún aumenta. Lo que disminuyó fue la suba diaria.</p>
-<div class="step"><span>19 dic</span><i></i><b>+29 cm</b></div><div class="step"><span>20 dic</span><i></i><b>+24 cm</b></div><div class="step"><span>21 dic</span><i></i><b>+19 cm</b></div>
+<div class="speeds"><h3>La suba hasta el 22 de diciembre</h3><p>En esos tres días, el río seguía subiendo y la suba diaria se hizo menor.</p>
+<div class="step"><span>20 dic</span><i></i><b>+24 cm</b></div><div class="step"><span>21 dic</span><i style="width:42.75%"></i><b>+19 cm</b></div><div class="step"><span>22 dic</span><i style="width:40.5%"></i><b>+18 cm</b></div>
 </div></section>
 <section class="historic" id="historica"><div class="plothead"><div><div class="kicker">Registro histórico de Pilar</div><h2>La crecida de 1983</h2></div><div class="tabs" aria-label="Período histórico" role="group"><button data-history="all" aria-pressed="true">Todo el año</button><button data-history="peak" aria-pressed="false">Mayo y junio</button></div></div>
 <p>El <b>29 y 30 de mayo</b> el río alcanzó <b>10,05 m</b>, la mayor altura de la serie de Pilar desde 1932. La curva reconstruye lo que pasó ese año. No anticipa el pico de la crecida actual.</p>
@@ -114,15 +125,19 @@
 <article class="cpar"><h3>Río Paraná</h3><p>Se une con el Paraguay aguas abajo de Pilar. Cuando el Paraná está alto, puede dificultar la salida del agua del Paraguay. Este efecto se conoce como remanso.</p></article>
 </div></div>
 <details><summary>¿Cómo cambiaron las cinco estaciones?</summary>
-<div class="detailsbody"><p>Variación en las 48 horas que terminaron el 21 de diciembre. Cada nivel se mide respecto del cero de su propia escala.</p><div class="tablewrap">
-<table><thead><tr><th>Estación</th><th>19 dic</th><th>21 dic</th><th>Cambio</th></tr></thead><tbody>
-<tr><td>Pilar</td><td>8,04 m</td><td>8,47 m</td><td>+43 cm</td></tr><tr><td>Alberdi</td><td>8,60 m</td><td>9,10 m</td><td>+50 cm</td></tr><tr><td>Asunción</td><td>8,07 m</td><td>8,50 m</td><td>+43 cm</td></tr><tr><td>Villa Florida</td><td>5,81 m</td><td>5,79 m</td><td>−2 cm</td></tr><tr><td>Paso de Patria</td><td>8,20 m</td><td>8,62 m</td><td>+42 cm</td></tr>
+<div class="detailsbody"><p>Variación en las 24 horas que terminaron el 22 de diciembre. Cada nivel se mide respecto del cero de su propia escala.</p><div class="tablewrap">
+<table><thead><tr><th>Estación</th><th>21 dic</th><th>22 dic</th><th>Cambio</th></tr></thead><tbody>
+<tr><td>Pilar</td><td>8,47 m</td><td>8,65 m</td><td>+18 cm</td></tr><tr><td>Alberdi</td><td>9,10 m</td><td>9,34 m</td><td>+24 cm</td></tr><tr><td>Asunción</td><td>8,50 m</td><td>8,68 m</td><td>+18 cm</td></tr><tr><td>Villa Florida</td><td>5,80 m</td><td>5,82 m</td><td>+2 cm</td></tr><tr><td>Paso de Patria</td><td>8,62 m</td><td>8,70 m</td><td>+8 cm</td></tr>
 </tbody></table></div><p>Las variaciones simultáneas por sí solas no permiten calcular cuántos centímetros aporta cada río a Pilar.</p></div></details>
 <details><summary>¿La lluvia en el Pantanal influye enseguida?</summary><div class="detailsbody"><p>Los humedales del Pantanal almacenan agua y la liberan gradualmente. Pueden pasar meses hasta que se sienta parte del efecto aguas abajo. El plazo cambia con las lluvias, el agua ya almacenada y los aportes de otros ríos. Una tormenta aislada no permite asignar una fecha de llegada a Pilar.</p></div></details>
 <details><summary>¿Y qué podría pasar en enero y febrero de 2027?</summary><div class="detailsbody"><p>El IV Foro Hidroclimático estimó para Pilar un nivel máximo de entre 8,80 y 9,20 m en algún momento del trimestre de diciembre a febrero. Usó los niveles del 10 de diciembre y la crecida de 2015 como referencia.</p><p>El rango puede cambiar. No marca un techo ni una fecha para el pico. Para estimar cada semana de enero y febrero necesitamos conocer cómo evolucionan las lluvias y los caudales en la cuenca.</p><a href="https://www.meteorologia.gov.py/wp-content/uploads/2026/12/INFORME_FINAL_IV_FORO_HIDROCLIMATICO_LUQUE2026-1.pdf#page=4">Consultar el informe del Foro, pág. 4 (PDF)</a></div></details>
 </section>
 <section class="rain" id="lluvia" aria-labelledby="rainTitle"><span class="kicker">Lluvia en la cuenca · CHIRPS v3</span><h2 id="rainTitle">La lluvia de diciembre frente a otras crecidas</h2>
-<p>Entre el <b>1 y el 15 de diciembre de 2026</b> la cuenca del río Paraguay hasta Pilar recibió en promedio <b>128,7 mm</b>. Es <b>1,8 veces</b> lo que cayó del 11 al 25 de diciembre de 2015 y <b>2,24 veces</b> lo del 11 al 25 de mayo de 1983. Elegí una crecida y deslizá el mapa para compararlas.</p>
+<p class="rain-intro">Promedios ponderados por superficie en 26 subcuencas. La lluvia estimada y la prevista cubren períodos distintos.</p>
+<div class="rain-overview">
+<section class="rain-card" aria-labelledby="lluvia-estimada-titulo"><h3 id="lluvia-estimada-titulo">Lluvia estimada</h3><p class="rain-period">1–20 dic 2026 · IMERG</p><p class="rain-value"><strong>171,0</strong> mm</p><p>Del 16 al 20 de diciembre se acumularon <b>29,4 mm</b>.</p></section>
+<section class="rain-card" id="lluvia-prevista" aria-labelledby="lluvia-prevista-titulo"><h3 id="lluvia-prevista-titulo">Lluvia prevista</h3><p class="rain-period" id="rpPeriodo">Próximos 10 días · CHIRPS3-GEFS</p><p class="rain-value"><strong id="rpValor">–</strong> mm</p><p id="rpTexto">Se actualiza todos los días.</p><details><summary>Ver lluvia prevista por día</summary><div class="detailsbody"><div class="tablewrap"><table aria-label="Promedio diario de lluvia prevista en 26 subcuencas"><thead><tr><th scope="col">Fecha</th><th scope="col">Lluvia prevista (mm)</th></tr></thead><tbody id="rpTabla"></tbody></table></div></div></details><p class="rain-source"><a id="rpCorrida" href="https://data.chc.ucsb.edu/products/CHIRPS-GEFS/v3/daily/global/">Última corrida</a> · <a href="#pron">Ver el mapa animado</a> · <a href="#fin-de-diciembre">Escenarios del río</a></p></section></div>
+<h3 class="rain-compare-title">Lluvia durante las crecidas</h3><p>Elegí una crecida y deslizá el mapa para compararla con el 1–15 de diciembre de 2026. <a href="#anios">Ver la animación de 1983 y el archivo anual</a>.</p>
 <div class="rainapp">
 <div class="mapcol"><div class="sw"><noscript><img src="lluvia-cuenca.webp" alt="Mapas de lluvia en la cuenca para 1983, 1992, 2015 y 2026"></noscript></div><div class="rainlegend" data-legend role="img" aria-label="Escala de colores: de 0 a 450 milímetros acumulados en 15 días"></div></div>
 <div class="rainside">
@@ -140,38 +155,39 @@
 </div>
 <div class="raingrid">
 <div><h3>La fecha elegida importa</h3><p>La crecida de 2015–16 recibió más lluvia después de esa quincena. En los 15 días previos a su pico en Pilar, del 26 de diciembre al 9 de enero, cayeron unos <b>128 mm</b>: casi lo mismo que en diciembre de 2026.</p></div>
-<div><h3>Un evento en curso</h3><p>Las crecidas de 1983, 1992 y 2015–16 ya terminaron. La de 2026–27 sigue: continúan las lluvias y el pronóstico indica que seguirán. El dato de 2026 es preliminar, con información hasta el 15 de diciembre.</p></div>
+<div><h3>Un evento en curso</h3><p>Las crecidas de 1983, 1992 y 2015–16 ya terminaron. La de 2026–27 sigue: el mapa de esta comparación corresponde al 1–15 de diciembre. La animación histórica muestra estimaciones hasta el 20 de diciembre.</p></div>
 </div>
 <details><summary>¿Cómo se hizo la comparación?</summary><div class="detailsbody"><p>Se usó la estimación de lluvia CHIRPS versión 3 (Climate Hazards Center, Universidad de California en Santa Bárbara), en celdas de 5 × 5 km. Las quincenas de 1983 y 1992 son del 11 al 25 de mayo, la de 2015 es del 11 al 25 de diciembre y la de 2026 es del 1 al 15 de diciembre. No todas terminan justo antes del pico en Pilar. Los valores son el promedio de las celdas de cada zona. Los contornos de cuenca provienen de HydroBASINS nivel 8.</p><p>Los mapas de 1983, 1992 y 2026 se redibujaron a partir de la <a href="lluvia-cuenca.webp" target="_blank" rel="noopener">figura original</a>. Algunas celdas bajo los rótulos y los límites se completaron con las vecinas.</p><p>Más lluvia en 15 días no implica por sí sola una crecida mayor. El nivel en Pilar también depende del agua ya almacenada en la cuenca, del Pantanal y del río Paraná.</p><a href="https://www.chc.ucsb.edu/data/chirps3">Sobre CHIRPS v3</a></div></details>
 </section>
-<section class="rain years" id="anios" aria-labelledby="yearsTitle"><span class="kicker">1998–2026 · CHIRPS v3</span><h2 id="yearsTitle">28 años de lluvia sobre la cuenca</h2>
-<p>Mirá cómo avanzaron las lluvias en cada crecida mientras subía el río en Pilar.</p>
+<section class="rain years" id="anios" aria-labelledby="yearsTitle"><span class="kicker">Archivo diario · CHIRPS v3 e IMERG</span><h2 id="yearsTitle">La lluvia en la cuenca, de 1981 a 2026</h2>
+<p>La crecida de 1983 abre en el <b>29 de mayo</b>, cuando Pilar alcanzó <b>10,05 m</b>. Deslizá el control para recorrer el año y ver la lluvia acumulada en los 15 días previos a cada fecha.</p>
 <div class="peli" id="pelicula">
 <div class="pmap"><canvas role="img" aria-label="Mapa animado de la lluvia acumulada en 15 días en la cuenca"></canvas></div>
 <div class="pside">
-<div class="ptabs" role="group" aria-label="Crecida"><button data-crecida="1998" aria-pressed="false">1998</button><button data-crecida="2014" aria-pressed="false">2014</button><button data-crecida="2015" aria-pressed="true">2015–16</button><button data-crecida="2019" aria-pressed="false">2019</button><button data-crecida="2026" aria-pressed="false">2026</button></div>
-<div class="pdate"><small>Lluvia acumulada</small><strong id="peliFecha">Cargando…</strong></div>
+<div class="ptabs" role="group" aria-label="Crecida"><button data-crecida="1983" aria-pressed="true">1983</button><button data-crecida="1998" aria-pressed="false">1998</button><button data-crecida="2014" aria-pressed="false">2014</button><button data-crecida="2015" aria-pressed="false">2015–16</button><button data-crecida="2019" aria-pressed="false">2019</button><button data-crecida="2026" aria-pressed="false">2026</button></div>
+<div class="pdate"><small>Lluvia acumulada</small><strong id="peliFecha">Cargando…</strong><small class="peli-source" id="peliFuente"></small></div>
 <div class="pnums"><div><small>Promedio en la cuenca</small><b id="peliMm">–</b></div><div><small>Río en Pilar</small><b id="peliM">–</b></div></div>
 <svg id="peliNivel" viewBox="0 0 600 220" role="img" aria-label="Nivel diario del río en Pilar durante la crecida elegida"></svg>
 <div class="pctl"><button id="peliPlay"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="a" d="M7 4l13 8-13 8z"/><path class="b" d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg><span>Reproducir</span></button><input type="range" id="peliRango" min="0" max="1000" value="0" step="1" aria-label="Avanzar en el tiempo"></div>
 <div class="rainlegend dark" data-legend role="img" aria-label="Escala de colores: de 0 a 450 milímetros acumulados en 15 días"></div>
 </div></div>
-<div class="mosaic" id="mosaico">
-<div class="moshead"><div><h3>La quincena más lluviosa de cada año</h3><p>Tocá un año para compararlo con diciembre de 2026.</p></div><div class="tabs" role="group" aria-label="Orden del mosaico"><button data-orden="y" aria-pressed="true">Por año</button><button data-orden="mm" aria-pressed="false">Por lluvia</button></div></div>
-<div class="mosgrid"><div class="mapcol"><div class="sw"></div><p class="mostxt" id="mosTxt" aria-live="polite"></p><div class="rainlegend" data-legend role="img" aria-label="Escala de colores: de 0 a 450 milímetros acumulados en 15 días"></div></div><div class="mos"></div></div>
-</div>
-<details><summary>Sobre estos mapas</summary><div class="detailsbody"><p>Se elaboraron con los datos diarios de CHIRPS v3 de 1998 a 2026, sin el año 2000, sobre la misma cuenca de la sección anterior. En las animaciones hay un mapa cada cinco días y la transición entre ellos es visual.</p><p>Los datos diarios de 2026 llegan al 30 de noviembre. El mapa del 1 al 15 de diciembre de 2026 es el de la sección anterior y su dato es preliminar.</p></div></details>
+<section class="daily-rain" id="lluvia-diaria" aria-labelledby="lluvia-diaria-titulo">
+<div class="daily-rain-head"><div><h3 id="lluvia-diaria-titulo">Lluvia acumulada día por día</h3><p>Promedio de los 15 días que terminan en la fecha elegida.</p></div><label for="rainArchiveYear">Año <select id="rainArchiveYear"></select></label></div>
+<svg id="rainArchiveChart" viewBox="0 0 800 235" role="img" aria-label="Lluvia acumulada en 15 días, promedio de cuenca"></svg>
+<label for="rainArchiveDay">Fecha</label> <output id="rainArchiveValue" for="rainArchiveYear rainArchiveDay"></output><input id="rainArchiveDay" type="range" min="0" value="0">
+</section>
+<details><summary>Fuentes y períodos del archivo</summary><div class="detailsbody"><p>Los acumulados de 15 días se ponderan por superficie en las 26 subcuencas. El archivo usa CHIRPS v3 desde 1981 y el complemento IMERG del 1 al 20 de diciembre de 2026.</p><p>Las animaciones muestran mapas cada cinco días, con fechas adicionales alrededor del pico de 1983. La transición entre mapas es visual.</p><a href="https://www.chc.ucsb.edu/data/chirps3">Fuente histórica CHIRPS v3</a></div></details>
 </section>
 <section id="datos" class="methods">
 <span class="kicker">Fuentes y previsión</span><h2 id="confianza">¿Qué tan precisa es la previsión?</h2>
 <p>Con los datos del 15 al 21 de diciembre, el error promedio fue de aproximadamente <strong>5 cm a un día</strong> y <strong>14 cm a tres días</strong>, con siete comparaciones por plazo. El error puede ser mayor durante crecidas extremas.</p>
-<p>El ascenso reciente supera las variaciones usadas para ajustar la previsión. Conviene prestar atención a la tendencia general. Todavía no se incorporan las lluvias pronosticadas.</p>
-<details><summary>¿Cómo se estiman los niveles?</summary><div class="detailsbody"><p>Las estimaciones se basan en los registros históricos y las variaciones recientes de nivel en Pilar, Alberdi, Asunción, Villa Florida y Paso de Patria. El análisis permite anticipar posibles cambios del nivel en Pilar a corto plazo.</p><p>La previsión corresponde al 21 de diciembre de 2026. Su precisión depende de la evolución de la cuenca y de la disponibilidad de nuevas observaciones.</p></div></details>
-<details><summary>¿Qué muestran los intervalos de confianza?</summary><div class="detailsbody"><p>Las franjas del 50 %, 80 % y 95 % reflejan la incertidumbre de la estimación estadística. El nivel real puede quedar fuera de ellas, especialmente durante crecidas extremas.</p><p>Los intervalos se refieren al ajuste del modelo. No representan una garantía ni una probabilidad de que el río permanezca dentro de esas franjas.</p></div></details>
+<p>La precisión puede variar a medida que avanza la crecida. La curva de nivel usa lecturas de las estaciones. Los escenarios del 30 y 31 de la edición del 22 prueban un ajuste por lluvia.</p>
+<details open><summary>¿Cómo se calcularon P10, P50 y P90?</summary><div class="detailsbody"><p>P50 es la mediana de las variantes del pronóstico. P10 y P90 se recalculan alrededor de cada P50. Para estimar P10 y P90 se usó la dispersión central del 80 % de los errores históricos alrededor de su mediana. Se evaluaron años sucesivos de 1993 a 2025, con ajuste previo a cada año, para días que empezaron con Pilar en 7 m o más y una suba de al menos 10 cm en tres días.</p><p>Es una referencia empírica y no tiene cobertura garantizada en esta crecida. Para el 30 y 31 se usaron errores de una prueba con lluvia histórica observada y los valores centrales del escenario CHIRPS3-GEFS.</p></div></details>
+<details><summary>¿Cómo se estiman los niveles?</summary><div class="detailsbody"><p>Las estimaciones se basan en los registros históricos y las variaciones recientes de nivel en Pilar, Alberdi, Asunción, Villa Florida y Paso de Patria. El análisis permite anticipar posibles cambios del nivel en Pilar a corto plazo.</p><p>La previsión muestra la mediana de cuatro variantes que combinan las estaciones de distintas maneras. Si faltan lecturas recientes de otras estaciones, el modelo puede usar las del día anterior e indica ese rezago junto a la fecha de emisión.</p></div></details>
 
 <details><summary>Fuentes de información</summary><div class="detailsbody">
-<p>La Dirección de Meteorología e Hidrología (DMH) publica las observaciones. El equipo de CPI-CTC-TIRSA S.A. elaboró las estimaciones para Pilar con datos hasta el 21 de diciembre de 2026. Esta edición del informe es fija: solo las secciones «Niveles medidos» y «Lluvia prevista» se actualizan solas.</p>
-<ul class="resources"><li><a href="https://www.meteorologia.gov.py/nivel-rio/vermas_convencional.php?code=2000086255">Escala de Pilar</a></li><li><a href="https://www.meteorologia.gov.py/nivel-rio/indexconvencional.php">Estaciones del Paraguay y del Paraná</a></li><li><a href="https://www.meteorologia.gov.py/nivel-rio/vermas_diario.php?code=2000086260">Estación de Villa Florida</a></li><li><a href="https://www.meteorologia.gov.py/wp-content/uploads/2026/12/INFORME_FINAL_IV_FORO_HIDROCLIMATICO_LUQUE2026-1.pdf#page=4">Perspectiva trimestral del IV Foro Hidroclimático (PDF)</a></li><li><a href="https://www.chc.ucsb.edu/data/chirps3">Lluvia estimada CHIRPS v3 (UCSB)</a></li></ul>
+<p>La portada, las estaciones y la previsión del nivel se actualizan solas todos los días a las 9:00 con las lecturas de la DMH. La lluvia prevista (CHIRPS3-GEFS, Climate Hazards Center, UCSB) se actualiza sola cada mañana. La portada muestra la última lectura disponible de la DMH. El gráfico y las proyecciones muestran la última emisión disponible. La Dirección de Meteorología e Hidrología (DMH) publica las observaciones. El equipo de CPI-CTC-TIRSA S.A. elaboró las estimaciones para Pilar con datos hasta el 22 de diciembre de 2026. La lectura de Villa Florida del 21 corresponde al valor revisado por la DMH.</p>
+<ul class="resources"><li><a href="https://www.meteorologia.gov.py/nivel-rio/vermas_convencional.php?code=2000086255">Escala de Pilar</a></li><li><a href="https://www.meteorologia.gov.py/nivel-rio/indexconvencional.php">Estaciones del Paraguay y del Paraná</a></li><li><a href="https://www.meteorologia.gov.py/nivel-rio/vermas_diario.php?code=2000086260">Estación de Villa Florida</a></li><li><a href="https://www.meteorologia.gov.py/wp-content/uploads/2026/12/INFORME_FINAL_IV_FORO_HIDROCLIMATICO_LUQUE2026-1.pdf#page=4">Perspectiva trimestral del IV Foro Hidroclimático (PDF)</a></li><li><a href="https://www.chc.ucsb.edu/data/chirps3">Lluvia estimada CHIRPS v3 (UCSB)</a></li><li><a href="https://gpm.nasa.gov/data/imerg">Lluvia satelital IMERG (NASA)</a></li><li><a href="https://www.chc.ucsb.edu/data/chirps-gefs">Lluvia prevista CHIRPS-GEFS (UCSB)</a></li></ul>
 <p>La serie histórica de Pilar incluye registros desde 1932. Las observaciones y las previsiones se identifican por separado en los gráficos.</p>
 </div></details>
 </section>
@@ -184,6 +200,7 @@
 <li>Ing. Alberto Grissetti, MSc.</li>
 <li>Ing. Maria del Carmen Álvarez, MSc.</li>
 <li>Ing. Pamela Maldonado, MSc.</li>
+<li>Ing. Diego Gomez</li>
 <li>Lic. Mauricio Grissetti</li>
 <li>Consorcio CTC</li>
 <li>Centro Paraguayo de Ingenieros</li>
@@ -191,14 +208,20 @@
 <!-- ===== FIN AUTORES ===== -->
 </main>
 <footer><div class="wrap foot"><div><span>Responsables del informe</span><b>CPI-CTC-TIRSA S.A.</b></div><a href="#inicio">Volver al inicio</a></div></footer>
-<dialog id="tableDialog" aria-labelledby="tableTitle"><div class="dialogbar"><h2 id="tableTitle">Nivel diario en Pilar</h2><button class="close" aria-label="Cerrar">×</button></div><p id="periodText"></p><table><thead><tr><th>Fecha</th><th>Nivel</th><th>Dato</th><th id="thPast">1982</th></tr></thead><tbody id="leveltable"></tbody></table><h3>Previsión e intervalos de confianza</h3><table class="preds" aria-label="Nivel estimado e intervalos de confianza en metros"><thead><tr><th scope="col">Metros</th><th scope="col">22 dic</th><th scope="col">23 dic</th><th scope="col">24 dic</th></tr></thead>
-<tbody><tr class="estimate"><th scope="row">Nivel</th><td>8,68</td><td>8,91</td><td>9,15</td></tr>
-<tr><th scope="row"><i class="ci50"></i>IC 50 %</th><td>8,67–8,69</td><td>8,87–8,91</td><td>9,06–9,16</td></tr>
-<tr><th scope="row"><i class="ci80"></i>IC 80 %</th><td>8,66–8,70</td><td>8,84–8,94</td><td>9,01–9,20</td></tr>
-<tr><th scope="row"><i class="ci95"></i>IC 95 %</th><td>8,65–8,71</td><td>8,81–8,96</td><td>8,93–9,25</td></tr>
-</tbody></table><p>Las franjas reflejan la incertidumbre del ajuste. El nivel real puede quedar fuera de ellas.</p></dialog>
+<dialog id="tableDialog" aria-labelledby="tableTitle"><div class="dialogbar"><h2 id="tableTitle">Nivel diario en Pilar</h2><button class="close" aria-label="Cerrar">×</button></div><p id="periodText"></p><table><thead><tr><th>Fecha</th><th>Nivel</th><th>Dato</th><th id="thPast">1982</th></tr></thead><tbody id="leveltable"></tbody></table><h3 id="forecastDialogTitle">Percentiles del 23 al 29 de diciembre</h3><table class="preds percentile-table" id="forecastDialog" aria-label="P10, P50 y P90 en metros"><thead><tr><th scope="col">Fecha</th><th scope="col">P10</th><th scope="col">P50</th><th scope="col">P90</th></tr></thead><tbody>
+<tr><th scope="row">23 dic</th><td>8,81</td><td class="p50">8,83</td><td>8,87</td></tr>
+<tr><th scope="row">24 dic</th><td>8,97</td><td class="p50">9,02</td><td>9,09</td></tr>
+<tr><th scope="row">25 dic</th><td>9,15</td><td class="p50">9,22</td><td>9,33</td></tr>
+<tr><th scope="row">26 dic</th><td>9,31</td><td class="p50">9,42</td><td>9,55</td></tr>
+<tr><th scope="row">27 dic</th><td>9,45</td><td class="p50">9,58</td><td>9,73</td></tr>
+<tr><th scope="row">28 dic</th><td>9,58</td><td class="p50">9,74</td><td>9,92</td></tr>
+<tr><th scope="row">29 dic</th><td>9,70</td><td class="p50">9,88</td><td>10,09</td></tr>
+</tbody></table><h3>Escenarios con lluvia prevista · edición del 22 dic</h3><table class="preds percentile-table" aria-label="Percentiles orientativos con CHIRPS3-GEFS en metros"><thead><tr><th scope="col">Fecha</th><th scope="col">P10</th><th scope="col">P50</th><th scope="col">P90</th></tr></thead><tbody>
+<tr><th scope="row">30 dic</th><td>9,75</td><td class="p50">9,95</td><td>10,15</td></tr>
+<tr><th scope="row">31 dic</th><td>9,76</td><td class="p50">10,00</td><td>10,22</td></tr>
+</tbody></table></dialog>
 <dialog id="shareDialog" aria-labelledby="shareTitle"><div class="dialogbar"><h2 id="shareTitle">Compartir informe</h2><button class="close" aria-label="Cerrar">×</button></div>
-<p>Río Paraguay en Pilar · 21 de diciembre de 2026<br>CPI-CTC-TIRSA S.A.</p>
+<p>Río Paraguay en Pilar · 22 de diciembre de 2026<br>CPI-CTC-TIRSA S.A.</p>
 <button class="action mainbtn" id="copyurl"><svg class="ico"><use href="#copy"/></svg>Copiar enlace</button>
 <button class="action" id="picture"><svg class="ico"><use href="#pic"/></svg>Descargar imagen para redes</button>
 <input hidden id="shareurl" readonly aria-label="Enlace al informe"><div id="notice" role="status"></div>

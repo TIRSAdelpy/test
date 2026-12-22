@@ -6,7 +6,7 @@ Recolector de niveles del río publicados por la DMH (Dirección de Meteorologí
 Qué hace
   1. Baja la página de cada estación (6 en total).
   2. Extrae de la tabla las mediciones (fecha + nivel en metros; en Villa Florida también la lluvia).
-  3. Guarda las 5 últimas por estación en  data/niveles_dmh.json   (lo lee la página).
+  3. Guarda las 8 últimas por estación en  data/niveles_dmh.json   (lo lee la página).
   4. Acumula TODAS las mediciones vistas en  data/historial_dmh.csv (base de datos que crece sola).
 
 Solo usa la biblioteca estándar de Python (no hay que instalar nada).
@@ -55,7 +55,7 @@ ESTACIONES = [
     {"id": "pozo-hondo", "nombre": "Pozo Hondo", "rio": "Río Pilcomayo", "code": "2000086067", "tipo": "convencional"},
 ]
 
-N_ULTIMAS = 5            # mediciones que muestra la página por estación
+N_ULTIMAS = 8            # mediciones que muestra la página por estación
 DIAS_ATRAS_DIARIO = 30   # rango pedido a las estaciones tipo "diario"
 UMBRAL_DESACTUALIZADA = 3  # días sin dato nuevo para marcarla "desactualizada"
 NIVEL_MIN, NIVEL_MAX = -5.0, 25.0  # descarta lecturas absurdas
@@ -220,9 +220,12 @@ def main() -> int:
                 html = (args.fixtures / f"{est['id']}.html").read_text(encoding="utf-8")
             else:
                 html = descargar(url_estacion(est, hoy))
-            filas = parsear(html)
+            filas = [fila for fila in parsear(html) if fila["fecha"] <= hoy.isoformat()]
             if not filas:
                 raise RuntimeError("no se encontraron mediciones en la página (¿cambió el formato?)")
+            fecha_previa = (previo_por_id.get(est["id"]) or {}).get("ultima_fecha")
+            if fecha_previa and filas[0]["fecha"] < fecha_previa:
+                raise RuntimeError("la fuente devolvió datos anteriores a la última lectura guardada")
             registros.append(registro_ok(est, filas, hoy))
             vistas[est["id"]] = (est, filas)
             r = registros[-1]

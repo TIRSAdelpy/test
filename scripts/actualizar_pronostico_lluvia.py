@@ -40,10 +40,11 @@ ACUMULADOS = [2, 3, 5, 7, 10, 15]
 VENTANAS_NORMAL = [5, 10, 15]
 HORA_PUBLICACION_UTC = 9
 PAUSA_S = 1.0
-# Recuadro del mapa: la cuenca (-67,0 a -53,1 / -27,1 a -14,1) con margen amplio alrededor.
+# Recuadro del mapa: la cuenca (-67,0 a -53,1 / -27,1 a -14,1), todo Paraguay y el sur hasta Uruguay.
 # La página no deja alejarse más allá de este recuadro (así el mapa siempre queda cubierto de lluvia).
-CAJA = (-69.50, -31.00, -50.50, -11.00)
+CAJA = (-69.50, -35.50, -50.50, -11.00)   # al sur llega hasta Uruguay
 PILAR = (-58.30, -26.86)
+ASUNCION = (-57.63, -25.28)
 RAIZ = Path(__file__).resolve().parent.parent
 
 GDAL_ENV = dict(
@@ -160,7 +161,7 @@ def procesar(fuente, emision, nombres, data_dir):
     cuenca = geojson("cuenca_pilar.geojson")
     princ = geojson("cuencas_principales.geojson")
     subs = geojson("subcuencas.geojson")
-    unidades = {"cuenca": [f["geometry"] for f in cuenca]}
+    unidades = {"cuenca": [f["geometry"] for f in cuenca], "paraguay": [f["geometry"] for f in geojson("paraguay.geojson")]}
     unidades.update({f["properties"]["id"]: [f["geometry"]] for f in princ})
     unidades.update({f["properties"]["id"]: [f["geometry"]] for f in subs})
 
@@ -208,10 +209,11 @@ def procesar(fuente, emision, nombres, data_dir):
         pct = {k: (round(acum[k] / v * 100) if v and v > 0.5 else None) for k, v in norm.items()}
         return {"diario": [r1(x) for x in d], "acum": acum, "normal": norm, "pct_normal": pct, "clase": clase}
 
-    # Pilar: la celda que lo contiene
-    col = int((PILAR[0] - M.transform.c) / M.transform.a)
-    fila = int((PILAR[1] - M.transform.f) / M.transform.e)
-    pil = [r1(float(dias[i, fila, col])) if np.isfinite(dias[i, fila, col]) else None for i in range(N_DIAS)]
+    def celda(lon, lat):  # serie diaria de la celda de 5 km que contiene el punto
+        col = int((lon - M.transform.c) / M.transform.a)
+        fila = int((lat - M.transform.f) / M.transform.e)
+        return [r1(float(dias[i, fila, col])) if np.isfinite(dias[i, fila, col]) else None for i in range(N_DIAS)]
+    pil = celda(*PILAR)
 
     # Imagen de datos: 16 bandas de lluvia + 1 de máscara (255 dentro de la cuenca), apiladas verticalmente
     ny, nx = M.shape
@@ -234,6 +236,8 @@ def procesar(fuente, emision, nombres, data_dir):
         "cuenca": {"nombre": "Cuenca del río Paraguay hasta Pilar",
                    "area_km2": round(float(M.peso[M.m["cuenca"]].sum() * (res * 111.32) ** 2)), **bloque("cuenca")},
         "pilar": {"lon": PILAR[0], "lat": PILAR[1], "diario": pil},
+        "paraguay": {"nombre": "Paraguay", **bloque("paraguay")},
+        "asuncion": {"lon": ASUNCION[0], "lat": ASUNCION[1], "diario": celda(*ASUNCION)},
         "cuencas": [{"id": f["properties"]["id"], "nombre": f["properties"]["nombre"], **bloque(f["properties"]["id"])} for f in princ],
     }
     subbloques = {f["properties"]["id"]: bloque(f["properties"]["id"]) for f in subs}
