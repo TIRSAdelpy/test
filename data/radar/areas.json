@@ -1,14 +1,16 @@
 {
-  "nota": "Recuadros (oeste, sur, este, norte) en grados. Para cambiar un área, editar solo estos números.",
+  "nota": "Recuadros (oeste, sur, este, norte) en grados. 'caja' es lo que se procesa; 'vista' es lo que muestra el mapa fijo de la página (debe quedar dentro de 'caja'). Si se cambia 'caja', hay que borrar data/radar/ y reprocesar todo.",
   "areas": {
     "distrito": {
-      "nombre": "Distrito y localidades rurales",
+      "nombre": "Distrito",
       "caja": [-58.195, -26.285, -57.975, -26.115],
+      "vista": [-58.185, -26.255, -58.045, -26.140],
       "paso_m": 20
     },
     "urbano": {
       "nombre": "Casco urbano",
       "caja": [-58.162, -26.204, -58.120, -26.171],
+      "vista": [-58.162, -26.204, -58.120, -26.171],
       "paso_m": 10
     }
   }
