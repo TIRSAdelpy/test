@@ -1,17 +1,11 @@
 {
-  "nota": "Recuadros (oeste, sur, este, norte) en grados. 'caja' es lo que se procesa; 'vista' es lo que muestra el mapa fijo de la página (debe quedar dentro de 'caja'). Si se cambia 'caja', hay que borrar data/radar/ y reprocesar todo.",
+  "nota": "Recuadros (oeste, sur, este, norte) en grados. 'caja' es lo que se procesa; 'vista' es lo que muestra el mapa fijo (centrado en el pueblo de Alberdi, -58.143 / -26.187). Si se cambia 'caja', hay que borrar data/radar/ y reprocesar todo; 'vista' se puede cambiar sin reprocesar.",
   "areas": {
     "distrito": {
-      "nombre": "Distrito",
-      "caja": [-58.195, -26.285, -57.975, -26.115],
-      "vista": [-58.185, -26.255, -58.045, -26.140],
+      "nombre": "Distrito de Alberdi",
+      "caja": [-58.300, -26.290, -57.986, -26.084],
+      "vista": [-58.228, -26.250, -58.058, -26.124],
       "paso_m": 20
-    },
-    "urbano": {
-      "nombre": "Casco urbano",
-      "caja": [-58.162, -26.204, -58.120, -26.171],
-      "vista": [-58.162, -26.204, -58.120, -26.171],
-      "paso_m": 10
     }
   }
 }
