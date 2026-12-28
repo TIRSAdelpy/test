@@ -108,53 +108,47 @@
 
 <!-- ═══════════════════════ PESTAÑA 2 · INUNDACIÓN (RADAR) ═══════════════════════ -->
 <div class="vista" id="vista-radar" role="tabpanel" aria-labelledby="tab-radar" hidden>
-<div class="wrap mainbody">
-<section class="al-radar" id="radar-mapa" aria-labelledby="radarTitle">
-<span class="kicker">Radar Sentinel-1 · Copernicus (ESA) · se actualiza solo</span>
-<h2 id="radarTitle">¿Cuánta superficie está bajo agua?</h2>
-<p class="al-sub">El radar del satélite ve a través de las nubes, de día y de noche. El agua refleja muy poca señal y aparece oscura; eso permite medir qué parte del área tiene agua en cada pasada. Hay una pasada cada pocos días.</p>
-<div class="al-radar-grid">
-<div class="al-mapbox">
-<div class="al-controles">
-<div class="al-seg" role="group" aria-label="Área"><button type="button" data-area="distrito" aria-pressed="true">Distrito</button><button type="button" data-area="urbano" aria-pressed="false">Casco urbano</button></div>
-<div class="al-seg" role="group" aria-label="Capa"><button type="button" data-capa="color" aria-pressed="true">Falso color</button><button type="button" data-capa="agua" aria-pressed="false">Agua detectada</button><button type="button" data-capa="ambas" aria-pressed="false">Ambas</button></div>
+<section class="al-rh" id="radar-mapa" aria-labelledby="radarTitle">
+<div class="wrap al-rh-head">
+<div><span class="kicker">Radar Sentinel-1 · Copernicus (ESA) · se actualiza solo</span>
+<h2 id="radarTitle">La crecida vista desde el espacio</h2></div>
+<div class="al-rh-ctrl">
+<div class="al-vistas" role="group" aria-label="Vista"><button type="button" data-area="distrito" aria-pressed="true">Distrito</button><button type="button" data-area="urbano" aria-pressed="false">Casco urbano</button></div>
+<div class="al-capas" role="group" aria-label="Capa"><button type="button" class="c-desborde" data-capa="desborde" aria-pressed="true">Desborde</button><button type="button" class="c-radar" data-capa="radar" aria-pressed="false">Radar</button><button type="button" class="c-ambas" data-capa="ambas" aria-pressed="false">Radar + desborde</button></div>
 </div>
-<div class="al-map" id="radarMapa" role="region" aria-label="Mapa de radar de Alberdi"></div>
-<div class="al-tiempo">
+</div>
+<div class="al-mapa-marco">
+<div class="al-map al-map-grande" id="radarMapa" role="img" aria-label="Imagen de radar de Alberdi"></div>
+<div class="al-ficha" id="radarFicha" aria-live="polite"><span class="al-ficha-f">Cargando pasadas…</span></div>
+<div class="al-leyenda" id="radarLeyenda"></div>
+</div>
+<div class="wrap al-tiempo">
 <button type="button" class="al-paso" id="radarAnt" aria-label="Pasada anterior">‹</button>
-<input type="range" id="radarRango" min="0" max="0" value="0" aria-label="Fecha de la pasada">
+<div class="al-pista"><input type="range" id="radarRango" min="0" max="0" value="0" aria-label="Fecha de la pasada"><div class="al-pista-f" id="radarExtremos"></div></div>
 <button type="button" class="al-paso" id="radarSig" aria-label="Pasada siguiente">›</button>
 </div>
-<p class="al-fecha" id="radarFecha" aria-live="polite">Cargando pasadas…</p>
-</div>
-<div class="al-radar-side">
-<div class="al-cifras" id="radarCifras"></div>
-<details class="al-leer"><summary>¿Cómo leer los colores?</summary>
-<p><b>Falso color:</b> rojo = señal VV, verde = señal VH, azul = diferencia VV−VH (en decibeles). La tierra firme y la vegetación se ven amarillo verdosas; el agua abierta, oscura o azul violácea; las zonas urbanas, muy claras.</p>
-<p><b>Agua detectada:</b> píxeles con señal VV menor a <span id="radarUmbral">−18</span> dB después de suavizar el moteado del radar.</p>
-</details>
-</div>
-</div>
 </section>
 
+<div class="wrap mainbody">
 <section class="panel al-panel" id="radar-serie">
-<span class="kicker">Historial de pasadas</span>
-<h2>Superficie con agua y nivel del río</h2>
-<p>Porcentaje del área con retorno bajo del radar en cada pasada, junto al nivel de la DMH en Alberdi ese mismo día. Tocá un punto para verlo en el mapa.</p>
-<div class="plot al-plot-alto"><svg id="chartRadar" class="al-svg" role="img" aria-label="Porcentaje de superficie con agua y nivel del río"></svg><div class="tip" id="tipRadar" hidden></div></div>
-<div class="al-dos">
-<div><h3>Agua frente a nivel</h3><p class="hint">Cada punto es una pasada. Si los puntos siguen una línea, el radar y la escala cuentan la misma historia.</p>
-<div class="plot al-plot-cuadrado"><svg id="chartDisp" class="al-svg" role="img" aria-label="Porcentaje de agua según el nivel del río"></svg><div class="tip" id="tipDisp" hidden></div></div></div>
-<div><h3>Todas las pasadas</h3><div class="tablewrap al-scroll"><table class="al-tabla" id="radarTabla"><thead><tr><th scope="col">Fecha</th><th scope="col">Satélite</th><th scope="col">Distrito</th><th scope="col">Casco urbano</th><th scope="col">Nivel DMH</th></tr></thead><tbody></tbody></table></div>
-<p class="graphfoot"><a class="link" href="data/radar/historial_radar.csv" download>Descargar historial (CSV)</a></p></div>
-</div>
+<span class="kicker">Historial de pasadas · <span id="desbArea">distrito</span></span>
+<h2>¿Cuánto se desbordó el río?</h2>
+<div class="al-kpis" id="desbKpis"></div>
+<div class="plot al-plot-alto"><svg id="chartRadar" class="al-svg" role="img" aria-label="Porcentaje de la planicie bajo agua desbordada y nivel del río"></svg><div class="tip" id="tipRadar" hidden></div></div>
+<p class="hint">Barras: porcentaje de la planicie que normalmente está seca y que el radar vio bajo agua en cada pasada. Línea: nivel de la DMH en Alberdi ese día. Tocá una barra para verla en el mapa.</p>
 </section>
 
-<section class="panel al-panel al-texto">
-<h2>Qué mide y qué no mide el radar</h2>
-<p>Un retorno bajo del radar es <b>compatible con agua</b>, pero no es una clasificación oficial de inundación. El agua bajo vegetación densa (esteros con camalotes o pajonales) puede verse brillante y no contarse; el viento sobre el río o una laguna puede hacer que el agua abierta no se detecte; y superficies muy lisas, como pistas o suelo desnudo muy seco, pueden confundirse con agua.</p>
-<p>Las pasadas de distintos satélites (Sentinel-1A, 1C y 1D) y de órbitas ascendentes y descendentes miran el terreno desde ángulos distintos. Por eso dos pasadas cercanas pueden dar porcentajes algo diferentes aunque el agua no haya cambiado.</p>
-<p class="hint">Fuente: imágenes Copernicus Sentinel-1 GRD (ESA), distribuidas por Microsoft Planetary Computer. Calibración a sigma0 con las tablas oficiales de ESA; sin corrección de terreno (Ñeembucú es plano). Mapa base y nombres: Esri y OpenStreetMap.</p>
+<section class="panel al-panel al-texto" id="radar-metodo">
+<span class="kicker">Método</span>
+<h2>¿Cómo se separa el desborde del río de siempre?</h2>
+<p>El radar ve agua en todas partes: en el cauce del río Paraguay, en lagunas y esteros que siempre tienen agua, y en el campo inundado. Para saber cuánto se <b>desbordó</b>, se usa el mismo criterio que el servicio de monitoreo global de inundaciones de Copernicus (<i>Global Flood Monitoring</i>, Comisión Europea): se compara cada pasada con una <b>máscara de agua habitual</b> armada con el propio Sentinel-1.</p>
+<ol>
+<li><b>Agua en cada pasada.</b> Un píxel de 10–20 m se cuenta como agua si su señal VV queda por debajo de <span id="radarUmbral">−18</span> dB después de suavizar el moteado del radar (el agua quieta refleja la señal lejos del satélite y se ve oscura).</li>
+<li><b>Agua habitual.</b> Se toman las pasadas con Alberdi a <b>4,0 m o menos</b> (la mediana de la serie de la DMH 1988–2026, es decir, aguas medias o bajas). Un píxel es agua habitual si tuvo agua en al menos la mitad de esas pasadas: el cauce, los riachos y las lagunas permanentes. <span id="refTexto"></span></li>
+<li><b>Desborde.</b> Es el agua de la pasada que cae <b>fuera</b> del agua habitual. Se informa en km² y como porcentaje de la planicie que normalmente está seca.</li>
+</ol>
+<p><b>Límites.</b> El agua bajo vegetación densa (camalotes, pajonales, bosque) puede verse brillante y no contarse, así que el desborde real puede ser mayor. El viento sobre aguas abiertas o el suelo muy liso y seco pueden confundir la medición. Las pasadas de distintos satélites y órbitas miran desde ángulos diferentes. Es una medición <b>compatible con agua</b>, no una clasificación oficial de inundación.</p>
+<p class="hint">Imágenes Copernicus Sentinel-1 GRD (ESA) vía Microsoft Planetary Computer; calibración a sigma0 con las tablas oficiales de ESA. Mapa base y nombres: Esri. <a class="link" href="data/radar/historial_radar.csv" download>Descargar el historial (CSV)</a></p>
 </section>
 </div>
 </div>

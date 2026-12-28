@@ -110,3 +110,67 @@
 }
 .al-dos > div, .al-radar-grid > div { min-width: 0; }
 .al-tabla thead th small { display: block; }
+
+/* ═════════ Radar: mapa protagonista ═════════ */
+.al-rh { background: linear-gradient(180deg, #0b2131 0%, #0f2c40 100%); color: #eaf4f9; padding-bottom: 14px; }
+.al-rh .kicker { color: #8fc9e3; }
+.al-rh-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px 24px; padding: 18px 0 14px !important; }
+.al-rh-head h2 { color: #fff; margin: 4px 0 0; font-size: clamp(1.35rem, 2.6vw, 1.9rem); }
+.al-rh-ctrl { display: flex; flex-wrap: wrap; gap: 10px; }
+.al-vistas { display: inline-flex; background: #ffffff1a; border-radius: 11px; padding: 3px; }
+.al-vistas button { border: 0; background: none; color: #d6e7ef; font: inherit; font-size: .9rem; padding: 7px 15px; border-radius: 9px; cursor: pointer; }
+.al-vistas button[aria-pressed=true] { background: #fff; color: #0b2131; font-weight: 700; }
+.al-capas { display: inline-flex; gap: 6px; }
+.al-capas button { --c: #00c2e0; border: 1.5px solid var(--c); background: transparent; color: var(--c); font: inherit; font-size: .88rem; padding: 6px 13px; border-radius: 999px; cursor: pointer; font-weight: 600; }
+.al-capas button[aria-pressed=true] { background: var(--c); color: #0b2131; }
+.al-capas .c-desborde { --c: #00d0ef; }
+.al-capas .c-radar { --c: #c9d652; }
+.al-capas .c-ambas { --c: #b79cf2; }
+.al-mapa-marco { position: relative; }
+.al-map-grande { height: clamp(420px, calc(100vh - var(--hh, 80px) - 150px), 900px); min-height: 420px; border: 0; border-radius: 0; background: #0b2131; }
+.al-map-grande .leaflet-control-attribution { background: #0b2131b3; color: #b8cdd8; font-size: 10px; }
+.al-map-grande .leaflet-control-attribution a { color: #d7ecf5; }
+.al-ficha { position: absolute; left: max(16px, calc((100% - 1184px) / 2)); bottom: 26px; z-index: 600; background: #071a27d9; backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border: 1px solid #ffffff26; border-radius: 16px; padding: 14px 18px; color: #fff; display: grid; gap: 2px; max-width: min(380px, calc(100% - 32px)); box-shadow: 0 10px 30px #0006; }
+.al-ficha-f { font-size: 1.05rem; font-weight: 700; }
+.al-ficha-f em { font-style: normal; font-size: .72rem; background: #19a35a; color: #fff; padding: 2px 7px; border-radius: 999px; margin-left: 6px; vertical-align: 2px; }
+.al-ficha-s { font-size: .82rem; color: #a9c4d3; }
+.al-ficha-n { display: grid; margin-top: 8px; }
+.al-ficha-n small { font-size: .78rem; color: #a9c4d3; text-transform: uppercase; letter-spacing: .06em; }
+.al-ficha-n b { font-size: 2.6rem; line-height: 1.05; font-variant-numeric: tabular-nums; }
+.al-ficha-n b span { font-size: .5em; font-weight: 400; }
+.al-ficha-d { display: flex; gap: 8px; align-items: center; margin-top: 8px; font-size: .9rem; color: #e1f3fa; }
+.al-ficha-d i { flex: none; width: 12px; height: 12px; border-radius: 3px; }
+.al-ficha-d b { color: #00d0ef; font-size: 1.05rem; }
+.al-gris { color: #a9c4d3; font-size: .82rem; }
+.al-leyenda { position: absolute; right: max(16px, calc((100% - 1184px) / 2)); bottom: 26px; z-index: 600; display: grid; gap: 5px; background: #071a27c7; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); border-radius: 12px; padding: 10px 13px; font-size: .8rem; color: #e4f1f7; }
+.al-leyenda span { display: flex; align-items: center; gap: 8px; }
+.al-leyenda i { width: 14px; height: 10px; border-radius: 2px; border: 1px solid #ffffff40; }
+.al-rh .al-tiempo { margin-top: 12px; }
+.al-rh .al-paso { background: #ffffff14; border-color: #ffffff33; color: #fff; }
+.al-pista { flex: 1; display: grid; gap: 4px; }
+.al-pista input { width: 100%; accent-color: #00d0ef; }
+.al-pista-f { display: flex; justify-content: space-between; font-size: .78rem; color: #9fbccc; }
+@media (max-width: 700px) {
+ .al-map-grande { height: 72vh; }
+ .al-ficha { left: 10px; right: 10px; bottom: 10px; max-width: none; padding: 11px 14px; }
+ .al-ficha-n b { font-size: 2rem; }
+ .al-leyenda { top: 10px; bottom: auto; right: 10px; font-size: .72rem; padding: 7px 10px; }
+ .al-capas button { padding: 5px 10px; font-size: .8rem; }
+}
+
+/* historial del desborde */
+.al-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin: 12px 0 16px; }
+.al-kpi { border: 1px solid var(--line); border-radius: 14px; padding: 13px 16px; display: grid; gap: 2px; }
+.al-kpi span { font-size: .84rem; color: var(--slate); }
+.al-kpi strong { font-size: 2rem; line-height: 1.1; font-variant-numeric: tabular-nums; color: var(--ink); }
+.al-kpi small { color: var(--slate); }
+.al-kpi-d { background: #e9f9fc; border-color: #a7e6f1; }
+.al-kpi-d strong { color: #0089a3; font-size: 2.4rem; }
+.al-espera { background: #f2f8fb; border-radius: 12px; padding: 12px 16px; color: var(--slate); line-height: 1.5; }
+.g-barra { fill: #00c2e0; cursor: pointer; }
+.g-barra-sel { fill: #006d82; }
+#radar-metodo ol { padding-left: 1.2em; max-width: 78ch; line-height: 1.55; }
+#radar-metodo li { margin-bottom: 6px; }
+.al-mapa-marco { isolation: isolate; z-index: 0; }
+.al-ficha b, .al-ficha-n b { color: #fff; }
+.al-ficha-d b { color: #00d0ef !important; }
