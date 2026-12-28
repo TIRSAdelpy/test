@@ -84,7 +84,6 @@
  function kpis() {
   const conD = pasadas.filter(p => p.areas[area] && p.areas[area].pct_desborde != null);
   const ref = I.referencia && I.referencia[area];
-  $('desbArea').textContent = area === 'distrito' ? 'distrito' : 'casco urbano';
   if (!conD.length) {
    $('desbKpis').innerHTML = '<p class="al-espera">Para medir el desborde hace falta conocer el agua habitual, y eso requiere pasadas con el río bajo (Alberdi a 4 m o menos). El proceso automático las va cargando hacia atrás, hasta enero de 2025; en uno o dos días aparece el cálculo. Mientras tanto, el mapa muestra toda el agua detectada.</p>';
    return;
@@ -143,10 +142,6 @@
  function marcarBarra() { barras.forEach(([i, r]) => r.classList.toggle('g-barra-sel', i === idx)); }
 
  /* ---------- controles ---------- */
- root.querySelectorAll('[data-area]').forEach(b => b.onclick = () => {
-  area = b.dataset.area; root.querySelectorAll('[data-area]').forEach(o => o.setAttribute('aria-pressed', o === b));
-  encuadrar(); pintar(); kpis(); serie();
- });
  root.querySelectorAll('[data-capa]').forEach(b => b.onclick = () => {
   capa = b.dataset.capa; root.querySelectorAll('[data-capa]').forEach(o => o.setAttribute('aria-pressed', o === b)); pintar();
  });
@@ -162,8 +157,8 @@
    }
    const eraUltima = !I || idx === pasadas.length - 1;
    I = d; pasadas = d.pasadas.filter(p => Object.keys(p.areas).length);
-   $('radarUmbral').textContent = String(d.umbral_agua_db).replace('-', '−');
-   const ref = d.referencia && d.referencia.distrito;
+   if (!d.areas[area]) area = Object.keys(d.areas)[0];
+   const ref = d.referencia && d.referencia[area];
    $('refTexto').textContent = ref && ref.lista ? 'Hoy la referencia usa ' + ref.pasadas + ' pasadas, del ' + G.fecha(ref.desde, true) + ' al ' + G.fecha(ref.hasta, true) + '.' : 'La referencia se arma sola a medida que se cargan pasadas con el río bajo.';
    if (!mapa) crearMapa(); else encuadrar();
    if (eraUltima) idx = pasadas.length - 1;

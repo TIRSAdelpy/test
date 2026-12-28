@@ -113,7 +113,6 @@
 <div><span class="kicker">Radar Sentinel-1 · Copernicus (ESA) · se actualiza solo</span>
 <h2 id="radarTitle">La crecida vista desde el espacio</h2></div>
 <div class="al-rh-ctrl">
-<div class="al-vistas" role="group" aria-label="Vista"><button type="button" data-area="distrito" aria-pressed="true">Distrito</button><button type="button" data-area="urbano" aria-pressed="false">Casco urbano</button></div>
 <div class="al-capas" role="group" aria-label="Capa"><button type="button" class="c-desborde" data-capa="desborde" aria-pressed="true">Desborde</button><button type="button" class="c-radar" data-capa="radar" aria-pressed="false">Radar</button><button type="button" class="c-ambas" data-capa="ambas" aria-pressed="false">Radar + desborde</button></div>
 </div>
 </div>
@@ -131,7 +130,7 @@
 
 <div class="wrap mainbody">
 <section class="panel al-panel" id="radar-serie">
-<span class="kicker">Historial de pasadas · <span id="desbArea">distrito</span></span>
+<span class="kicker">Historial de pasadas · distrito de Alberdi</span>
 <h2>¿Cuánto se desbordó el río?</h2>
 <div class="al-kpis" id="desbKpis"></div>
 <div class="plot al-plot-alto"><svg id="chartRadar" class="al-svg" role="img" aria-label="Porcentaje de la planicie bajo agua desbordada y nivel del río"></svg><div class="tip" id="tipRadar" hidden></div></div>
@@ -141,14 +140,17 @@
 <section class="panel al-panel al-texto" id="radar-metodo">
 <span class="kicker">Método</span>
 <h2>¿Cómo se separa el desborde del río de siempre?</h2>
-<p>El radar ve agua en todas partes: en el cauce del río Paraguay, en lagunas y esteros que siempre tienen agua, y en el campo inundado. Para saber cuánto se <b>desbordó</b>, se usa el mismo criterio que el servicio de monitoreo global de inundaciones de Copernicus (<i>Global Flood Monitoring</i>, Comisión Europea): se compara cada pasada con una <b>máscara de agua habitual</b> armada con el propio Sentinel-1.</p>
+<p>El radar ve agua en todas partes: en el cauce del río Paraguay, en lagunas y esteros que siempre tienen agua, y en el campo inundado. Para saber cuánto se <b>desbordó</b>, cada pasada se compara con una <b>máscara de agua habitual</b> armada con el propio Sentinel-1. Los pasos siguen la literatura de mapeo de inundaciones con radar:</p>
 <ol>
-<li><b>Agua en cada pasada.</b> Un píxel de 10–20 m se cuenta como agua si su señal VV queda por debajo de <span id="radarUmbral">−18</span> dB después de suavizar el moteado del radar (el agua quieta refleja la señal lejos del satélite y se ve oscura).</li>
+<li><b>Señal limpia.</b> Cada imagen se calibra con las tablas oficiales de la Agencia Espacial Europea y se le resta el <b>ruido térmico</b> del sensor. Es clave para la polarización VH, donde el agua queda cerca de ese piso de ruido. Después se suaviza el moteado propio del radar con un filtro de Lee.</li>
+<li><b>Agua en cada pasada, con las dos polarizaciones.</b> El viento pica el agua y sube la señal VV, y por eso parte de los esteros y del propio río no se veía como agua. La señal VH casi no cambia con el viento, así que se combinan las dos (VV + VH, el mismo principio que el índice de agua de doble polarización SDWI).</li>
+<li><b>Umbral automático en cada pasada.</b> No se usa un valor fijo. La imagen se divide en recuadros de 1 km, se eligen los que muestran claramente agua y tierra (histograma bimodal) y con ellos se calcula el límite entre agua y tierra con el método de Otsu. Así se adapta al ángulo de cada satélite y a las condiciones del día.</li>
 <li><b>Agua habitual.</b> Se toman las pasadas con Alberdi a <b>4,0 m o menos</b> (la mediana de la serie de la DMH 1988–2026, es decir, aguas medias o bajas). Un píxel es agua habitual si tuvo agua en al menos la mitad de esas pasadas: el cauce, los riachos y las lagunas permanentes. <span id="refTexto"></span></li>
-<li><b>Desborde.</b> Es el agua de la pasada que cae <b>fuera</b> del agua habitual. Se informa en km² y como porcentaje de la planicie que normalmente está seca.</li>
+<li><b>Desborde.</b> Es el agua de la pasada que cae <b>fuera</b> del agua habitual, el mismo criterio del servicio de monitoreo global de inundaciones de Copernicus (<i>Global Flood Monitoring</i>). Se informa en km² y como porcentaje de la planicie que normalmente está seca.</li>
 </ol>
-<p><b>Límites.</b> El agua bajo vegetación densa (camalotes, pajonales, bosque) puede verse brillante y no contarse, así que el desborde real puede ser mayor. El viento sobre aguas abiertas o el suelo muy liso y seco pueden confundir la medición. Las pasadas de distintos satélites y órbitas miran desde ángulos diferentes. Es una medición <b>compatible con agua</b>, no una clasificación oficial de inundación.</p>
-<p class="hint">Imágenes Copernicus Sentinel-1 GRD (ESA) vía Microsoft Planetary Computer; calibración a sigma0 con las tablas oficiales de ESA. Mapa base y nombres: Esri. <a class="link" href="data/radar/historial_radar.csv" download>Descargar el historial (CSV)</a></p>
+<p><b>Límites.</b> El agua bajo vegetación densa (camalotes, pajonales, bosque inundado) devuelve la señal con un «doble rebote» y se ve brillante: este método no la cuenta, así que el desborde real puede ser mayor. El suelo muy liso y seco puede confundirse con agua. Las pasadas de distintos satélites y órbitas miran desde ángulos diferentes. Es una medición <b>compatible con agua</b>, no una clasificación oficial de inundación.</p>
+<p class="hint">Referencias: Otsu (1979), <i>IEEE Trans. Systems, Man and Cybernetics</i>; Lee (1980), <i>IEEE Trans. PAMI</i>; Martinis et al. (2015), <i>ISPRS J. Photogramm.</i>; Chini et al. (2017), <i>IEEE Trans. Geosci. Remote Sens.</i>; Jia et al. (2019), índice SDWI; ESA, <i>Thermal Denoising of Products Generated by the S-1 IPF</i>; Copernicus EMS, <i>Global Flood Monitoring</i>.</p>
+<p class="hint">Imágenes Copernicus Sentinel-1 GRD (ESA) vía Microsoft Planetary Computer. Mapa base y nombres: Esri.</p>
 </section>
 </div>
 </div>
