@@ -1,37 +1,49 @@
-# Río Paraguay en Pilar
+# Río Paraguay en Alberdi
 
-Página informativa del nivel del río Paraguay en el puerto de Pilar, previsión orientativa a tres días y proyección exploratoria hasta siete días, niveles de las estaciones de la DMH y lluvia prevista en la cuenca.
+Página pública: `https://<usuario>.github.io/Niveles_Alberdi/`
 
-- Los niveles observados provienen de la Dirección de Meteorología e Hidrología (DMH), https://www.meteorologia.gov.py/
-- La previsión es experimental y orientativa. P10 y P90 se basan en errores históricos; P50 conserva la trayectoria central. No reemplaza los avisos oficiales de la DMH.
-- El archivo pluvial de 1981 a 2026 usa CHIRPS v3 (UCSB), con IMERG para el 1 al 20 de diciembre de 2026. El código está en `lluvia.js`, los mapas en `lluvia-datos.js` y cada crecida animada en `crecida-AAAA.js`.
-- La comparación de quincenas utiliza los promedios del archivo: 57,6 mm (1983), 43,1 mm (1992), 72,0 mm (2015) y 141,6 mm (2026). Los mapas históricos se generan desde GeoTIFF verificados, mientras que el de 2026 procede del archivo de lluvias. Comparador deslizante con arrastre y barrido automático; los mapas se alinearon para visualización manteniendo las delimitaciones de origen. Véase LEEME_ACTUALIZACION.txt.
-- Los nombres del equipo se editan en `index.html`, en el bloque `AUTORES: NOMBRES`.
-- Sitio estático (HTML, CSS y JavaScript). No necesita servidor ni base de datos.
-- La página tiene un encabezado fijo con dos pestañas (`vistas.js`):
-  - **Nivel del río**: nivel actual, niveles medidos (DMH), evolución del nivel, previsión (`prevision.js`), qué mide la escala, qué influye en Pilar y la crecida de 1983.
-  - **Pronóstico de lluvias** (enlace directo: `#lluvias`): mapa animado CHIRPS-GEFS (`pronostico.js`), la lluvia de diciembre, la lluvia en la cuenca de 1981 a 2026 y la lluvia acumulada día por día (`lluvia.js`).
-  - Fuentes, autores y pie quedan siempre al final, en ambas pestañas.
+Nivel del río Paraguay en Alberdi (Ñeembucú), previsión experimental a 7 días (P10, P50 y P90),
+superficie con agua vista por el radar Sentinel-1 y lluvia prevista. CPI-CTC-TIRSA S.A.
 
-## Lo que se actualiza solo (GitHub Actions)
+Las estimaciones son experimentales y **no son alertas oficiales**.
 
-### Niveles y previsión de Pilar — `.github/workflows/actualizar-niveles.yml`
-Todos los días a las 9:00 (hora de Paraguay):
-1. `scripts/actualizar_niveles_dmh.py` lee las 6 estaciones de la DMH (Pilar, Asunción, Alberdi, Paso de Patria, Villa Florida y Pozo Hondo) y guarda `data/niveles_dmh.json` (últimas 8 lecturas) y `data/historial_dmh.csv` (todas las lecturas, se acumula).
-2. `scripts/pronosticar_pilar.py` recalcula la previsión de 7 días (P10, P50, P90) con `data/base_pilar_2026.csv` + el historial, y guarda `data/pronostico_pilar.json`.
+## Qué se actualiza solo
 
-Lo usan la portada y el gráfico (`app.js`) y la barra de estaciones (`dmh.js`). Sin datos nuevos se conservan la última lectura y la última emisión.
+| Workflow | Cuándo | Qué hace | Archivos que escribe |
+|---|---|---|---|
+| `actualizar-niveles.yml` | 05:00 y 09:00 (Paraguay) | Lee la DMH (6 estaciones) y recalcula la previsión de Alberdi | `data/niveles_dmh.json`, `data/historial_dmh.csv`, `data/pronostico_alberdi.json` |
+| `actualizar-radar.yml` | cada 6 horas | Busca pasadas nuevas de Sentinel-1 y genera imágenes y % de agua | `data/radar/` |
+| `actualizar-lluvia.yml` | cada 2 horas | Lluvia prevista CHIRPS-GEFS | `data/pronostico_lluvia.json`, `data/historial_pronostico.csv`, `data/lluvia/` |
 
-### Lluvia prevista CHIRPS-GEFS — `.github/workflows/actualizar-pronostico.yml`
-Cada 2 horas revisa si el Climate Hazards Center (UCSB) publicó la corrida del día (cerca de las 06:30 de Paraguay). Si ya está guardada, termina sin descargar nada. Si hay una nueva, `scripts/actualizar_pronostico_lluvia.py` lee el pronóstico a 16 días (celdas de 5 km) para el recuadro de la cuenca, todo Paraguay y el sur hasta Uruguay, y guarda:
-- `data/lluvia/grilla.png`: la lluvia de los 16 días en una imagen en grises (la página la colorea y la anima; mm = (valor / 5)²).
-- `data/pronostico_lluvia.json`: lluvia diaria de la cuenca hasta Pilar, de Paraguay, de Pilar y de Asunción, y el normal climatológico.
-- `data/historial_pronostico.csv`: una fila por corrida para la cuenca, las 9 cuencas y las 26 subcuencas (para verificar el pronóstico y entrenar modelos).
+**No subir a mano** los archivos de esa última columna: pisarían datos más nuevos.
 
-Lo usan el mapa animado (`pronostico.js`, con Leaflet y el mapa de calles de Esri) y la tarjeta «Lluvia prevista» de la sección Lluvia. Geometrías en `data/cuencas/`. Dependencias: `scripts/requirements-pronostico.txt`.
+## Archivos
 
-GitHub desactiva los workflows programados si el repositorio pasa unos 60 días sin actividad; los commits automáticos cuentan como actividad.
+| Archivo | Qué es |
+|---|---|
+| `index.html` | Estructura y textos de la página (3 pestañas) |
+| `style.css`, `alberdi.css` | Diseño (el primero viene de Pilar; el segundo, lo propio de Alberdi) |
+| `datos.js` | Lee los datos directo del repositorio (raw.githubusercontent) |
+| `vistas.js` | Pestañas |
+| `graficos.js` | Utilidades para dibujar gráficos |
+| `nivel.js` | Pestaña «Nivel del río» |
+| `dmh.js`, `prevision.js` | Barra de estaciones DMH y barras P10–P90 |
+| `radar.js` | Pestaña «Inundación (radar)» |
+| `pronostico.js` | Pestaña «Lluvias» |
+| `data/base_alberdi.csv` | Serie histórica DMH 1988–2026 de 5 estaciones (fija; la usa el modelo) |
+| `data/crecidas_alberdi.json` | Crecidas históricas alineadas (fija) |
+| `data/radar/areas.json` | Recuadros de las 2 áreas del radar (editable) |
+| `scripts/` | Scripts de los workflows |
 
-Elaborado por CPI-CTC-TIRSA S.A.
+## Modelo de previsión
 
-Las fuentes tipográficas se distribuyen bajo la licencia SIL Open Font License (ver `OFL.txt`).
+`scripts/pronosticar_alberdi.py`. Ridge (λ = 10) sobre los cambios de 1, 3 y 7 días de Alberdi, Asunción y Pilar,
+entrenado con todos los días con Alberdi ≥ 6 m desde 1988. Franjas P10/P90 de 239 emisiones 1993–2026
+(cobertura fuera de muestra 79–82 %). La validación completa está fuera del repositorio, en
+`C:\CLAUDE\Alberdi\1_analisis_modelo\`.
+
+## Radar
+
+`scripts/actualizar_radar.py`. Sentinel-1 GRD (1A, 1C y 1D) desde Microsoft Planetary Computer, sin clave.
+Calibración a sigma0, georreferenciación con los puntos de control de la escena, falso color VV / VH / VV−VH
+y agua = VV < −18 dB tras un filtro de 5 × 5. Carga histórica: correr el workflow a mano con «desde».

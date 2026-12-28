@@ -1,12 +1,15 @@
-/* Dos pestañas principales: «Nivel del río» y «Pronóstico de lluvias».
+/* Pestañas principales: «Nivel del río», «Inundación (radar)» y «Pronóstico de lluvias».
    - El encabezado queda fijo arriba.
-   - #lluvias en la dirección abre la segunda pestaña (sirve para compartir el enlace).
-   - Un enlace interno a una sección de la otra pestaña cambia de pestaña y baja hasta esa sección. */
+   - #radar y #lluvias en la dirección abren esas pestañas (sirven para compartir el enlace).
+   - Un enlace interno a una sección de otra pestaña cambia de pestaña y baja hasta esa sección.
+   - Al cambiar de pestaña se avisa con el evento «vista» (los mapas lo usan para redibujarse). */
 (() => {
  const tabs = [...document.querySelectorAll('.maintab')];
- const vistas = {nivel: document.getElementById('vista-nivel'), lluvia: document.getElementById('vista-lluvia')};
+ const vistas = {};
+ tabs.forEach(t => { vistas[t.dataset.vista] = document.getElementById('vista-' + t.dataset.vista); });
+ const HASH = {nivel: '', radar: 'radar', lluvia: 'lluvias'};
  const head = document.querySelector('.sitehead');
- if (!tabs.length || !vistas.nivel || !vistas.lluvia) return;
+ if (!tabs.length || Object.values(vistas).some(v => !v)) return;
  let actual = 'nivel';
 
  const alto = () => document.documentElement.style.setProperty('--hh', head.offsetHeight + 'px');
@@ -27,7 +30,8 @@
  function irAlDestino(hash, suave) {
   const id = decodeURIComponent((hash || '').replace(/^#/, ''));
   if (!id) return false;
-  if (id === 'lluvias') { mostrar('lluvia'); return true; }
+  const directa = Object.keys(HASH).find(k => HASH[k] && HASH[k] === id);
+  if (directa) { mostrar(directa); return true; }
   if (id === 'nivel-del-rio') { mostrar('nivel'); return true; }
   const el = document.getElementById(id), v = vistaDe(el);
   if (!v) return false;
@@ -38,8 +42,9 @@
 
  tabs.forEach((t, i) => {
   t.addEventListener('click', () => {
-   mostrar(t.dataset.vista);
-   history.replaceState(null, '', t.dataset.vista === 'lluvia' ? '#lluvias' : location.pathname + location.search);
+   const v = t.dataset.vista;
+   mostrar(v);
+   history.replaceState(null, '', HASH[v] ? '#' + HASH[v] : location.pathname + location.search);
    scrollTo({top: 0, behavior: 'auto'});
   });
   t.addEventListener('keydown', e => {
@@ -49,12 +54,13 @@
   });
  });
 
- // Enlaces internos: si apuntan a la otra pestaña, primero la abre
  document.addEventListener('click', e => {
   const a = e.target.closest && e.target.closest('a[href^="#"]');
   if (!a || e.defaultPrevented || a.getAttribute('href').length < 2) return;
   const id = decodeURIComponent(a.getAttribute('href').slice(1));
   if (id === 'inicio') { e.preventDefault(); scrollTo({top: 0, behavior: 'smooth'}); return; }
+  const directa = Object.keys(HASH).find(k => HASH[k] && HASH[k] === id);
+  if (directa && directa !== actual) { e.preventDefault(); history.pushState(null, '', '#' + id); mostrar(directa); scrollTo({top: 0}); return; }
   const el = document.getElementById(id), v = vistaDe(el);
   if (v && v !== actual) { e.preventDefault(); history.pushState(null, '', '#' + id); irAlDestino('#' + id, true); }
  });

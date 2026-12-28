@@ -2,217 +2,189 @@
 <html lang="es-PY">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Río Paraguay en Pilar · 22 de diciembre de 2026 | CPI-CTC-TIRSA S.A.</title>
-<meta name="description" content="Nivel en el puerto de Pilar, evolución del río Paraguay y previsión orientativa hasta el 25 y proyección exploratoria hasta el 29 de diciembre de 2026. Datos de la DMH y análisis de CPI-CTC-TIRSA S.A.">
+<title>Río Paraguay en Alberdi · nivel, previsión e inundación | CPI-CTC-TIRSA S.A.</title>
+<meta name="description" content="Nivel del río Paraguay en Alberdi (Ñeembucú), previsión experimental a 7 días, superficie con agua vista por el radar Sentinel-1 y lluvia prevista. Datos de la DMH, Copernicus y CHC-UCSB.">
 <meta name="theme-color" content="#075e89">
-<meta property="og:title" content="Río Paraguay en Pilar · CPI-CTC-TIRSA S.A.">
-<meta property="og:description" content="La escala marcó 8,65 m el 22 de diciembre. Consultá la evolución del río y la previsión emitida el 22.">
-<meta property="og:image" content="https://tirsadelpy.github.io/Niveles_Pilar/pilar.webp">
-<link rel="preload" href="pilar.webp" as="image"><link rel="preload" href="bold.ttf" as="font" type="font/ttf" crossorigin>
+<meta property="og:title" content="Río Paraguay en Alberdi · CPI-CTC-TIRSA S.A.">
+<meta property="og:description" content="Nivel actual, previsión a 7 días e inundación vista por radar en Alberdi, Ñeembucú.">
+<link rel="preload" href="bold.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="stylesheet" href="style.css">
-<script defer src="niveles.js"></script><script defer src="vistas.js"></script><script defer src="app.js"></script><script defer src="lluvia-datos.js"></script><script defer src="mapas-quincenas.js"></script><script defer src="lluvia.js"></script><script defer src="dmh.js"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css"><script defer src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script><script defer src="pronostico.js"></script><script defer src="prevision.js"></script>
+<link rel="stylesheet" href="alberdi.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<script defer src="datos.js"></script>
+<script defer src="vistas.js"></script>
+<script defer src="graficos.js"></script>
+<script defer src="nivel.js"></script>
+<script defer src="dmh.js"></script>
+<script defer src="prevision.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script defer src="radar.js"></script>
+<script defer src="pronostico.js"></script>
 </head>
 <body id="inicio">
 <svg xmlns="http://www.w3.org/2000/svg" class="icons" aria-hidden="true">
 <symbol id="shareIcon" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="18" cy="19" r="3"/><circle cx="6" cy="12" r="3"/><path d="M8.6 10.5l6.8-4M8.6 13.5l6.8 4"/></symbol>
-<symbol id="cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18M7 14h1m3 0h1m3 0h1M7 17h1m3 0h1"/></symbol>
-<symbol id="info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v5m0-9v.2"/></symbol>
-<symbol id="wave" viewBox="0 0 24 24"><path d="M2 7q2.5-3 5 0t5 0 5 0 5 0M2 12q2.5-3 5 0t5 0 5 0 5 0M2 17q2.5-3 5 0t5 0 5 0 5 0"/></symbol>
 <symbol id="trend" viewBox="0 0 24 24"><path d="m2 17 7-7 4 4 9-9m-7 0h7v7"/></symbol>
-<symbol id="pic" viewBox="0 0 24 24"><rect x="3" y="3" rx="3" width="18" height="18"/><path d="m3 17 5-5 4 4 4-5 5 5"/><circle cx="10" cy="8" r="1.5"/></symbol>
-<symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2"/></symbol>
+<symbol id="info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v5m0-9v.2"/></symbol>
 </svg>
 <a class="skip" href="#nivel">Ir al nivel del río</a>
+
 <header class="sitehead"><div class="wrap head">
 <a href="#inicio" class="brand" aria-label="CPI-CTC-TIRSA S.A., inicio"><img id="cpi" src="cpi.webp" alt="Centro Paraguayo de Ingenieros"><span class="ctcbox"><img id="ctc" src="ctc.webp" alt="CTC"></span><img id="logo" src="tirsa.webp" alt="TIRSA S.A."></a>
-<div class="maintabs" role="tablist" aria-label="Contenido"><button type="button" role="tab" class="maintab" id="tab-nivel" data-vista="nivel" aria-controls="vista-nivel" aria-selected="true"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9q2.5-3 5 0t5 0 5 0 5 0M2 15q2.5-3 5 0t5 0 5 0 5 0"/></svg><span>Nivel del río</span></button><button type="button" role="tab" class="maintab" id="tab-lluvia" data-vista="lluvia" aria-controls="vista-lluvia" aria-selected="false" tabindex="-1"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 15a4 4 0 0 1-.6-8A5.5 5.5 0 0 1 17 6.5a4 4 0 0 1 .5 8.5H7z"/><path d="M8 18l-1 3m5-3-1 3m5-3-1 3"/></svg><span>Pronóstico de lluvias</span></button></div>
+<div class="maintabs" role="tablist" aria-label="Contenido">
+<button type="button" role="tab" class="maintab" id="tab-nivel" data-vista="nivel" aria-controls="vista-nivel" aria-selected="true"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9q2.5-3 5 0t5 0 5 0 5 0M2 15q2.5-3 5 0t5 0 5 0 5 0"/></svg><span>Nivel del río</span></button>
+<button type="button" role="tab" class="maintab" id="tab-radar" data-vista="radar" aria-controls="vista-radar" aria-selected="false" tabindex="-1"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12 5 5m7 7a2 2 0 1 0 0 .01M4 20a11 11 0 0 1 16-14M8 20a7 7 0 0 1 9-10"/></svg><span>Inundación (radar)</span></button>
+<button type="button" role="tab" class="maintab" id="tab-lluvia" data-vista="lluvia" aria-controls="vista-lluvia" aria-selected="false" tabindex="-1"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 15a4 4 0 0 1-.6-8A5.5 5.5 0 0 1 17 6.5a4 4 0 0 1 .5 8.5H7z"/><path d="M8 18l-1 3m5-3-1 3m5-3-1 3"/></svg><span>Lluvias</span></button>
+</div>
 <div class="tools"><button class="action" id="share" aria-label="Compartir"><svg class="ico"><use href="#shareIcon"/></svg>Compartir</button></div>
-<nav id="nav" hidden></nav><button id="menu" type="button" hidden aria-hidden="true" tabindex="-1"></button>
 </div></header>
-<aside class="older" hidden id="past"><div class="wrap"><span id="editionNotice">El gráfico y la previsión corresponden a la edición del 22 de diciembre de 2026.</span> <a href="#nivel">Ver la última lectura en la portada</a>.</div></aside>
+
 <main>
+<!-- ═══════════════════════ PESTAÑA 1 · NIVEL DEL RÍO ═══════════════════════ -->
 <div class="vista" id="vista-nivel" role="tabpanel" aria-labelledby="tab-nivel">
-<section class="hero" id="nivel"><div class="wrap"><div class="heroText">
-<div class="date"><time id="readingDate" datetime="2026-12-22">22 de diciembre de 2026</time><span>Ñeembucú, Paraguay</span></div>
-<h1>Nivel del Río Paraguay en Pilar</h1>
-<div class="reading"><strong id="readingLevel">8,65 <span>m</span></strong><div class="changes" id="readingChanges"><div><svg class="ico"><use href="#trend"/></svg><b id="readingDayChange">+18 cm</b> en 24 horas</div><div><svg class="ico"><use href="#trend"/></svg><b id="readingWeekChange">+1,38 m</b> en 7 días</div></div></div>
+<section class="hero al-hero" id="nivel"><div class="wrap"><div class="heroText">
+<div class="date"><time id="readingDate">Cargando…</time><span>Ñeembucú, Paraguay</span></div>
+<h1>Nivel del río Paraguay en Alberdi</h1>
+<div class="reading"><strong id="readingLevel">– <span>m</span></strong><div class="changes"><div><svg class="ico"><use href="#trend"/></svg><b id="readingDayChange">–</b> en 24 horas</div><div><svg class="ico"><use href="#trend"/></svg><b id="readingWeekChange">–</b> en 7 días</div></div></div>
 <p id="readingStatus" role="status" hidden></p>
-<div class="source">Última lectura disponible en el puerto de Pilar · <a href="https://www.meteorologia.gov.py/nivel-rio/vermas_convencional.php?code=2000086255">DMH</a></div>
-</div><div class="photo"><img src="pilar.webp" id="landscape" alt="Vista aérea de la ciudad de Pilar y su defensa costera" fetchpriority="high"></div></div></section>
+<div class="source">Escala hidrométrica del puerto de Alberdi · <a href="https://www.meteorologia.gov.py/nivel-rio/vermas_convencional.php?code=2000086254" target="_blank" rel="noopener">DMH</a></div>
+</div>
+<aside class="al-contexto" id="contexto" aria-label="Contexto histórico"><span class="kicker">Contexto histórico · serie 1988–2026</span><div id="contextoCuerpo"><p>Cargando…</p></div></aside>
+</div></section>
+
 <div class="wrap mainbody">
+<p class="al-aviso" id="avisoRecord" hidden></p>
+
 <section class="dmhbar" id="dmh" aria-labelledby="dmhTitle">
 <div class="dmhbar-head"><h2 id="dmhTitle"><span class="kicker">Niveles medidos · DMH</span>Nivel del río hoy</h2><p class="dmhmeta" id="dmhMeta" role="status"></p></div>
 <div class="dmhgrid" id="dmhGrid" aria-busy="true" aria-live="polite"><p class="dmhmsg">Cargando niveles…</p></div>
 <noscript><p>Consultá los niveles en la <a href="https://www.meteorologia.gov.py/nivel-rio/indexconvencional.php">página de la DMH</a>.</p></noscript>
 </section>
-<div class="panels">
-<section class="panel" id="evolucion">
-<div class="plothead"><h2>Evolución del nivel</h2><div class="tabs" aria-label="Período del gráfico" role="group"><button data-period="7" aria-pressed="true">7 días</button><button data-period="14" aria-pressed="false">14 días</button><button data-period="30" aria-pressed="false">30 días</button><button data-period="1" aria-pressed="false" title="Ampliar la previsión">Previsión</button></div></div>
-<div class="legend"><span>Observado</span><span>P50 · Estimación central</span><span class="percentile-legend">Franja P10–P90</span><label class="compare"><input type="checkbox" id="compare" checked><i></i>Crecida 1982–83</label></div>
-<div class="plot" id="plot">
-<svg id="chart" aria-label="Nivel diario en metros. Usá las flechas del teclado para consultar cada día." tabindex="0" role="slider" aria-valuemin="0" aria-valuemax="13" aria-valuenow="6"></svg><div class="tip" id="tip" hidden></div>
-</div>
-<noscript>El nivel pasó de 7,27 m el 15 de diciembre a 8,65 m el 22. Para ver la curva interactiva, activá JavaScript.</noscript>
-<div class="graphfoot"><span id="dates">16 al 29 de diciembre de 2026</span><button class="link" id="viewTable">Ver tabla</button></div><p class="vs" id="vs">El 22 de diciembre de 1982, Pilar marcaba <b>8,48 m</b> y el nivel bajaba. El mismo día de 2026 marcó <b>8,65 m</b> y seguía subiendo.</p>
-</section>
-<section class="panel forecast fcv" id="prevision" aria-labelledby="fcvTitle">
-<header class="fcv-head"><div><span class="kicker">Previsión experimental · nivel en metros, escala de Pilar</span><h2 id="fcvTitle">¿Hasta dónde puede subir el río?</h2><p id="forecastIssue">Emisión experimental del 22 de diciembre. Niveles en metros en la escala de Pilar.</p></div>
+
+<section class="panel forecast fcv al-panel" id="prevision" aria-labelledby="fcvTitle">
+<header class="fcv-head"><div><span class="kicker">Previsión experimental · nivel en metros, escala de Alberdi</span><h2 id="fcvTitle">¿Hasta dónde puede subir el río?</h2><p id="forecastIssue">Cargando la previsión…</p></div>
 <ul class="fcv-key" aria-label="Cómo leer la tabla"><li><b class="k50"></b>P50: estimación central</li><li><b class="k1090"></b>P10–P90: rango probable</li></ul></header>
-<div class="fcv-group g1"><div class="fcv-label"><span class="fcv-step">1</span><h3 id="forecastTitle">Previsión del 23 al 25 dic</h3><p>P50 es la estimación central. P10 y P90 muestran cómo variaron las estimaciones en la prueba histórica.</p></div>
-<table class="preds percentile-table fcv-table" id="forecastShort" aria-label="Percentiles de la previsión en metros"><colgroup><col class="c-f"><col class="c-p"><col class="c-p"><col class="c-p"><col class="c-r"></colgroup><thead><tr><th scope="col">Fecha</th><th scope="col">P10</th><th scope="col">P50</th><th scope="col">P90</th><th scope="col" class="fcv-rh">Rango P10–P90 <span>· punto = P50</span></th></tr></thead><tbody>
-<tr><th scope="row">23 dic</th><td>8,81</td><td class="p50">8,83</td><td>8,87</td></tr>
-<tr><th scope="row">24 dic</th><td>8,97</td><td class="p50">9,02</td><td>9,09</td></tr>
-<tr><th scope="row">25 dic</th><td>9,15</td><td class="p50">9,22</td><td>9,33</td></tr>
-</tbody></table></div>
-<div class="fcv-group g2"><div class="fcv-label"><span class="fcv-step">2</span><h3 id="forecastLongTitle">Proyección exploratoria del 26 al 29 dic</h3><p>Exploratoria: la incertidumbre crece con los días.</p><p id="forecastLongNote">Para el 28 y el 29, el ascenso de Alberdi queda fuera del rango del ajuste.</p></div>
-<table class="preds percentile-table fcv-table" id="forecastLong" aria-label="Percentiles de la proyección exploratoria en metros"><colgroup><col class="c-f"><col class="c-p"><col class="c-p"><col class="c-p"><col class="c-r"></colgroup><thead><tr><th scope="col">Fecha</th><th scope="col">P10</th><th scope="col">P50</th><th scope="col">P90</th><th scope="col" class="fcv-rh">Rango P10–P90 <span>· punto = P50</span></th></tr></thead><tbody>
-<tr><th scope="row">26 dic</th><td>9,31</td><td class="p50">9,42</td><td>9,55</td></tr>
-<tr><th scope="row">27 dic</th><td>9,45</td><td class="p50">9,58</td><td>9,73</td></tr>
-<tr><th scope="row">28 dic</th><td>9,58</td><td class="p50">9,74</td><td>9,92</td></tr>
-<tr><th scope="row">29 dic</th><td>9,70</td><td class="p50">9,88</td><td>10,09</td></tr>
-</tbody></table></div>
-<div class="fcv-group g3" id="fin-de-diciembre"><div class="fcv-label"><span class="fcv-step">3</span><h3>Escenarios del 30 y 31 dic · edición del 22</h3><p>Estos percentiles corresponden al escenario con CHIRPS3-GEFS. Con un escenario más lluvioso, la estimación central sube a <b>10,13 m</b> el 30 y a <b>10,23 m</b> el 31.</p><p><a href="#pron">Ver la lluvia prevista</a></p></div>
-<table class="preds percentile-table fcv-table" aria-label="Percentiles orientativos con CHIRPS3-GEFS en metros"><colgroup><col class="c-f"><col class="c-p"><col class="c-p"><col class="c-p"><col class="c-r"></colgroup><thead><tr><th scope="col">Fecha</th><th scope="col">P10</th><th scope="col">P50</th><th scope="col">P90</th><th scope="col" class="fcv-rh">Rango P10–P90 <span>· punto = P50</span></th></tr></thead><tbody>
-<tr><th scope="row">30 dic</th><td>9,75</td><td class="p50">9,95</td><td>10,15</td></tr>
-<tr><th scope="row">31 dic</th><td>9,76</td><td class="p50">10,00</td><td>10,22</td></tr>
-</tbody></table></div>
-<footer class="fcv-foot"><p class="hint" id="archiveVerification">El 22 se observaron <b>8,65 m</b>. La emisión anterior estimó <b>8,68 m</b>.</p><a class="link" href="#confianza">Cómo se calcularon los percentiles</a></footer>
+<div class="fcv-group g1"><div class="fcv-label"><span class="fcv-step">1</span><h3 id="forecastTitle">Previsión a 1–3 días</h3><p>P50 es la estimación central. Entre P10 y P90 cayó el 80 % de los valores observados en las crecidas de 1993 a 2026.</p></div>
+<table class="preds percentile-table fcv-table" id="forecastShort" aria-label="Percentiles de la previsión en metros"><colgroup><col class="c-f"><col class="c-p"><col class="c-p"><col class="c-p"><col class="c-r"></colgroup><thead><tr><th scope="col">Fecha</th><th scope="col">P10</th><th scope="col">P50</th><th scope="col">P90</th><th scope="col" class="fcv-rh">Rango P10–P90 <span>· punto = P50</span></th></tr></thead><tbody></tbody></table></div>
+<div class="fcv-group g2"><div class="fcv-label"><span class="fcv-step">2</span><h3 id="forecastLongTitle">Proyección exploratoria a 4–7 días</h3><p>Exploratoria: la incertidumbre crece con los días.</p><p id="forecastLongNote" hidden></p></div>
+<table class="preds percentile-table fcv-table" id="forecastLong" aria-label="Percentiles de la proyección exploratoria en metros"><colgroup><col class="c-f"><col class="c-p"><col class="c-p"><col class="c-p"><col class="c-r"></colgroup><thead><tr><th scope="col">Fecha</th><th scope="col">P10</th><th scope="col">P50</th><th scope="col">P90</th><th scope="col" class="fcv-rh">Rango P10–P90 <span>· punto = P50</span></th></tr></thead><tbody></tbody></table></div>
+<footer class="fcv-foot"><p class="hint" id="archiveVerification"></p><a class="link" href="#metodo">Cómo se calcula</a></footer>
 </section>
-</div>
-<div class="publicnote"><svg class="ico"><use href="#info"/></svg><div>Estas estimaciones no son alertas oficiales. Para tomar decisiones de seguridad, consultá los <a href="https://www.meteorologia.gov.py/">avisos de la DMH</a> y seguí las indicaciones de las autoridades locales.</div></div>
-<section class="explain" aria-labelledby="understand"><div><span class="kicker">La lectura del puerto</span><h2 id="understand">¿Qué mide la escala de Pilar?</h2>
-<p>Es la altura que marca la regla de medición del puerto de Pilar. Cada puerto tiene su propio punto de referencia. Esta cifra por sí sola no indica la profundidad del río ni cuánto podría inundarse una calle.</p></div>
-<div class="speeds"><h3>La suba hasta el 22 de diciembre</h3><p>En esos tres días, el río seguía subiendo y la suba diaria se hizo menor.</p>
-<div class="step"><span>20 dic</span><i></i><b>+24 cm</b></div><div class="step"><span>21 dic</span><i style="width:42.75%"></i><b>+19 cm</b></div><div class="step"><span>22 dic</span><i style="width:40.5%"></i><b>+18 cm</b></div>
-</div></section>
-<section id="cuenca" class="basin"><div class="coast"><div class="basinIntro"><span class="kicker">La cuenca</span><h2>¿Qué influye en Pilar?</h2><p>Puede subir el río aunque no llueva en la ciudad. Importa lo que ocurre aguas arriba, en afluentes como el Pilcomayo y el Tebicuary, y cerca de la confluencia con el Paraná.</p></div><img src="costa.webp" loading="lazy" alt="Tramo de la defensa costera y ribera de Pilar visto desde el aire"></div>
-<div class="rivers">
-<div class="mapbox"><svg id="diagram" viewBox="0 0 560 457" role="img" aria-label="Mapa simplificado de Paraguay. El río Paraguay baja desde el norte, recibe al Pilcomayo junto a Asunción y al Tebicuary antes de Pilar, y se une con el Paraná poco después de Pilar, en Paso de Patria.">
-<g class="neigh"><path d="M456.1,465.0 459.1,461.4 460.4,461.7 460.9,463.3 462.2,463.4 465.2,458.7 469.2,458.7 472.6,455.0 473.3,451.4 475.8,450.8 476.3,448.3 477.4,447.4 480.8,447.7 486.0,443.2 489.6,445.1 490.8,442.5 495.3,443.0 494.6,440.7 491.9,437.9 498.0,438.4 502.5,435.1 503.4,427.2 506.8,426.4 508.0,421.8 509.3,420.5 510.2,420.3 510.0,422.0 511.4,423.1 516.6,422.3 518.2,419.0 519.1,420.5 520.7,419.7 522.9,415.4 525.9,417.8 531.8,415.8 530.9,413.4 532.0,412.3 535.6,412.6 536.5,415.5 538.3,413.6 538.1,411.4 540.6,413.7 542.0,413.7 543.5,410.9 545.4,410.4 545.4,408.4 548.8,400.9 550.1,401.9 550.1,403.5 554.2,403.8 559.6,397.1 562.3,397.3 562.3,394.7 565.7,395.7 566.9,392.8 568.0,392.7 568.0,297.6 567.1,295.7 567.8,294.0 567.1,291.4 565.7,289.2 562.1,290.9 560.1,285.4 558.0,284.6 556.5,285.2 554.9,283.7 554.4,287.0 553.1,286.5 552.2,285.2 553.1,279.9 549.7,282.6 546.5,282.4 548.1,285.9 544.7,285.7 544.0,287.1 541.3,283.9 539.7,284.0 538.1,286.0 535.6,285.6 534.5,288.6 532.4,290.3 532.7,292.4 531.8,293.4 530.2,288.9 527.9,287.7 526.6,287.9 525.6,285.4 522.3,285.4 523.4,290.3 519.5,291.4 521.1,299.2 522.9,301.8 521.3,306.8 521.8,311.1 521.3,312.2 518.4,313.5 519.5,320.7 518.2,325.2 519.8,328.6 518.2,331.2 518.2,336.3 516.1,344.4 510.2,351.5 510.9,356.2 510.0,359.5 508.7,360.9 504.6,360.1 502.1,361.5 498.7,369.3 493.3,370.6 489.2,374.6 489.6,378.6 488.3,380.9 484.4,381.0 479.4,379.5 471.1,382.7 469.2,385.1 468.1,390.8 463.6,391.0 462.2,394.7 459.5,395.6 461.3,401.1 460.0,406.8 455.9,408.9 449.5,414.8 443.4,411.9 440.9,407.2 435.0,407.1 426.4,404.7 421.2,409.2 416.5,411.1 415.6,417.4 411.0,424.3 409.0,424.7 405.1,422.4 399.7,415.6 395.6,414.9 385.7,419.1 377.3,413.0 372.7,414.2 366.4,417.6 359.8,417.8 350.1,412.5 339.0,412.7 326.5,406.8 306.8,402.1 300.3,402.8 293.2,401.8 276.3,403.3 270.4,405.9 270.4,401.1 267.2,397.7 267.2,394.9 269.5,392.6 272.6,392.1 274.0,386.9 276.5,387.9 276.7,385.7 279.0,382.4 278.1,381.6 278.3,379.7 283.5,377.9 284.6,376.3 288.5,375.4 286.2,372.4 286.9,370.9 290.1,371.0 291.0,370.2 290.3,368.1 292.8,367.3 293.5,359.9 297.1,359.9 296.2,357.3 298.0,355.9 294.6,351.3 296.6,346.1 294.8,343.9 297.5,339.1 297.5,333.6 301.6,331.5 301.6,330.5 298.9,328.7 298.9,327.4 300.5,328.8 303.0,323.6 309.1,321.0 317.3,314.5 317.3,313.6 314.3,312.7 317.7,308.6 316.1,306.4 320.9,303.2 319.5,299.6 324.7,295.6 322.5,294.2 324.5,291.5 328.6,290.5 329.3,288.0 332.0,288.2 332.7,286.3 335.1,284.7 336.1,276.3 330.8,271.4 329.0,265.7 327.0,264.4 323.1,257.3 320.2,255.6 316.3,251.5 309.3,250.8 308.2,248.7 305.7,248.7 300.5,246.5 294.1,241.6 293.0,241.6 288.7,245.2 287.1,245.1 280.8,236.8 278.5,235.4 264.7,232.6 262.0,230.6 257.4,230.2 245.4,221.0 223.9,210.2 221.7,206.4 217.1,202.9 216.0,200.9 211.5,197.8 206.9,196.5 203.1,192.1 180.4,177.0 168.7,178.4 161.2,177.6 158.7,175.7 151.9,174.9 148.7,172.8 146.5,172.8 145.1,170.0 143.3,169.3 139.0,169.0 136.5,167.6 129.7,167.6 123.6,163.6 121.1,164.3 119.0,163.0 115.4,156.8 112.0,153.4 112.7,149.3 108.2,145.8 106.1,145.8 102.5,143.5 100.9,140.5 94.4,138.4 91.2,136.1 88.0,135.5 86.4,133.2 87.1,131.2 84.6,130.7 80.5,126.9 76.7,126.6 72.6,123.5 71.3,118.7 66.5,114.0 59.5,109.7 56.3,105.8 56.3,102.9 53.4,97.9 44.7,87.1 45.7,85.5 44.3,84.7 44.5,81.5 40.7,79.9 42.0,76.5 40.0,73.7 38.9,73.5 38.6,71.6 33.4,70.2 29.1,67.2 27.1,64.5 23.7,63.3 21.2,60.4 17.3,59.2 17.3,55.1 15.1,54.1 13.9,51.5 7.4,47.2 6.0,38.3 2.4,37.6 -8.0,38.2 -8.0,465.0 456.1,465.0Z"/><path d="M317.4,-8.0 312.7,0.2 311.6,4.1 312.0,6.7 313.9,7.9 312.0,12.0 315.0,16.6 312.0,21.1 312.5,23.7 311.1,27.8 312.9,31.5 309.1,40.5 309.1,43.2 312.0,46.2 316.3,46.5 318.2,48.0 321.8,47.1 322.5,45.5 329.5,45.1 332.7,50.3 337.2,50.0 339.0,51.1 341.9,50.6 349.2,53.1 350.3,52.1 355.3,52.7 357.8,51.0 358.7,52.8 361.6,52.4 366.0,54.5 373.4,54.3 373.7,55.7 376.6,56.3 377.3,54.4 378.9,58.2 380.2,58.4 383.4,55.2 387.5,55.3 389.1,53.0 393.4,56.3 392.9,54.5 397.4,51.3 401.3,44.9 407.6,43.2 409.2,44.0 412.4,50.6 420.8,57.1 432.5,57.9 434.1,57.2 442.1,60.0 443.0,58.2 449.3,65.2 450.0,72.8 451.6,77.4 457.9,82.2 458.1,88.3 455.7,94.7 457.2,102.6 456.8,106.2 459.7,111.7 459.3,115.4 461.8,117.4 463.4,123.1 461.8,128.6 464.7,133.5 464.7,135.6 462.9,139.5 463.8,149.1 467.7,153.9 469.0,158.2 470.6,173.4 474.0,175.7 486.7,177.6 490.5,175.7 500.7,174.3 503.9,170.9 516.1,165.8 519.8,163.0 532.2,169.5 537.0,175.4 544.7,179.9 539.5,184.6 539.0,186.8 540.1,192.7 542.2,195.6 543.5,201.3 539.0,210.9 539.7,220.0 536.7,229.6 534.5,233.3 530.9,248.3 530.9,250.7 533.1,256.0 530.4,259.1 528.4,265.0 523.8,270.6 521.6,275.6 522.7,281.9 522.3,285.4 525.6,285.4 526.6,287.9 527.9,287.7 530.2,288.9 531.8,293.4 532.7,292.4 532.4,290.3 534.5,288.6 535.6,285.6 538.1,286.0 539.7,284.0 541.3,283.9 544.0,287.1 544.7,285.7 548.1,285.9 546.5,282.4 549.7,282.6 553.1,279.9 552.2,283.9 553.1,286.5 554.4,287.0 554.9,283.7 556.5,285.2 558.0,284.6 560.1,285.4 562.1,290.9 565.7,289.2 567.1,291.4 567.8,294.0 567.1,295.7 568.0,297.6 568.0,-8.0 317.4,-8.0ZM567.3,392.4 565.7,395.7 562.3,394.7 562.3,397.3 559.6,397.1 554.2,403.8 550.1,403.5 550.1,401.9 548.8,400.9 545.4,408.4 545.4,410.4 543.5,410.9 542.0,413.7 540.6,413.7 538.1,411.4 538.3,413.6 536.5,415.5 535.6,412.6 532.0,412.3 530.9,413.4 531.8,415.8 525.9,417.8 522.9,415.4 520.7,419.7 519.1,420.5 518.2,419.0 516.6,422.3 511.4,423.1 510.0,422.0 510.2,420.3 509.3,420.5 508.0,421.8 506.8,426.4 503.4,427.2 502.5,435.1 498.0,438.4 491.9,437.9 494.6,440.7 495.3,443.0 490.8,442.5 489.6,445.1 486.0,443.2 480.8,447.7 477.4,447.4 476.3,448.3 475.8,450.8 473.3,451.4 472.6,455.0 469.2,458.7 465.2,458.7 462.2,463.4 460.9,463.3 460.4,461.7 459.1,461.4 456.1,465.0 568.0,465.0 568.0,392.7 567.3,392.4Z"/><path d="M-8.0,38.2 2.4,37.6 6.0,38.3 7.4,47.2 13.9,51.5 15.8,54.3 34.0,-8.0 -8.0,-8.0 -8.0,38.2Z"/></g>
-<path class="land" d="M15.8,54.3 17.6,55.7 17.3,59.2 21.2,60.4 23.7,63.3 27.1,64.5 29.1,67.2 33.4,70.2 38.6,71.6 38.9,73.5 40.0,73.7 42.0,76.5 40.7,79.9 44.5,81.5 44.3,84.7 45.7,85.5 44.7,87.1 53.4,97.9 56.3,102.9 56.3,105.8 59.5,109.7 66.5,114.0 71.3,118.7 72.6,123.5 76.7,126.6 80.5,126.9 84.6,130.7 87.1,131.2 86.4,133.2 88.0,135.5 91.2,136.1 94.4,138.4 100.9,140.5 102.5,143.5 106.1,145.8 108.2,145.8 112.7,149.3 112.0,153.4 115.4,156.8 119.0,163.0 121.1,164.3 123.6,163.6 129.7,167.6 136.5,167.6 139.0,169.0 143.3,169.3 145.1,170.0 146.5,172.8 148.7,172.8 151.9,174.9 158.7,175.7 161.2,177.6 168.7,178.4 180.4,177.0 203.1,192.1 206.9,196.5 211.5,197.8 216.0,200.9 217.1,202.9 221.7,206.4 223.9,210.2 245.4,221.0 257.4,230.2 262.0,230.6 264.7,232.6 278.5,235.4 280.8,236.8 287.1,245.1 288.7,245.2 293.0,241.6 294.1,241.6 300.5,246.5 305.7,248.7 308.2,248.7 309.3,250.8 316.3,251.5 323.8,258.2 327.0,264.4 329.0,265.7 330.8,271.4 336.1,276.3 335.1,284.7 332.7,286.3 332.0,288.2 329.3,288.0 328.6,290.5 324.5,291.5 322.5,294.2 324.7,295.6 319.5,299.6 320.9,303.2 316.1,306.4 317.7,308.6 314.3,312.7 317.3,313.6 317.3,314.5 309.1,321.0 303.0,323.6 300.5,328.8 298.9,327.4 298.9,328.7 301.6,330.5 301.6,331.5 297.5,333.6 297.5,339.1 294.8,343.9 296.6,346.1 294.6,351.3 298.0,355.9 296.2,357.3 297.1,359.9 293.5,359.9 292.8,367.3 290.3,368.1 291.0,370.2 290.1,371.0 286.9,370.9 286.2,372.4 288.5,375.4 284.6,376.3 283.5,377.9 278.3,379.7 278.1,381.6 279.0,382.4 276.7,385.7 276.5,387.9 274.0,386.9 272.6,392.1 269.5,392.6 267.2,394.9 267.2,397.7 270.4,401.1 270.4,405.9 276.3,403.3 293.2,401.8 300.3,402.8 306.8,402.1 326.5,406.8 339.0,412.7 350.1,412.5 359.8,417.8 366.4,417.6 372.7,414.2 377.3,413.0 385.7,419.1 395.6,414.9 399.7,415.6 405.1,422.4 409.0,424.7 411.0,424.3 415.6,417.4 416.5,411.1 421.2,409.2 426.4,404.7 435.0,407.1 440.9,407.2 443.4,411.9 449.5,414.8 455.9,408.9 460.0,406.8 461.3,401.1 459.5,395.6 462.2,394.7 463.6,391.0 468.1,390.8 469.2,385.1 471.1,382.7 479.4,379.5 484.4,381.0 488.3,380.9 489.6,378.6 489.2,374.6 493.3,370.6 498.7,369.3 502.1,361.5 504.6,360.1 508.7,360.9 510.0,359.5 510.9,356.2 510.2,351.5 516.1,344.4 518.2,336.3 518.2,331.2 519.8,328.6 518.2,325.2 519.5,320.7 518.4,313.5 521.3,312.2 521.8,311.1 521.3,306.8 522.9,301.8 521.1,299.2 519.5,291.4 523.4,290.3 522.0,286.7 522.7,281.9 521.6,275.6 523.8,270.6 528.4,265.0 530.4,259.1 533.1,256.0 530.9,250.7 530.9,248.3 534.5,233.3 536.7,229.6 539.7,220.0 539.0,210.9 543.5,201.3 542.2,195.6 540.1,192.7 539.0,186.8 539.5,184.6 544.7,179.9 537.0,175.4 532.2,169.5 519.8,163.0 516.1,165.8 503.9,170.9 500.7,174.3 490.5,175.7 486.7,177.6 474.0,175.7 470.6,173.4 469.0,158.2 467.7,153.9 463.8,149.1 462.9,139.5 464.7,135.6 464.7,133.5 461.8,128.6 463.4,123.1 461.8,117.4 459.3,115.4 459.7,111.7 456.8,106.2 457.2,102.6 455.7,94.7 458.1,88.3 457.9,82.2 451.6,77.4 450.0,72.8 449.3,65.2 443.0,58.2 442.1,60.0 434.1,57.2 432.5,57.9 420.8,57.1 412.4,50.6 409.2,44.0 407.6,43.2 401.3,44.9 397.4,51.3 392.9,54.5 393.4,56.3 389.1,53.0 387.5,55.3 383.4,55.2 380.2,58.4 378.9,58.2 377.3,54.4 376.6,56.3 373.7,55.7 373.4,54.3 366.0,54.5 361.6,52.4 358.7,52.8 357.8,51.0 355.3,52.7 350.3,52.1 349.2,53.1 341.9,50.6 339.0,51.1 337.2,50.0 332.7,50.3 329.5,45.1 322.5,45.5 321.8,47.1 318.2,48.0 316.3,46.5 312.0,46.2 309.1,43.2 309.1,40.5 312.9,31.5 311.1,27.8 312.5,23.7 312.0,21.1 315.0,16.6 312.0,12.0 313.9,7.9 312.0,6.7 311.6,4.1 312.7,0.2 317.4,-8.0 34.0,-8.0 15.8,54.3Z"/>
-<g class="cnames"><text x="430" y="215">PARAGUAY</text><text x="150" y="105">PARAGUAY</text><text x="90" y="380">ARGENTINA</text><text x="470" y="40">BRASIL</text><text x="14" y="22">BOLIVIA</text></g>
-<g class="flow" fill="none" stroke-linecap="round" stroke-linejoin="round">
-<path class="rpy" d="M312.7,-10.4 L310.8,44.3 L315.9,79.6 L324.0,103.8 L336.6,121.1 L343.6,135.6 L363.7,205.5 L359.9,228.4 L349.2,245.7 L336.6,256.0 L329.0,265.8 L330.8,271.4 L334.9,274.5 L336.1,276.3 L335.1,284.7 L332.7,286.3 L332.0,288.2 L329.3,288.0 L328.6,290.5 L324.5,291.5 L322.5,294.2 L324.7,295.6 L321.8,298.5 L319.5,299.6 L320.9,303.2 L316.1,306.4 L316.1,307.3 L317.7,307.8 L317.7,308.6 L314.3,312.7 L317.3,313.6 L317.3,314.5 L309.1,321.0 L303.0,323.6 L300.5,328.8 L298.9,327.4 L298.9,328.7 L301.6,330.5 L301.6,331.5 L297.5,333.6 L297.5,339.1 L294.8,343.9 L296.6,346.1 L295.5,347.5 L294.6,351.3 L294.8,352.5 L298.0,355.9 L296.2,357.3 L297.1,359.9 L293.5,359.9 L292.8,367.3 L290.3,368.1 L291.0,370.2 L290.1,371.0 L286.9,370.9 L286.2,372.4 L288.5,375.4 L284.6,376.3 L283.5,377.9 L278.3,379.7 L278.1,381.6 L279.0,382.4 L276.7,385.7 L276.5,387.9 L275.6,388.1 L274.7,386.6 L274.0,386.9 L272.9,389.1 L272.6,392.1 L269.5,392.6 L267.2,394.9 L267.2,397.7 L270.4,401.1 L270.6,405.7"/><path class="rpil" d="M15.8,54.3 L17.6,55.7 L16.9,57.9 L17.3,59.2 L21.2,60.4 L23.7,63.3 L27.1,64.5 L29.1,67.2 L33.4,70.2 L38.6,71.6 L38.9,73.5 L40.0,73.7 L42.0,76.5 L40.7,79.9 L44.5,81.5 L44.3,84.7 L45.7,85.5 L44.7,87.1 L45.9,87.7 L49.3,93.4 L51.3,94.8 L53.4,97.9 L56.3,102.9 L56.3,105.8 L59.5,109.7 L66.5,114.0 L69.0,117.3 L71.3,118.7 L72.6,123.5 L76.7,126.6 L80.5,126.9 L84.6,130.7 L87.1,131.2 L86.4,133.2 L88.0,135.5 L91.2,136.1 L94.4,138.4 L100.9,140.5 L102.5,143.5 L106.1,145.8 L108.2,145.8 L112.7,149.3 L112.0,153.4 L115.4,156.8 L119.0,163.0 L121.1,164.3 L123.6,163.6 L129.7,167.6 L136.5,167.6 L139.0,169.0 L143.3,169.3 L145.1,170.0 L146.5,172.8 L148.7,172.8 L151.9,174.9 L158.7,175.7 L161.2,177.6 L168.7,178.4 L173.4,178.2 L177.9,176.8 L180.4,177.0 L203.1,192.1 L206.9,196.5 L211.5,197.8 L216.0,200.9 L217.1,202.9 L221.7,206.4 L223.9,210.2 L238.0,217.9 L240.9,218.5 L243.4,220.6 L245.4,221.0 L257.4,230.2 L262.9,230.9 L264.7,232.6 L279.9,236.1 L287.1,245.1 L288.7,245.2 L293.0,241.6 L294.1,241.6 L300.5,246.5 L305.7,248.7 L308.2,248.7 L309.3,250.8 L316.3,251.5 L320.2,255.6 L323.1,257.3 L327.0,264.4 L329.0,265.8"/><path class="rteb" d="M437.3,368.8 L418.4,357.8 L399.6,353.6 L380.7,352.2 L371.2,346.0 L363.4,341.4 L349.2,343.9 L333.5,349.5 L314.6,353.6 L296.2,356.7"/><path class="rpar" d="M563.1,145.3 L550.6,159.2 L541.1,173.0 L539.2,211.1 L532.9,235.3 L522.9,259.5 L522.0,286.7 L523.4,290.3 L520.2,290.8 L519.5,293.3 L521.1,299.2 L522.7,301.0 L522.9,303.3 L521.3,306.8 L521.3,312.2 L518.6,312.8 L518.4,313.5 L519.5,320.7 L518.2,325.2 L519.8,328.6 L518.2,331.2 L518.2,336.3 L516.1,344.4 L510.2,351.5 L510.9,356.2 L510.0,359.5 L508.7,360.9 L507.5,360.1 L504.6,360.1 L502.1,361.5 L498.7,369.3 L493.3,370.6 L489.2,374.6 L488.7,375.8 L489.4,380.1 L488.3,380.9 L484.4,381.0 L479.4,379.5 L476.3,381.3 L471.1,382.7 L469.2,385.1 L468.1,390.8 L463.6,391.0 L462.2,394.7 L459.5,395.6 L459.3,396.7 L461.3,401.1 L460.0,406.8 L457.5,408.7 L455.9,408.9 L449.5,414.8 L443.4,411.9 L440.9,407.2 L435.0,407.1 L426.4,404.7 L423.5,406.5 L421.2,409.2 L416.5,411.1 L415.6,417.4 L411.0,424.3 L409.0,424.7 L405.1,422.4 L399.7,415.6 L395.6,414.9 L391.1,416.2 L387.9,418.6 L385.7,419.1 L379.5,414.0 L377.3,413.0 L372.7,414.2 L366.4,417.6 L359.8,417.8 L356.2,415.5 L352.1,414.2 L350.1,412.5 L346.9,412.0 L339.0,412.7 L326.5,406.8 L308.2,402.3 L300.3,402.8 L293.2,401.8 L276.3,403.3 L270.6,405.7 L255.5,417.3 L251.7,432.5 L248.5,453.3"/></g>
-<g class="upstream"><text x="324" y="20">↑ Desde el Pantanal</text></g>
-<g class="rnames"><text x="368" y="190">Río Paraguay</text><text transform="translate(176 206) rotate(33)">Río Pilcomayo</text><text transform="translate(384 340) rotate(20)">Río Tebicuary</text><text x="420" y="448">Río Paraná</text></g>
-<g class="flowText"><text x="342" y="262">Asunción</text><text x="290" y="333" text-anchor="end">Alberdi</text><text x="363" y="324" text-anchor="middle">Villa Florida</text><text x="276" y="381" text-anchor="end" class="pname">Pilar</text><text x="283" y="441">Paso de Patria</text><text x="354" y="140" class="minor">Concepción</text></g>
-<g class="pins"><circle cx="331" cy="265" r="5"/><circle cx="300" cy="328" r="5"/><circle cx="363" cy="341" r="5"/><circle cx="272" cy="406" r="5"/><circle class="minorpin" cx="344" cy="136" r="3.5"/><circle cx="289" cy="374" r="11" stroke="none" fill="#ffdb92"/><circle cx="289" cy="374" r="6.5" fill="#9c4903"/></g></svg>
-</div>
-<div class="causes">
-<article class="cpy"><h3>Río Paraguay</h3><p>Trae el agua del Pantanal y del norte del país. Asunción y Alberdi están aguas arriba de Pilar: sus lecturas ayudan a seguir el avance de una crecida.</p></article>
-<article class="cpil"><h3>Río Pilcomayo</h3><p>Baja desde Bolivia, marca el límite con Argentina y desemboca en el Paraguay junto a Asunción. Gran parte de su agua se pierde en bañados y esteros del Chaco, por eso su aporte directo suele ser menor que el del Paraguay. Las estimaciones de esta página no usan lecturas del Pilcomayo.</p></article>
-<article class="cteb"><h3>Río Tebicuary</h3><p>Desemboca en el Paraguay antes de llegar a Pilar. Un aumento de su caudal puede sumar agua a este tramo.</p></article>
-<article class="cpar"><h3>Río Paraná</h3><p>Se une con el Paraguay aguas abajo de Pilar. Cuando el Paraná está alto, puede dificultar la salida del agua del Paraguay. Este efecto se conoce como remanso.</p></article>
-</div></div>
-<details><summary>¿Cómo cambiaron las cinco estaciones?</summary>
-<div class="detailsbody"><p>Variación en las 24 horas que terminaron el 22 de diciembre. Cada nivel se mide respecto del cero de su propia escala.</p><div class="tablewrap">
-<table><thead><tr><th>Estación</th><th>21 dic</th><th>22 dic</th><th>Cambio</th></tr></thead><tbody>
-<tr><td>Pilar</td><td>8,47 m</td><td>8,65 m</td><td>+18 cm</td></tr><tr><td>Alberdi</td><td>9,10 m</td><td>9,34 m</td><td>+24 cm</td></tr><tr><td>Asunción</td><td>8,50 m</td><td>8,68 m</td><td>+18 cm</td></tr><tr><td>Villa Florida</td><td>5,80 m</td><td>5,82 m</td><td>+2 cm</td></tr><tr><td>Paso de Patria</td><td>8,62 m</td><td>8,70 m</td><td>+8 cm</td></tr>
-</tbody></table></div><p>Las variaciones simultáneas por sí solas no permiten calcular cuántos centímetros aporta cada río a Pilar.</p></div></details>
-<details><summary>¿La lluvia en el Pantanal influye enseguida?</summary><div class="detailsbody"><p>Los humedales del Pantanal almacenan agua y la liberan gradualmente. Pueden pasar meses hasta que se sienta parte del efecto aguas abajo. El plazo cambia con las lluvias, el agua ya almacenada y los aportes de otros ríos. Una tormenta aislada no permite asignar una fecha de llegada a Pilar.</p></div></details>
+
+<section class="panel al-panel" id="verificacion" aria-labelledby="verTitle">
+<span class="kicker">Control de calidad · se recalcula todos los días</span>
+<h2 id="verTitle">¿Cómo le viene yendo a la previsión?</h2>
+<p id="verTexto">El modelo se vuelve a correr como si fuera cada uno de los últimos 30 días y se compara con lo que realmente marcó la escala.</p>
+<div class="tablewrap"><table class="al-tabla" id="verTabla"><thead><tr><th scope="col">Plazo</th><th scope="col">Error medio<br><small>últimos 30 días</small></th><th scope="col">Se quedó corto (+) o se pasó (−)<br><small>últimos 30 días</small></th><th scope="col">Error medio<br><small>crecidas 1993–2026</small></th></tr></thead><tbody></tbody></table></div>
 </section>
-<section class="historic" id="historica"><div class="plothead"><div><div class="kicker">Registro histórico de Pilar</div><h2>La crecida de 1983</h2></div><div class="tabs" aria-label="Período histórico" role="group"><button data-history="all" aria-pressed="true">Todo el año</button><button data-history="peak" aria-pressed="false">Mayo y junio</button></div></div>
-<p>El <b>29 y 30 de mayo</b> el río alcanzó <b>10,05 m</b>, la mayor altura de la serie de Pilar desde 1932. La curva reconstruye lo que pasó ese año. No anticipa el pico de la crecida actual.</p>
-<div class="historyBox"><svg id="historyChart" role="slider" tabindex="0" aria-label="Nivel diario observado en 1983. Usá las flechas del teclado para cambiar la fecha." aria-valuemin="1" aria-valuemax="365" aria-valuenow="149"></svg><div class="tip" id="htip" hidden></div></div>
-<div class="graphfoot"><span id="histText">365 lecturas diarias · enero a diciembre de 1983</span><a class="link" href="crecida-1983.csv" download>Descargar serie histórica</a></div>
+
+<section class="panel al-panel" id="evolucion">
+<div class="plothead"><h2>Evolución del nivel</h2><div class="tabs" aria-label="Período del gráfico" role="group"><button data-period="14" aria-pressed="true">14 días</button><button data-period="30" aria-pressed="false">30 días</button><button data-period="0" aria-pressed="false">Previsión</button></div></div>
+<div class="legend"><span>Observado</span><span>P50 · Estimación central</span><span class="percentile-legend">Franja P10–P90</span><span class="al-ley-record">Máximo previo (1992)</span></div>
+<div class="plot" id="plot"><svg id="chart" aria-label="Nivel diario en metros, observado y previsto" role="img"></svg><div class="tip" id="tip" hidden></div></div>
+<div class="graphfoot"><span id="dates"></span><a class="link" href="data/historial_dmh.csv" download>Descargar lecturas</a></div>
+</section>
+
+<section class="panel al-panel" id="crecidas">
+<span class="kicker">Serie de la DMH desde 1988</span>
+<h2>Esta crecida frente a las anteriores</h2>
+<p>Cada línea arranca el día en que Alberdi pasó los <b>7 m</b> subiendo. Así se ve qué tan rápido sube esta crecida comparada con las de 1992, 1998, 2014, 2015–16 y 2019.</p>
+<div class="al-chips" id="crecidasChips" role="group" aria-label="Crecidas a mostrar"></div>
+<div class="plot al-plot-alto"><svg id="chartCrecidas" class="al-svg" role="img" aria-label="Nivel de Alberdi en las crecidas mayores, alineadas por el día en que pasó los 7 metros"></svg><div class="tip" id="tipCrecidas" hidden></div></div>
+<p class="hint" id="crecidasTexto"></p>
+</section>
+
+<section class="panel al-panel al-texto" id="metodo">
+<span class="kicker">Método</span>
+<h2>¿Cómo se calcula la previsión?</h2>
+<p>El modelo no predice el nivel directamente: estima <b>cuánto va a cambiar</b> el nivel de Alberdi en los próximos 1 a 7 días a partir de cuánto cambiaron recientemente Alberdi, Asunción (aguas arriba) y Pilar (aguas abajo). Usa una regresión lineal suavizada (ridge) que aprende de <b>todas las crecidas registradas desde 1988</b>: cada día en que Alberdi estuvo a 6 m o más.</p>
+<p>Lo que pasa en Asunción se nota en Alberdi unos 2 a 3 días después; por eso el modelo también mira cuánto cambió Asunción en la última semana. Se probaron además Paso de Patria (río Paraná) y Villa Florida (río Tebicuary), pero no mejoraron la previsión.</p>
+<p><b>Cómo se validó.</b> Se reprodujo lo que el modelo habría dicho en 239 días de 15 crecidas entre 1993 y 2026 (días con Alberdi a 7 m o más y subiendo al menos 10 cm en 3 días), usando en cada caso solo los datos que existían ese día. El error medio fue de <span id="metodoErrores">2 cm a 1 día y 10 cm a 7 días</span>. La franja P10–P90 sale de esos mismos errores y, en años que no se usaron para calcularla, contuvo al valor real el 79 al 82 % de las veces.</p>
+<p><b>Límites.</b> Esta crecida sube más rápido que todas las de la serie: en diciembre de 2026 el río subió hasta 0,85 m en 3 días, cuando el máximo anterior era 0,58 m. Con niveles y velocidades nunca vistos, el modelo <b>extrapola</b> y su error es mayor que el histórico (ver el control de calidad más arriba). P90 <b>no es un máximo posible</b>: es un valor que en las pruebas se superó alrededor de 1 vez de cada 10.</p>
+<p class="al-oficial">Estas estimaciones son experimentales y <b>no son alertas oficiales</b>. Ante cualquier decisión, seguí la información de la <a href="https://www.meteorologia.gov.py/" target="_blank" rel="noopener">DMH</a> y de las autoridades de protección civil.</p>
 </section>
 </div>
 </div>
+
+<!-- ═══════════════════════ PESTAÑA 2 · INUNDACIÓN (RADAR) ═══════════════════════ -->
+<div class="vista" id="vista-radar" role="tabpanel" aria-labelledby="tab-radar" hidden>
+<div class="wrap mainbody">
+<section class="al-radar" id="radar-mapa" aria-labelledby="radarTitle">
+<span class="kicker">Radar Sentinel-1 · Copernicus (ESA) · se actualiza solo</span>
+<h2 id="radarTitle">¿Cuánta superficie está bajo agua?</h2>
+<p class="al-sub">El radar del satélite ve a través de las nubes, de día y de noche. El agua refleja muy poca señal y aparece oscura; eso permite medir qué parte del área tiene agua en cada pasada. Hay una pasada cada pocos días.</p>
+<div class="al-radar-grid">
+<div class="al-mapbox">
+<div class="al-controles">
+<div class="al-seg" role="group" aria-label="Área"><button type="button" data-area="distrito" aria-pressed="true">Distrito</button><button type="button" data-area="urbano" aria-pressed="false">Casco urbano</button></div>
+<div class="al-seg" role="group" aria-label="Capa"><button type="button" data-capa="color" aria-pressed="true">Falso color</button><button type="button" data-capa="agua" aria-pressed="false">Agua detectada</button><button type="button" data-capa="ambas" aria-pressed="false">Ambas</button></div>
+</div>
+<div class="al-map" id="radarMapa" role="region" aria-label="Mapa de radar de Alberdi"></div>
+<div class="al-tiempo">
+<button type="button" class="al-paso" id="radarAnt" aria-label="Pasada anterior">‹</button>
+<input type="range" id="radarRango" min="0" max="0" value="0" aria-label="Fecha de la pasada">
+<button type="button" class="al-paso" id="radarSig" aria-label="Pasada siguiente">›</button>
+</div>
+<p class="al-fecha" id="radarFecha" aria-live="polite">Cargando pasadas…</p>
+</div>
+<div class="al-radar-side">
+<div class="al-cifras" id="radarCifras"></div>
+<details class="al-leer"><summary>¿Cómo leer los colores?</summary>
+<p><b>Falso color:</b> rojo = señal VV, verde = señal VH, azul = diferencia VV−VH (en decibeles). La tierra firme y la vegetación se ven amarillo verdosas; el agua abierta, oscura o azul violácea; las zonas urbanas, muy claras.</p>
+<p><b>Agua detectada:</b> píxeles con señal VV menor a <span id="radarUmbral">−18</span> dB después de suavizar el moteado del radar.</p>
+</details>
+</div>
+</div>
+</section>
+
+<section class="panel al-panel" id="radar-serie">
+<span class="kicker">Historial de pasadas</span>
+<h2>Superficie con agua y nivel del río</h2>
+<p>Porcentaje del área con retorno bajo del radar en cada pasada, junto al nivel de la DMH en Alberdi ese mismo día. Tocá un punto para verlo en el mapa.</p>
+<div class="plot al-plot-alto"><svg id="chartRadar" class="al-svg" role="img" aria-label="Porcentaje de superficie con agua y nivel del río"></svg><div class="tip" id="tipRadar" hidden></div></div>
+<div class="al-dos">
+<div><h3>Agua frente a nivel</h3><p class="hint">Cada punto es una pasada. Si los puntos siguen una línea, el radar y la escala cuentan la misma historia.</p>
+<div class="plot al-plot-cuadrado"><svg id="chartDisp" class="al-svg" role="img" aria-label="Porcentaje de agua según el nivel del río"></svg><div class="tip" id="tipDisp" hidden></div></div></div>
+<div><h3>Todas las pasadas</h3><div class="tablewrap al-scroll"><table class="al-tabla" id="radarTabla"><thead><tr><th scope="col">Fecha</th><th scope="col">Satélite</th><th scope="col">Distrito</th><th scope="col">Casco urbano</th><th scope="col">Nivel DMH</th></tr></thead><tbody></tbody></table></div>
+<p class="graphfoot"><a class="link" href="data/radar/historial_radar.csv" download>Descargar historial (CSV)</a></p></div>
+</div>
+</section>
+
+<section class="panel al-panel al-texto">
+<h2>Qué mide y qué no mide el radar</h2>
+<p>Un retorno bajo del radar es <b>compatible con agua</b>, pero no es una clasificación oficial de inundación. El agua bajo vegetación densa (esteros con camalotes o pajonales) puede verse brillante y no contarse; el viento sobre el río o una laguna puede hacer que el agua abierta no se detecte; y superficies muy lisas, como pistas o suelo desnudo muy seco, pueden confundirse con agua.</p>
+<p>Las pasadas de distintos satélites (Sentinel-1A, 1C y 1D) y de órbitas ascendentes y descendentes miran el terreno desde ángulos distintos. Por eso dos pasadas cercanas pueden dar porcentajes algo diferentes aunque el agua no haya cambiado.</p>
+<p class="hint">Fuente: imágenes Copernicus Sentinel-1 GRD (ESA), distribuidas por Microsoft Planetary Computer. Calibración a sigma0 con las tablas oficiales de ESA; sin corrección de terreno (Ñeembucú es plano). Mapa base y nombres: Esri y OpenStreetMap.</p>
+</section>
+</div>
+</div>
+
+<!-- ═══════════════════════ PESTAÑA 3 · LLUVIAS ═══════════════════════ -->
 <div class="vista" id="vista-lluvia" role="tabpanel" aria-labelledby="tab-lluvia" hidden>
 <div class="wrap mainbody">
 <section class="pron2 is-loading" id="pron" aria-labelledby="pronTitle">
 <span class="kicker">Pronóstico de lluvia · se actualiza todos los días</span>
 <h2 id="pronTitle">¿Cuánta lluvia viene?</h2>
-<p class="pron-sub">Mirá cómo avanza la lluvia día por día en los próximos 7 días. Elegí Pilar o todo Paraguay y acercate con el zoom para ver tu zona.</p>
+<p class="pron-sub">Mirá cómo avanza la lluvia día por día en los próximos 7 días. Elegí Alberdi o todo Paraguay y acercate con el zoom para ver tu zona.</p>
 <div class="pron-grid">
 <div class="pron-mapbox">
-<div class="pron-map"><div id="pronMapa" role="region" aria-label="Mapa de la lluvia prevista en la cuenca del río Paraguay hasta Pilar"></div>
+<div class="pron-map"><div id="pronMapa" role="region" aria-label="Mapa de la lluvia prevista en la cuenca del río Paraguay"></div>
 <div class="pron-ley" id="pronLey"></div></div>
 <div class="pron-player"><button type="button" class="pron-play" id="pronPlay" aria-label="Reproducir la animación"><svg class="i-play" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3l12 7-12 7z"/></svg><svg class="i-pause" viewBox="0 0 20 20" aria-hidden="true"><rect x="4" y="3" width="4" height="14" rx="1"/><rect x="12" y="3" width="4" height="14" rx="1"/></svg></button>
 <div class="pron-tl"><div class="pron-when"><span id="pronCuando" aria-live="polite">Cargando mapa…</span><span id="pronModo"></span></div><div class="pron-ticks" id="pronTicks"></div></div></div>
 </div>
 <div class="pron-side">
-<div class="pron-tabs" role="tablist" aria-label="Lugar"><button type="button" role="tab" data-tab="pilar" aria-selected="true">Para Pilar</button><button type="button" role="tab" data-tab="paraguay" aria-selected="false" tabindex="-1">Para Paraguay</button></div>
+<div class="pron-tabs" role="tablist" aria-label="Lugar"><button type="button" role="tab" data-tab="alberdi" aria-selected="true">Para Alberdi</button><button type="button" role="tab" data-tab="paraguay" aria-selected="false" tabindex="-1">Para Paraguay</button></div>
 <div class="pron-card" id="pronCard" role="tabpanel"><canvas class="pron-lluvia" id="pronLluvia" aria-hidden="true"></canvas><div class="pron-body" id="pronCardBody"><span class="pron-tag">Pronóstico de lluvia</span><h3>Cargando…</h3></div></div>
 <p class="pron-meta" id="pronMeta"></p>
 </div>
 </div>
+<p class="hint">Lluvia prevista CHIRPS-GEFS (Climate Hazards Center, UC Santa Barbara), en celdas de unos 5 km. El promedio de la cuenca abarca todo el río Paraguay hasta Pilar, que incluye la cuenca de Alberdi.</p>
 <noscript><p>Para ver el mapa de lluvia activá JavaScript.</p></noscript>
 </section>
-<section class="rain" id="lluvia" aria-labelledby="rainTitle"><span class="kicker">Lluvia en la cuenca · CHIRPS v3 e IMERG</span><h2 id="rainTitle">La lluvia de diciembre frente a otras crecidas</h2>
-<p class="rain-intro">Promedios ponderados por superficie del archivo de lluvias de la cuenca hasta Pilar.</p>
-<div class="rain-overview">
-<section class="rain-card" id="lluvia-prevista" aria-labelledby="lluvia-prevista-titulo"><h3 id="lluvia-prevista-titulo">Lluvia prevista</h3><p class="rain-period" id="rpPeriodo">Próximos 10 días · CHIRPS3-GEFS</p><p class="rain-value"><strong id="rpValor">–</strong> mm</p><p id="rpTexto">Se actualiza todos los días.</p><details><summary>Ver lluvia prevista por día</summary><div class="detailsbody"><div class="tablewrap"><table aria-label="Promedio diario de lluvia prevista en 26 subcuencas"><thead><tr><th scope="col">Fecha</th><th scope="col">Lluvia prevista (mm)</th></tr></thead><tbody id="rpTabla"></tbody></table></div></div></details><p class="rain-source"><a id="rpCorrida" href="https://data.chc.ucsb.edu/products/CHIRPS-GEFS/v3/daily/global/">Última corrida</a> · <a href="#pron">Ver el mapa animado</a> · <a href="#fin-de-diciembre">Escenarios del río</a></p></section></div>
-<h3 class="rain-compare-title">Lluvia durante las crecidas</h3><p>Elegí una crecida para comparar su precipitación acumulada con el 1–15 de diciembre de 2026. <a href="#anios">Ver la animación de 1983 y el archivo anual</a>.</p>
-<div class="rainapp">
-<div class="mapcol"><div class="comparison-map" id="comparisonMap" hidden>
-<div class="swmap" id="comparisonImages">
-<img id="rainMapNow" alt="Mapa de precipitación del 1 al 15 de diciembre de 2026">
-<img class="top" id="rainMapPast" alt="Mapa de precipitación histórica">
-<div class="swline" aria-hidden="true"><span><svg viewBox="0 0 24 24"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></span></div>
-<span class="swtag l" id="comparisonPastDate"></span><span class="swtag r" id="comparisonNowDate">1–15 dic 2026</span>
-<span class="swhint">Arrastrá para comparar</span>
-<input type="range" id="mapSlider" min="0" max="100" value="50" aria-label="Comparar mapas: a la izquierda la crecida histórica, a la derecha 2026">
-</div>
-<div class="swbtns"><button type="button" id="mapPastOnly">Solo 1982–83</button><button type="button" class="pp" id="mapPlay" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg><span>Barrido automático</span></button><button type="button" id="mapNowOnly">Solo 2026</button></div>
-<div class="rainlegend" data-legend role="img" aria-label="Escala de colores: de 0 a 450 milímetros acumulados en 15 días"></div>
-</div><p class="mapnote" id="mapNote"></p></div>
-<div class="rainside">
-<p class="zonetext" id="zoneText"></p>
-<div class="rainbars" role="group" aria-label="Lluvia acumulada en 15 días. Elegí la crecida que querés comparar con 2026.">
-<div class="rainrow now"><span class="rlabel"><b>2026</b> 1–15 dic</span><span class="rbar"><i></i></span><span class="rval" data-year="2026"></span></div>
-<button class="rainrow" aria-pressed="false" data-year="2015"><span class="rlabel"><b>2015–16</b> 11–25 dic 2015</span><span class="rbar"><i></i></span><span class="rval" data-year="2015"></span></button>
-<button class="rainrow" aria-pressed="true" data-year="1983"><span class="rlabel"><b>1982–83</b> 11–25 may 1983</span><span class="rbar"><i></i></span><span class="rval" data-year="1983"></span></button>
-<button class="rainrow" aria-pressed="false" data-year="1992"><span class="rlabel"><b>1992</b> 11–25 may 1992</span><span class="rbar"><i></i></span><span class="rval" data-year="1992"></span></button>
-</div>
-<p class="rainsum" id="rainSum" aria-live="polite"></p>
 </div>
 </div>
-<div class="raingrid">
-<div><h3>La fecha elegida importa</h3><p>La crecida de 2015–16 recibió más lluvia después de esa quincena. En los 15 días previos a su pico en Pilar, del 26 de diciembre al 9 de enero, cayeron <b id="rainBeforePeak">124,6 mm</b>, según el archivo diario.</p></div>
-<div><h3>Un evento en curso</h3><p>Las crecidas de 1983, 1992 y 2015–16 ya terminaron. La de 2026–27 sigue: esta comparación corresponde al 1–15 de diciembre. La animación histórica muestra estimaciones hasta el 20 de diciembre.</p></div>
-</div>
-<details><summary>Fuentes de la comparación</summary><div class="detailsbody"><p>Los promedios provienen del archivo diario de la cuenca hasta Pilar: CHIRPS v3 para las quincenas históricas e IMERG para diciembre de 2026. Las quincenas de 1983 y 1992 son del 11 al 25 de mayo, la de 2015 del 11 al 25 de diciembre y la de 2026 del 1 al 15 de diciembre. No todas terminan justo antes del pico del río. Son estimaciones de productos satelitales distintos. Los mapas de 1983, 1992 y 2015 proceden de los rásteres originales; el de 2026 proviene del archivo de lluvias. Los mapas se presentan en una misma vista para comparar su distribución; los límites originales presentan pequeñas diferencias. Los acumulados corresponden al archivo diario y no se recalculan a partir de los mapas.</p><p>Más lluvia en 15 días no implica por sí sola una crecida mayor. El nivel en Pilar también depende del agua almacenada en la cuenca, del Pantanal y del río Paraná.</p><a href="https://www.chc.ucsb.edu/data/chirps3">CHIRPS v3</a> · <a href="https://gpm.nasa.gov/data/imerg">IMERG</a></div></details>
-</section>
-<section class="rain years" id="anios" aria-labelledby="yearsTitle"><span class="kicker">Archivo diario · CHIRPS v3 e IMERG</span><h2 id="yearsTitle">La lluvia en la cuenca, de 1981 a 2026</h2>
-<p>La animación recorre cada crecida de principio a fin y pasa sola a la siguiente: 1983, 1998, 2014, 2015–16, 2019 y 2026. Muestra la lluvia acumulada en los 15 días previos a cada fecha. En 1983, Pilar alcanzó <b>10,05 m</b> el <b>29 de mayo</b>. Podés pausarla o mover el control para ir a una fecha.</p>
-<div class="peli" id="pelicula">
-<div class="pmap"><canvas role="img" aria-label="Mapa animado de la lluvia acumulada en 15 días en la cuenca"></canvas></div>
-<div class="pside">
-<div class="ptabs" role="group" aria-label="Crecida"><button data-crecida="1983" aria-pressed="true">1983</button><button data-crecida="1998" aria-pressed="false">1998</button><button data-crecida="2014" aria-pressed="false">2014</button><button data-crecida="2015" aria-pressed="false">2015–16</button><button data-crecida="2019" aria-pressed="false">2019</button><button data-crecida="2026" aria-pressed="false">2026</button></div>
-<div class="pdate"><small>Lluvia acumulada</small><strong id="peliFecha">Cargando…</strong><small class="peli-source" id="peliFuente"></small></div>
-<div class="pnums"><div><small>Promedio en la cuenca</small><b id="peliMm">–</b></div><div><small>Río en Pilar</small><b id="peliM">–</b></div></div>
-<svg id="peliNivel" viewBox="0 0 600 220" role="img" aria-label="Nivel diario del río en Pilar durante la crecida elegida"></svg>
-<div class="pctl"><button id="peliPlay"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="a" d="M7 4l13 8-13 8z"/><path class="b" d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg><span>Reproducir</span></button><input type="range" id="peliRango" min="0" max="1000" value="0" step="1" aria-label="Avanzar en el tiempo"></div>
-<div class="rainlegend dark" data-legend role="img" aria-label="Escala de colores: de 0 a 450 milímetros acumulados en 15 días"></div>
-</div></div>
 
-<details><summary>Fuentes y períodos del archivo</summary><div class="detailsbody"><p>Los acumulados de 15 días se ponderan por superficie en las 26 subcuencas. El archivo usa CHIRPS v3 desde 1981 y el complemento IMERG del 1 al 20 de diciembre de 2026.</p><p>Las animaciones muestran mapas cada cinco días, con fechas adicionales alrededor del pico de 1983. La transición entre mapas es visual.</p><a href="https://www.chc.ucsb.edu/data/chirps3">Fuente histórica CHIRPS v3</a></div></details>
-</section>
-<section class="daily-rain solo" id="lluvia-diaria" aria-labelledby="lluvia-diaria-titulo">
-<div class="daily-rain-head"><div><span class="kicker">Archivo diario · 1981 a 2026</span><h2 id="lluvia-diaria-titulo">La lluvia acumulada, día por día</h2><p>Promedio de los 15 días que terminan en la fecha elegida.</p></div><label for="rainArchiveYear">Año <select id="rainArchiveYear"></select></label></div>
-<svg id="rainArchiveChart" viewBox="0 0 800 235" role="img" aria-label="Lluvia acumulada en 15 días, promedio de cuenca"></svg>
-<label for="rainArchiveDay">Fecha</label> <output id="rainArchiveValue" for="rainArchiveYear rainArchiveDay"></output><input id="rainArchiveDay" type="range" min="0" value="0">
-</section>
-</div>
-</div>
-</main>
-<div class="cierre">
-<div class="wrap">
-<section id="datos" class="methods">
-<span class="kicker">Fuentes y previsión</span><h2 id="confianza">¿Qué tan precisa es la previsión?</h2>
-<p>Con los datos del 15 al 21 de diciembre, el error promedio fue de aproximadamente <strong>5 cm a un día</strong> y <strong>14 cm a tres días</strong>, con siete comparaciones por plazo. El error puede ser mayor durante crecidas extremas.</p>
-<p>La precisión puede variar a medida que avanza la crecida. La curva de nivel usa lecturas de las estaciones. Los escenarios del 30 y 31 de la edición del 22 prueban un ajuste por lluvia.</p>
-<details open><summary>¿Cómo se calcularon P10, P50 y P90?</summary><div class="detailsbody"><p>P50 es la mediana de las variantes del pronóstico. P10 y P90 se recalculan alrededor de cada P50. Para estimar P10 y P90 se usó la dispersión central del 80 % de los errores históricos alrededor de su mediana. Se evaluaron años sucesivos de 1993 a 2025, con ajuste previo a cada año, para días que empezaron con Pilar en 7 m o más y una suba de al menos 10 cm en tres días.</p><p>Es una referencia empírica y no tiene cobertura garantizada en esta crecida. Para el 30 y 31 se usaron errores de una prueba con lluvia histórica observada y los valores centrales del escenario CHIRPS3-GEFS.</p></div></details>
-<details><summary>¿Cómo se estiman los niveles?</summary><div class="detailsbody"><p>Las estimaciones se basan en los registros históricos y las variaciones recientes de nivel en Pilar, Alberdi, Asunción, Villa Florida y Paso de Patria. El análisis permite anticipar posibles cambios del nivel en Pilar a corto plazo.</p><p>La previsión muestra la mediana de cuatro variantes que combinan las estaciones de distintas maneras. Si faltan lecturas recientes de otras estaciones, el modelo puede usar las del día anterior e indica ese rezago junto a la fecha de emisión.</p></div></details>
-
-<details><summary>Fuentes de información</summary><div class="detailsbody">
-<p>La portada, las estaciones y la previsión del nivel se actualizan solas todos los días a las 9:00 con las lecturas de la DMH. La lluvia prevista (CHIRPS3-GEFS, Climate Hazards Center, UCSB) se actualiza sola cada mañana. La portada muestra la última lectura disponible de la DMH. El gráfico y las proyecciones muestran la última emisión disponible. La Dirección de Meteorología e Hidrología (DMH) publica las observaciones. El equipo de CPI-CTC-TIRSA S.A. elaboró las estimaciones para Pilar con datos hasta el 22 de diciembre de 2026. La lectura de Villa Florida del 21 corresponde al valor revisado por la DMH.</p>
-<ul class="resources"><li><a href="https://www.meteorologia.gov.py/nivel-rio/vermas_convencional.php?code=2000086255">Escala de Pilar</a></li><li><a href="https://www.meteorologia.gov.py/nivel-rio/indexconvencional.php">Estaciones del Paraguay y del Paraná</a></li><li><a href="https://www.meteorologia.gov.py/nivel-rio/vermas_diario.php?code=2000086260">Estación de Villa Florida</a></li><li><a href="https://www.meteorologia.gov.py/wp-content/uploads/2026/12/INFORME_FINAL_IV_FORO_HIDROCLIMATICO_LUQUE2026-1.pdf#page=4">Perspectiva trimestral del IV Foro Hidroclimático (PDF)</a></li><li><a href="https://www.chc.ucsb.edu/data/chirps3">Lluvia estimada CHIRPS v3 (UCSB)</a></li><li><a href="https://gpm.nasa.gov/data/imerg">Lluvia satelital IMERG (NASA)</a></li><li><a href="https://www.chc.ucsb.edu/data/chirps-gefs">Lluvia prevista CHIRPS-GEFS (UCSB)</a></li></ul>
-<p>La serie histórica de Pilar incluye registros desde 1932. Las observaciones y las previsiones se identifican por separado en los gráficos.</p>
-</div></details>
-</section>
-</div>
 <!-- ===== AUTORES: NOMBRES =====
      Para cambiar un nombre, editá solo el texto entre <li> y </li>.
      Para agregar una persona, copiá una línea <li>…</li> completa. Para quitarla, borrá la línea. -->
@@ -227,25 +199,7 @@
 <li>Centro Paraguayo de Ingenieros</li>
 </ul></div></section>
 <!-- ===== FIN AUTORES ===== -->
-<footer><div class="wrap foot"><div><span>Responsables del informe</span><b>CPI-CTC-TIRSA S.A.</b></div><a href="#inicio">Volver al inicio</a></div></footer>
-</div>
-
-<dialog id="tableDialog" aria-labelledby="tableTitle"><div class="dialogbar"><h2 id="tableTitle">Nivel diario en Pilar</h2><button class="close" aria-label="Cerrar">×</button></div><p id="periodText"></p><table><thead><tr><th>Fecha</th><th>Nivel</th><th>Dato</th><th id="thPast">1982</th></tr></thead><tbody id="leveltable"></tbody></table><h3 id="forecastDialogTitle">Percentiles del 23 al 29 de diciembre</h3><table class="preds percentile-table" id="forecastDialog" aria-label="P10, P50 y P90 en metros"><thead><tr><th scope="col">Fecha</th><th scope="col">P10</th><th scope="col">P50</th><th scope="col">P90</th></tr></thead><tbody>
-<tr><th scope="row">23 dic</th><td>8,81</td><td class="p50">8,83</td><td>8,87</td></tr>
-<tr><th scope="row">24 dic</th><td>8,97</td><td class="p50">9,02</td><td>9,09</td></tr>
-<tr><th scope="row">25 dic</th><td>9,15</td><td class="p50">9,22</td><td>9,33</td></tr>
-<tr><th scope="row">26 dic</th><td>9,31</td><td class="p50">9,42</td><td>9,55</td></tr>
-<tr><th scope="row">27 dic</th><td>9,45</td><td class="p50">9,58</td><td>9,73</td></tr>
-<tr><th scope="row">28 dic</th><td>9,58</td><td class="p50">9,74</td><td>9,92</td></tr>
-<tr><th scope="row">29 dic</th><td>9,70</td><td class="p50">9,88</td><td>10,09</td></tr>
-</tbody></table><h3>Escenarios con lluvia prevista · edición del 22 dic</h3><table class="preds percentile-table" aria-label="Percentiles orientativos con CHIRPS3-GEFS en metros"><thead><tr><th scope="col">Fecha</th><th scope="col">P10</th><th scope="col">P50</th><th scope="col">P90</th></tr></thead><tbody>
-<tr><th scope="row">30 dic</th><td>9,75</td><td class="p50">9,95</td><td>10,15</td></tr>
-<tr><th scope="row">31 dic</th><td>9,76</td><td class="p50">10,00</td><td>10,22</td></tr>
-</tbody></table></dialog>
-<dialog id="shareDialog" aria-labelledby="shareTitle"><div class="dialogbar"><h2 id="shareTitle">Compartir informe</h2><button class="close" aria-label="Cerrar">×</button></div>
-<p>Río Paraguay en Pilar · 22 de diciembre de 2026<br>CPI-CTC-TIRSA S.A.</p>
-<button class="action mainbtn" id="copyurl"><svg class="ico"><use href="#copy"/></svg>Copiar enlace</button>
-<button class="action" id="picture"><svg class="ico"><use href="#pic"/></svg>Descargar imagen para redes</button>
-<input hidden id="shareurl" readonly aria-label="Enlace al informe"><div id="notice" role="status"></div>
-</dialog>
+<footer><div class="wrap foot"><div><span>Responsables del informe</span><b>CPI-CTC-TIRSA S.A.</b></div><div class="al-fuentes">Fuentes: <a href="https://www.meteorologia.gov.py/nivel-rio/vermas_convencional.php?code=2000086254" target="_blank" rel="noopener">DMH</a> · <a href="https://planetarycomputer.microsoft.com/dataset/sentinel-1-grd" target="_blank" rel="noopener">Sentinel-1 (Copernicus)</a> · <a href="https://www.chc.ucsb.edu/data/chirps3" target="_blank" rel="noopener">CHIRPS-GEFS</a></div><a href="#inicio">Volver al inicio</a></div></footer>
+</main>
+<div id="notice" class="al-notice" role="status" hidden></div>
 </body></html>

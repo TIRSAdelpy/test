@@ -1,0 +1,112 @@
+/* Estilos propios de la página de Alberdi. Se cargan después de style.css (heredado de Pilar). */
+:root { --obs: #0478a6; --prev: #983d02; --prev2: #bd5807; --hist: #715191; --agua: #2078e6; }
+
+/* ── portada: tarjeta de contexto en lugar de la foto ── */
+.al-hero .wrap { grid-template-columns: 1.15fr 1fr; }
+.al-contexto { background: #f2f8fb; border: 1px solid var(--line); border-radius: 18px; padding: 20px 22px; align-self: center; }
+.al-dl { margin: 10px 0 0; display: grid; gap: 10px; }
+.al-dl div { display: grid; grid-template-columns: 1fr auto; gap: 12px; align-items: baseline; border-bottom: 1px solid #e2ebf0; padding-bottom: 8px; }
+.al-dl div:last-child { border: 0; padding: 0; }
+.al-dl dt { color: var(--slate); font-size: .9rem; }
+.al-dl dd { margin: 0; text-align: right; font-size: .95rem; }
+.al-sube { color: #b3261e; }
+@media (max-width: 1020px) { .al-hero .wrap { grid-template-columns: 1fr; } }
+
+/* ── aviso de récord ── */
+.al-aviso { display: flex; gap: 12px; align-items: flex-start; background: #fff4e8; border: 1px solid #f1c79b; color: #5b2a00; border-radius: 14px; padding: 13px 16px; margin: 0 0 18px; line-height: 1.45; }
+.al-aviso .ico { flex: none; width: 22px; height: 22px; stroke: #b25a00; fill: none; stroke-width: 2; margin-top: 1px; }
+.al-aviso[hidden] { display: none; }
+
+/* ── paneles apilados ── */
+.al-panel { margin-top: 26px; }
+.al-panel h2 { margin: 4px 0 8px; }
+.al-texto p { max-width: 78ch; line-height: 1.55; }
+.al-oficial { background: #f2f8fb; border-left: 4px solid var(--obs); padding: 10px 14px; border-radius: 6px; }
+.al-ley-record:before { border-top: 2px dashed #b3261e !important; }
+
+/* ── tablas ── */
+.al-tabla { width: 100%; border-collapse: collapse; font-size: .92rem; font-variant-numeric: tabular-nums; }
+.al-tabla th, .al-tabla td { padding: 8px 10px; border-bottom: 1px solid var(--line); text-align: right; }
+.al-tabla th:first-child { text-align: left; }
+.al-tabla thead th { color: var(--slate); font-weight: 600; font-size: .82rem; vertical-align: bottom; }
+.al-tabla small { font-weight: 400; }
+.al-malo { color: #b3261e; font-weight: 700; }
+.al-scroll { max-height: 360px; overflow: auto; }
+#radarTabla tbody tr { cursor: pointer; }
+#radarTabla tbody tr:hover, #radarTabla tbody tr.al-sel { background: #eaf5fb; }
+
+/* ── gráficos SVG ── */
+.al-plot-alto { height: 300px; min-height: 300px; position: relative; }
+.al-plot-cuadrado { height: 280px; min-height: 280px; position: relative; }
+.al-svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; touch-action: pan-y; cursor: crosshair; }
+.g-rej { stroke: #e6edf1; stroke-width: 1; }
+.g-et { font: 11.5px DM, Arial, sans-serif; fill: #59748a; }
+.g-obs { fill: none; stroke: var(--obs); stroke-width: 2.6; }
+.g-obs-p { fill: var(--obs); }
+.g-franja { fill: #f6dfc9; opacity: .9; }
+.g-p50 { fill: none; stroke: var(--prev); stroke-width: 2.4; stroke-dasharray: 6 4; }
+.g-p50-exp { stroke: var(--prev2); stroke-dasharray: 2 4; }
+.g-fin { fill: var(--prev); font-weight: 700; }
+.g-record { stroke: #b3261e; stroke-width: 1.4; stroke-dasharray: 5 4; }
+.g-record-t { fill: #b3261e; }
+.g-marca { fill: #fff; stroke: #133850; stroke-width: 2; pointer-events: none; }
+.g-ev { fill: none; stroke-width: 1.8; opacity: .85; }
+.g-ev-act { stroke: #b3261e; stroke-width: 3.2; opacity: 1; }
+.g-ev-fin { fill: #b3261e; stroke: #fff; stroke-width: 2; }
+.g-ev-t { fill: #b3261e; font-weight: 700; }
+.g-cero { stroke: #9fb3c0; stroke-dasharray: 3 3; }
+.g-serie { fill: none; stroke-width: 2; opacity: .8; }
+.g-nivel { fill: none; stroke: var(--hist); stroke-width: 1.6; stroke-dasharray: 4 3; }
+.g-asc { stroke: #133850; stroke-width: 1; }
+.tip span { display: block; }
+
+/* ── botones de crecidas ── */
+.al-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 6px; }
+.al-chips button { display: inline-flex; align-items: center; gap: 7px; border: 1px solid var(--line); background: #fff; border-radius: 999px; padding: 5px 12px; font: inherit; font-size: .85rem; color: var(--ink); cursor: pointer; }
+.al-chips button i { width: 14px; height: 3px; border-radius: 2px; background: var(--c); }
+.al-chips button[aria-pressed=false] { opacity: .45; }
+
+/* ── radar ── */
+.al-radar h2 { margin: 4px 0 6px; }
+.al-sub { max-width: 80ch; color: var(--slate); line-height: 1.5; }
+.al-radar-grid { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(260px, 1fr); gap: 22px; margin-top: 14px; }
+@media (max-width: 900px) { .al-radar-grid { grid-template-columns: 1fr; } }
+.al-controles { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 10px; }
+.al-seg { display: inline-flex; background: #eef4f7; border-radius: 9px; padding: 3px; }
+.al-seg button { border: 0; background: none; font: inherit; font-size: .86rem; color: #486577; padding: 6px 12px; border-radius: 7px; cursor: pointer; }
+.al-seg button[aria-pressed=true] { background: #08678e; color: #fff; }
+.al-map { height: min(62vh, 520px); min-height: 340px; border-radius: 14px; overflow: hidden; border: 1px solid var(--line); background: #dfe8ec; }
+.al-tiempo { display: flex; align-items: center; gap: 10px; margin-top: 10px; }
+.al-tiempo input { flex: 1; accent-color: #08678e; }
+.al-paso { border: 1px solid var(--line); background: #fff; width: 34px; height: 34px; border-radius: 9px; font-size: 1.2rem; cursor: pointer; color: var(--ink); }
+.al-fecha { margin: 6px 0 0; font-size: .92rem; color: var(--slate); }
+.al-ult { color: #0a7a3c; font-weight: 700; }
+.al-cifras { display: grid; gap: 10px; }
+.al-cifra { border: 1px solid var(--line); border-left: 5px solid var(--c); border-radius: 12px; padding: 11px 14px; display: grid; }
+.al-cifra span { font-size: .84rem; color: var(--slate); }
+.al-cifra strong { font-size: 1.9rem; line-height: 1.15; font-variant-numeric: tabular-nums; }
+.al-cifra small { color: var(--slate); }
+.al-comp { font-size: .88rem; color: var(--slate); margin: 4px 0 0; }
+.al-leer { margin-top: 12px; font-size: .9rem; }
+.al-leer summary { cursor: pointer; color: var(--blue); }
+.al-dos { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 18px; }
+@media (max-width: 900px) { .al-dos { grid-template-columns: 1fr; } }
+.al-dos h3 { margin: 0 0 4px; }
+
+/* ── pie y aviso ── */
+.al-fuentes { font-size: .85rem; }
+.al-notice { position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%); background: #133850; color: #fff; padding: 10px 18px; border-radius: 10px; z-index: 2000; }
+
+/* ── ajustes ── */
+.fcv-axis td:not(.fcv-bar)::after { content: none !important; }
+.tablewrap { overflow-x: auto; }
+@media (max-width: 560px) {
+ .maintab { padding-inline: 8px !important; gap: 4px !important; font-size: .8rem !important; }
+ .maintab svg { display: none; }
+ .al-tabla { font-size: .82rem; }
+ .al-tabla th, .al-tabla td { padding: 7px 5px; }
+ .al-tabla thead th { font-size: .74rem; }
+ .al-cifra strong { font-size: 1.6rem; }
+}
+.al-dos > div, .al-radar-grid > div { min-width: 0; }
+.al-tabla thead th small { display: block; }

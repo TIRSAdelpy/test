@@ -1,0 +1,157 @@
+{
+  "version": 1,
+  "estacion": "alberdi",
+  "corte": "2026-12-28",
+  "rezago_estaciones_dias": 0,
+  "inicio_observaciones": "2026-11-28",
+  "observaciones": [
+    4.88,
+    5.0,
+    5.12,
+    5.25,
+    5.43,
+    5.6,
+    5.77,
+    5.92,
+    6.05,
+    6.22,
+    6.35,
+    6.5,
+    6.62,
+    6.74,
+    6.91,
+    7.1,
+    7.26,
+    7.57,
+    7.78,
+    8.01,
+    8.25,
+    8.6,
+    8.83,
+    9.1,
+    9.34,
+    9.56,
+    9.75,
+    9.97,
+    10.14,
+    10.37,
+    10.55
+  ],
+  "prevision": [
+    {
+      "fecha": "2026-12-29",
+      "p10": 10.65778,
+      "p50": 10.67847,
+      "p90": 10.71051,
+      "fuera_del_ajuste": []
+    },
+    {
+      "fecha": "2026-12-30",
+      "p10": 10.77588,
+      "p50": 10.80715,
+      "p90": 10.87373,
+      "fuera_del_ajuste": []
+    },
+    {
+      "fecha": "2026-12-31",
+      "p10": 10.8743,
+      "p50": 10.92626,
+      "p90": 11.0044,
+      "fuera_del_ajuste": []
+    },
+    {
+      "fecha": "2027-01-01",
+      "p10": 10.97499,
+      "p50": 11.03866,
+      "p90": 11.14705,
+      "fuera_del_ajuste": []
+    },
+    {
+      "fecha": "2027-01-02",
+      "p10": 11.05305,
+      "p50": 11.13933,
+      "p90": 11.25741,
+      "fuera_del_ajuste": []
+    },
+    {
+      "fecha": "2027-01-03",
+      "p10": 11.12675,
+      "p50": 11.23156,
+      "p90": 11.38026,
+      "fuera_del_ajuste": []
+    },
+    {
+      "fecha": "2027-01-04",
+      "p10": 11.18045,
+      "p50": 11.31571,
+      "p90": 11.48837,
+      "fuera_del_ajuste": []
+    }
+  ],
+  "verificacion_30_dias": [
+    {
+      "h": 1,
+      "casos": 30,
+      "error_medio_cm": 3.1,
+      "sesgo_cm": 0.2
+    },
+    {
+      "h": 2,
+      "casos": 29,
+      "error_medio_cm": 5.7,
+      "sesgo_cm": 0.3
+    },
+    {
+      "h": 3,
+      "casos": 28,
+      "error_medio_cm": 8.9,
+      "sesgo_cm": 0.3
+    },
+    {
+      "h": 4,
+      "casos": 27,
+      "error_medio_cm": 12.5,
+      "sesgo_cm": 0.5
+    },
+    {
+      "h": 5,
+      "casos": 26,
+      "error_medio_cm": 16.9,
+      "sesgo_cm": 0.9
+    },
+    {
+      "h": 6,
+      "casos": 25,
+      "error_medio_cm": 21.7,
+      "sesgo_cm": 1.8
+    },
+    {
+      "h": 7,
+      "casos": 24,
+      "error_medio_cm": 26.8,
+      "sesgo_cm": 3.6
+    }
+  ],
+  "referencia_historica": {
+    "error_medio_cm": [
+      2.1,
+      3.1,
+      4.4,
+      5.7,
+      6.9,
+      8.4,
+      9.9
+    ],
+    "cobertura_p10_p90_pct": 80,
+    "periodo": "1993-2026"
+  },
+  "record": {
+    "nivel_m": 10.14,
+    "fecha": "1992-06-10",
+    "maximo_serie_m": 10.55,
+    "fecha_maximo_serie": "2026-12-28",
+    "supera_hoy": true,
+    "supera_p50": true
+  },
+  "emision": "2026-12-28"
+}

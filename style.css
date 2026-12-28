@@ -633,3 +633,9 @@ header.sitehead{position:sticky;top:0;z-index:60;background:#ffffffee;-webkit-ba
 @media(max-width:1020px) and (min-width:521px){
  .maintabs{max-width:560px;justify-self:center;width:100%}
 }
+
+/* Niveles medidos: sin línea de tendencia; en tablet y celular, grilla sin desplazamiento lateral */
+.dmhc{grid-template-columns:minmax(0,1fr);grid-template-areas:"n" "v" "f";min-width:0;gap:2px}
+.dmhc-n{overflow:hidden}
+@media(max-width:900px){.dmhbar .dmhgrid{grid-template-columns:repeat(3,minmax(0,1fr));overflow:visible;scroll-snap-type:none}}
+@media(max-width:560px){.dmhbar .dmhgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.dmhc{padding:8px 9px}.dmhc-v strong{font-size:1.25rem}}

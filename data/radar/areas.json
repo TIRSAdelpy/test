@@ -1,0 +1,15 @@
+{
+  "nota": "Recuadros (oeste, sur, este, norte) en grados. Para cambiar un área, editar solo estos números.",
+  "areas": {
+    "distrito": {
+      "nombre": "Distrito y localidades rurales",
+      "caja": [-58.195, -26.285, -57.975, -26.115],
+      "paso_m": 20
+    },
+    "urbano": {
+      "nombre": "Casco urbano",
+      "caja": [-58.162, -26.204, -58.120, -26.171],
+      "paso_m": 10
+    }
+  }
+}

@@ -60,7 +60,7 @@ DIAS_ATRAS_DIARIO = 30   # rango pedido a las estaciones tipo "diario"
 UMBRAL_DESACTUALIZADA = 3  # días sin dato nuevo para marcarla "desactualizada"
 NIVEL_MIN, NIVEL_MAX = -5.0, 25.0  # descarta lecturas absurdas
 USER_AGENT = ("Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) "
-              "Chrome/124.0 Safari/537.36 NivelesPilar/1.0")
+              "Chrome/124.0 Safari/537.36 NivelesAlberdi/1.0")
 
 RE_FILA = re.compile(r"<tr\b[^>]*>(.*?)</tr>", re.S | re.I)
 RE_CELDA = re.compile(r"<td\b[^>]*>(.*?)</td>", re.S | re.I)

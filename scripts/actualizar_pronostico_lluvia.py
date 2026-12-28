@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Pronóstico de lluvia CHIRPS3-GEFS para la cuenca del río Paraguay hasta Pilar.
+"""Pronóstico de lluvia CHIRPS3-GEFS para la cuenca del río Paraguay (Alberdi).
 
 Lo corre el workflow de GitHub Actions cada 2 horas. Si la emisión del día ya está guardada, termina sin descargar nada.
 Cuando el Climate Hazards Center (UCSB) publica una emisión nueva (cerca de las 06:30 de Paraguay):
@@ -9,7 +9,7 @@ Cuando el Climate Hazards Center (UCSB) publica una emisión nueva (cerca de las
   3. Guarda:
      data/lluvia/grilla.png          16 días de lluvia + la máscara de la cuenca, en una sola imagen en grises
                                      (la página la colorea y la anima; mm = (valor / 5)²).
-     data/pronostico_lluvia.json     cifras para las pestañas (cuenca, Pilar, normal, fechas).
+     data/pronostico_lluvia.json     cifras para las pestañas (cuenca, Alberdi, normal, fechas).
      data/historial_pronostico.csv   una fila por emisión para la cuenca, 9 cuencas y 26 subcuencas (archivo).
 
 Uso:  python scripts/actualizar_pronostico_lluvia.py [--forzar] [--emision AAAA-MM-DD] [--fuente CARPETA_LOCAL]
@@ -34,7 +34,7 @@ from rasterio.errors import RasterioIOError
 from rasterio.windows import from_bounds
 
 BASE_URL = "https://data.chc.ucsb.edu/products/CHIRPS-GEFS/v3/"
-UA = "Mozilla/5.0 (compatible; niveles-pilar/2.0)"
+UA = "Mozilla/5.0 (compatible; niveles-alberdi/1.0)"
 N_DIAS = 16
 ACUMULADOS = [2, 3, 5, 7, 10, 15]
 VENTANAS_NORMAL = [5, 10, 15]
@@ -43,7 +43,7 @@ PAUSA_S = 1.0
 # Recuadro del mapa: la cuenca (-67,0 a -53,1 / -27,1 a -14,1), todo Paraguay y el sur hasta Uruguay.
 # La página no deja alejarse más allá de este recuadro (así el mapa siempre queda cubierto de lluvia).
 CAJA = (-69.50, -35.50, -50.50, -11.00)   # al sur llega hasta Uruguay
-PILAR = (-58.30, -26.86)
+ALBERDI = (-58.143, -26.187)
 ASUNCION = (-57.63, -25.28)
 RAIZ = Path(__file__).resolve().parent.parent
 
@@ -57,6 +57,19 @@ GDAL_ENV = dict(
 )
 
 
+class ServidorNoResponde(Exception):
+    """El servidor del CHC no contestó después de los reintentos. No es un error nuestro:
+    se avisa y se vuelve a intentar en la próxima corrida (2 horas)."""
+
+
+def aviso(msg):
+    """Mensaje amarillo en la pestaña Actions de GitHub (no marca el workflow como fallido)."""
+    print(f"::warning title=Pronóstico de lluvia::{msg}", flush=True)
+
+
+DIAS_AVISO_SIN_EMISION = 2  # si la última emisión guardada es más vieja que esto, se avisa
+
+
 class Fuente:
     """Servidor del CHC o, para pruebas, una carpeta local con la misma estructura."""
 
@@ -68,23 +81,23 @@ class Fuente:
             p = self.local / rel
             return sorted(x.name for x in p.iterdir()) if p.is_dir() else None
         req = urllib.request.Request(BASE_URL + rel, headers={"User-Agent": UA})
+        ultimo = None
         for intento in range(3):
             try:
                 with urllib.request.urlopen(req, timeout=60) as r:
                     html = r.read().decode("utf-8", "replace")
                 return sorted(set(re.findall(r'href="(c3g_[0-9.]+\.tif)"', html)))
             except urllib.error.HTTPError as e:
-                if e.code == 404:
+                if e.code == 404:  # la carpeta de esa emisión todavía no existe
                     return None
-                if e.code in (429, 500, 502, 503, 504) and intento < 2:
-                    time.sleep(30 * (intento + 1))
-                    continue
-                raise
-            except urllib.error.URLError:
-                if intento < 2:
-                    time.sleep(30 * (intento + 1))
-                    continue
-                raise
+                ultimo = f"HTTP {e.code}"
+            except (urllib.error.URLError, TimeoutError, ConnectionError, OSError) as e:
+                # sin respuesta, conexión cortada, tiempo agotado… (antes esto terminaba el workflow en rojo)
+                ultimo = f"{type(e).__name__}: {getattr(e, 'reason', e)}"
+            if intento < 2:
+                print(f"  el servidor del CHC no respondió ({ultimo}); reintento en {30 * (intento + 1)} s …", flush=True)
+                time.sleep(30 * (intento + 1))
+        raise ServidorNoResponde(ultimo)
 
     def raster(self, rel):
         return str(self.local / rel) if self.local else BASE_URL + rel
@@ -213,7 +226,7 @@ def procesar(fuente, emision, nombres, data_dir):
         col = int((lon - M.transform.c) / M.transform.a)
         fila = int((lat - M.transform.f) / M.transform.e)
         return [r1(float(dias[i, fila, col])) if np.isfinite(dias[i, fila, col]) else None for i in range(N_DIAS)]
-    pil = celda(*PILAR)
+    pil = celda(*ALBERDI)
 
     # Imagen de datos: 16 bandas de lluvia + 1 de máscara (255 dentro de la cuenca), apiladas verticalmente
     ny, nx = M.shape
@@ -233,9 +246,9 @@ def procesar(fuente, emision, nombres, data_dir):
         "grilla": {"archivo": "data/lluvia/grilla.png", "lon_oeste": round(lon0, 4), "lat_norte": round(lat0, 4),
                    "res": round(res, 6), "nx": nx, "ny": ny, "bandas": N_DIAS, "banda_mascara": N_DIAS,
                    "codificacion": "mm = (valor / 5)^2"},
-        "cuenca": {"nombre": "Cuenca del río Paraguay hasta Pilar",
+        "cuenca": {"nombre": "Cuenca del río Paraguay (hasta Pilar; incluye la de Alberdi)",
                    "area_km2": round(float(M.peso[M.m["cuenca"]].sum() * (res * 111.32) ** 2)), **bloque("cuenca")},
-        "pilar": {"lon": PILAR[0], "lat": PILAR[1], "diario": pil},
+        "alberdi": {"lon": ALBERDI[0], "lat": ALBERDI[1], "diario": pil},
         "paraguay": {"nombre": "Paraguay", **bloque("paraguay")},
         "asuncion": {"lon": ASUNCION[0], "lat": ASUNCION[1], "diario": celda(*ASUNCION)},
         "cuencas": [{"id": f["properties"]["id"], "nombre": f["properties"]["nombre"], **bloque(f["properties"]["id"])} for f in princ],
@@ -308,8 +321,15 @@ def main():
         print(f"Sin novedades: la emisión {ultima} ya está procesada.")
         return 0
 
+    sin_respuesta = False
     for emision in candidatas:
-        nombres = fuente.listar(rel_diaria(emision))
+        try:
+            nombres = fuente.listar(rel_diaria(emision))
+        except ServidorNoResponde as e:
+            aviso(f"El servidor del CHC (UCSB) no respondió al buscar la emisión {emision} ({e}). "
+                  "Se reintenta en la próxima corrida.")
+            sin_respuesta = True
+            break  # si no contesta para una fecha, tampoco va a contestar para la otra
         if not nombres or len([n for n in nombres if n.startswith("c3g_")]) < N_DIAS:
             print(f"Emisión {emision}: todavía no está completa en el servidor.")
             continue
@@ -335,6 +355,12 @@ def main():
 
     if ultima:
         print(f"Sin emisión nueva disponible; se mantiene la {ultima}.")
+        atraso = (datetime.now(timezone.utc).date() - date.fromisoformat(ultima)).days
+        if atraso > DIAS_AVISO_SIN_EMISION:
+            aviso(f"La última emisión guardada es del {ultima} ({atraso} días). "
+                  "El CHC no publicó emisiones nuevas desde entonces; la página sigue mostrando esa.")
+        return 0
+    if sin_respuesta:
         return 0
     print("ERROR: no se pudo obtener ninguna emisión.")
     return 2
