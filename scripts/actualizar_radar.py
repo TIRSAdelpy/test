@@ -11,12 +11,20 @@ Qué hace cada corrida:
        - guarda una imagen en falso color (R = VV, G = VH, B = VV − VH, en dB) y una
          máscara de agua (VV < −18 dB tras un filtro de 5×5 píxeles contra el moteado),
        - calcula el % y los km² del área con retorno bajo (compatible con agua).
-  4. Agrega una fila por pasada y área a historial_radar.csv y regenera indice.json,
+  4. Calcula el DESBORDE con el mismo criterio que el servicio Global Flood Monitoring de
+     Copernicus: se separa el agua habitual (máscara de referencia) del agua nueva.
+       - Agua habitual: píxeles con agua en al menos el 50 % de las pasadas tomadas con el
+         río en aguas medias o bajas (Alberdi <= 4,0 m, la mediana de la serie 1988-2026).
+       - Desborde: agua de la pasada que cae FUERA del agua habitual.
+     Se informa en km² y como % de la planicie que normalmente está seca.
+  5. Agrega una fila por pasada y área a historial_radar.csv y regenera indice.json,
      que es lo que lee la página. También anota el nivel DMH de Alberdi de ese día.
+  6. Carga histórica automática: si la serie empieza después de INICIO_HISTORICO, en cada
+     corrida también procesa pasadas más viejas (de la más nueva a la más vieja).
 
 Uso:
   python scripts/actualizar_radar.py                  # últimas 3 semanas
-  python scripts/actualizar_radar.py --desde 2025-01-01 --maximo 40   # carga histórica
+  python scripts/actualizar_radar.py --maximo 40      # más pasadas viejas por corrida
   python scripts/actualizar_radar.py --prueba carpeta  # sin internet, con escenas falsas
 
 Importante: un retorno bajo del radar es COMPATIBLE con agua, no es una clasificación
@@ -57,7 +65,14 @@ MARGEN_PX = 200
 ESCALAS_DB = {"vv": (-25.0, 0.0), "vh": (-32.0, -8.0), "ratio": (2.0, 16.0)}
 ZONA = timezone(timedelta(hours=-3))  # Paraguay, UTC−3 todo el año
 CAMPOS = ["id", "fecha_utc", "fecha_local", "plataforma", "orbita", "orbita_relativa",
-          "area", "pct_agua", "km2_agua", "km2_area", "pct_valido", "umbral_db", "nivel_alberdi_m"]
+          "area", "pct_agua", "km2_agua", "km2_area", "pct_valido", "umbral_db", "nivel_alberdi_m",
+          "km2_desborde", "pct_desborde"]
+INICIO_HISTORICO = date(2025, 1, 1)   # la serie se completa sola hacia atrás hasta esta fecha
+NIVEL_REFERENCIA_M = 4.0              # mediana de Alberdi 1988-2026: aguas medias o bajas
+FRACCION_REFERENCIA = 0.5             # agua habitual = agua en >= 50 % de esas pasadas
+MIN_PASADAS_REFERENCIA = 3
+COLOR_HABITUAL = (16, 52, 120, 215)   # azul profundo: río y lagunas habituales
+COLOR_DESBORDE = (0, 224, 255, 235)   # celeste intenso: agua fuera de lo habitual
 
 RAIZ = Path(__file__).resolve().parent.parent
 DIR = RAIZ / "data" / "radar"
@@ -238,12 +253,69 @@ def leer_historial():
 def escribir_historial(filas):
     filas.sort(key=lambda r: (r["fecha_utc"], r["area"]))
     with (DIR / "historial_radar.csv").open("w", encoding="utf-8", newline="") as f:
-        w = csv.DictWriter(f, CAMPOS)
+        w = csv.DictWriter(f, CAMPOS, restval="", extrasaction="ignore")
         w.writeheader()
         w.writerows(filas)
 
 
-def escribir_indice(filas, areas):
+# ───────────────────────── desborde ─────────────────────────
+def ruta_img(area, r, sufijo):
+    return DIR / "img" / area / (nombre_archivo(r["id"], r["fecha_utc"]) + sufijo)
+
+
+def mascara(path: Path):
+    return np.asarray(Image.open(path))[..., 3] > 0
+
+
+def calcular_desborde(filas, areas) -> dict:
+    """Máscara de agua habitual por área y desborde de cada pasada. Devuelve info de referencia."""
+    info = {}
+    for area, cfg in areas.items():
+        propias = [r for r in filas if r["area"] == area and ruta_img(area, r, "_agua.png").exists()]
+        refs = [r for r in propias if r.get("nivel_alberdi_m") not in ("", None)
+                and float(r["nivel_alberdi_m"]) <= NIVEL_REFERENCIA_M]
+        if not propias:
+            continue
+        forma = mascara(ruta_img(area, propias[0], "_agua.png")).shape
+        pila = [m for m in (mascara(ruta_img(area, r, "_agua.png")) for r in refs) if m.shape == forma]
+        km2 = float(propias[0]["km2_area"] or 0)
+        destino_ref = DIR / "img" / area / "referencia_agua.png"
+        if len(pila) < MIN_PASADAS_REFERENCIA:
+            info[area] = {"pasadas": len(pila), "lista": False}
+            for r in propias:
+                r["km2_desborde"] = r["pct_desborde"] = ""
+            continue
+        habitual = np.mean(pila, axis=0) >= FRACCION_REFERENCIA
+        capa = np.zeros(forma + (4,), np.uint8)
+        capa[habitual] = COLOR_HABITUAL
+        Image.fromarray(capa).save(destino_ref, "PNG")
+        frac_hab = habitual.mean()
+        seco = max(1 - frac_hab, 1e-6)
+        for r in propias:
+            m = mascara(ruta_img(area, r, "_agua.png"))
+            if m.shape != forma:
+                r["km2_desborde"] = r["pct_desborde"] = ""
+                continue
+            nuevo = m & ~habitual
+            r["km2_desborde"] = round(float(nuevo.mean() * km2), 3)
+            r["pct_desborde"] = round(float(nuevo.mean() / seco * 100), 2)
+            capa = np.zeros(forma + (4,), np.uint8)
+            capa[m & habitual] = COLOR_HABITUAL
+            capa[nuevo] = COLOR_DESBORDE
+            destino = ruta_img(area, r, "_desborde.png")
+            img = Image.fromarray(capa)
+            # solo se reescribe si cambió (evita commits enormes cuando nada cambió)
+            if destino.exists() and np.array_equal(np.asarray(Image.open(destino)), capa):
+                continue
+            img.save(destino, "PNG")
+        fechas = sorted(r["fecha_local"][:10] for r in refs)
+        info[area] = {"lista": True, "pasadas": len(pila), "desde": fechas[0], "hasta": fechas[-1],
+                      "km2_habitual": round(frac_hab * km2, 2), "km2_area": km2,
+                      "img": f"data/radar/img/{area}/referencia_agua.png"}
+    return info
+
+
+def escribir_indice(filas, areas, referencia):
     """indice.json: lo que lee la página. Solo pasadas con imagen."""
     pasadas = {}
     for r in filas:
@@ -256,18 +328,24 @@ def escribir_indice(filas, areas):
             "nivel_alberdi_m": float(r["nivel_alberdi_m"]) if r["nivel_alberdi_m"] else None,
             "areas": {}})
         clave = nombre_archivo(r["id"], r["fecha_utc"])
+        num = lambda k: float(r[k]) if r.get(k) not in ("", None) else None
         p["areas"][r["area"]] = {
-            "pct_agua": float(r["pct_agua"]), "km2_agua": float(r["km2_agua"]),
-            "pct_valido": float(r["pct_valido"]),
+            "pct_agua": num("pct_agua"), "km2_agua": num("km2_agua"),
+            "pct_valido": num("pct_valido"),
+            "km2_desborde": num("km2_desborde"), "pct_desborde": num("pct_desborde"),
             "img": f"data/radar/img/{r['area']}/{clave}.webp",
-            "agua": f"data/radar/img/{r['area']}/{clave}_agua.png"}
+            "agua": f"data/radar/img/{r['area']}/{clave}_agua.png",
+            "desborde": f"data/radar/img/{r['area']}/{clave}_desborde.png" if num("km2_desborde") is not None else None}
     indice = {
         "version": 1,
         "actualizado": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "fuente": "Copernicus Sentinel-1 GRD (ESA), vía Microsoft Planetary Computer",
         "umbral_agua_db": UMBRAL_AGUA_DB,
         "escalas_db": ESCALAS_DB,
-        "areas": {k: {"nombre": v["nombre"], "caja": v["caja"]} for k, v in areas.items()},
+        "areas": {k: {"nombre": v["nombre"], "caja": v["caja"], "vista": v.get("vista", v["caja"])}
+                  for k, v in areas.items()},
+        "referencia": {"criterio": f"agua en >= {int(FRACCION_REFERENCIA * 100)} % de las pasadas con "
+                                   f"Alberdi <= {NIVEL_REFERENCIA_M:.1f} m", **referencia},
         "pasadas": sorted(pasadas.values(), key=lambda p: p["fecha_utc"]),
     }
     (DIR / "indice.json").write_text(json.dumps(indice, ensure_ascii=False, indent=1) + "\n",
@@ -322,7 +400,7 @@ def procesar(item, areas, niveles, abrir_href, leer_xml):
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--desde", type=date.fromisoformat, default=None)
-    ap.add_argument("--maximo", type=int, default=12, help="pasadas nuevas por corrida")
+    ap.add_argument("--maximo", type=int, default=15, help="pasadas nuevas por corrida")
     ap.add_argument("--prueba", type=Path, default=None, help="carpeta con escenas falsas (sin internet)")
     a = ap.parse_args()
 
@@ -342,13 +420,26 @@ def main():
         e = max(v["caja"][2] for v in areas.values()); n = max(v["caja"][3] for v in areas.values())
         try:
             items = buscar([o, s, e, n], desde, hoy)
+            # carga histórica automática: completa hacia atrás hasta INICIO_HISTORICO
+            utiles = sorted(r["fecha_utc"][:10] for r in filas)
+            primera = date.fromisoformat(utiles[0]) if utiles else desde
+            if primera > INICIO_HISTORICO:
+                viejas = buscar([o, s, e, n], INICIO_HISTORICO, min(primera, desde))
+                viejas = [i for i in reversed(viejas) if i["id"] not in hechos]  # de nueva a vieja
+                print(f"Carga histórica: {len(viejas)} pasadas pendientes desde {INICIO_HISTORICO}.")
+                vistas = {i["id"] for i in items}
+                items = items + [i for i in viejas if i["id"] not in vistas]
         except Exception as e:  # el servicio caído no debe poner el workflow en rojo
             print(f"::warning::No se pudo consultar Planetary Computer: {e}")
             return 0
         abrir = firmar
         leer_xml = lambda h: pedir(firmar(h))
 
-    nuevos = [i for i in items if i["id"] not in hechos]
+    recientes = [i for i in items if i["id"] not in hechos]
+    # primero lo más reciente; después la carga histórica (ya viene de nueva a vieja)
+    nuevos = sorted([i for i in recientes if i["properties"]["datetime"] >= (hoy - timedelta(days=21)).isoformat()],
+                    key=lambda i: i["properties"]["datetime"], reverse=True) + \
+             [i for i in recientes if i["properties"]["datetime"] < (hoy - timedelta(days=21)).isoformat()]
     print(f"{len(items)} pasadas encontradas, {len(nuevos)} nuevas; se procesan hasta {a.maximo}.")
     procesadas = 0
     for item in nuevos[: a.maximo]:
@@ -366,10 +457,13 @@ def main():
                        "umbral_db": UMBRAL_AGUA_DB, "nivel_alberdi_m": ""}]
         filas += nuevas
         procesadas += 1
-    if procesadas:
+    # historial de una versión anterior, sin columnas de desborde: se calcula una vez
+    falta_desborde = any(r["area"] in areas and r.get("km2_desborde") is None for r in filas)
+    if procesadas or falta_desborde:
         DIR.mkdir(parents=True, exist_ok=True)
+        referencia = calcular_desborde(filas, areas)
         escribir_historial(filas)   # incluye las pasadas sin cobertura, para no reintentarlas
-        escribir_indice(filas, areas)
+        escribir_indice(filas, areas, referencia)
     print(f"Listo: {procesadas} pasadas procesadas.")
     return 0
 
