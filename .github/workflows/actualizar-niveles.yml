@@ -1,12 +1,14 @@
 name: Actualizar los niveles y el pronóstico de Alberdi
 on:
   schedule:
-    # 05:00 de Paraguay: corrida principal.
-    - cron: '0 5 * * *'
+    # La DMH carga las lecturas del día entre las 06:00 y las 09:00 de Paraguay
+    # (comprobado el 29/12/2026: a las 05:52 no estaban; a las 08:56, sí).
+    # Se consulta cada 15 minutos de 06:00 a 11:45. En cuanto aparece la lectura de hoy,
+    # las corridas siguientes terminan en segundos sin consultar nada.
+    - cron: '*/15 6-11 * * *'
       timezone: America/Asuncion
-    # 09:00 de respaldo: si a las 5 la DMH todavía no había cargado la lectura del día,
-    # esta la toma. Si no hay nada nuevo, no hace commit.
-    - cron: '0 9 * * *'
+    # Respaldo por si algún día la DMH publica muy tarde.
+    - cron: '0 14,18 * * *'
       timezone: America/Asuncion
   workflow_dispatch:
 permissions:
@@ -24,17 +26,33 @@ jobs:
         with:
           ref: main
           fetch-depth: 0
+      - name: ¿Ya está la lectura de hoy?
+        id: hoy
+        run: |
+          HOY=$(TZ=America/Asuncion date +%F)
+          if [ "${{ github.event_name }}" != "workflow_dispatch" ] && grep -q "^$HOY,alberdi," data/historial_dmh.csv; then
+            echo "La lectura de hoy ($HOY) ya está guardada. No hace falta consultar."
+            echo "listo=si" >> "$GITHUB_OUTPUT"
+          else
+            echo "listo=no" >> "$GITHUB_OUTPUT"
+          fi
       - uses: actions/setup-python@v6
+        if: steps.hoy.outputs.listo == 'no'
         with:
           python-version: '3.12'
-      - run: python -m pip install numpy==2.5.5
+      - if: steps.hoy.outputs.listo == 'no'
+        run: python -m pip install numpy==2.5.5
       - name: Consultar las estaciones y recalcular el pronóstico
+        if: steps.hoy.outputs.listo == 'no'
         run: |
           python scripts/actualizar_niveles_dmh.py
           python scripts/pronosticar_alberdi.py
+          python scripts/registrar_publicacion.py
       - name: Guardar los datos nuevos
+        if: steps.hoy.outputs.listo == 'no'
         run: |
-          git add -- data/niveles_dmh.json data/historial_dmh.csv data/pronostico_alberdi.json
+          git add -- data/niveles_dmh.json data/historial_dmh.csv data/pronostico_alberdi.json data/archivo_previsiones.csv
+          if [ -f data/publicacion_dmh.csv ]; then git add -- data/publicacion_dmh.csv; fi
           if git diff --cached --quiet; then exit 0; fi
           git -c 'user.name=github-actions[bot]' -c 'user.email=41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Actualizar niveles y pronóstico de Alberdi'
           for i in 1 2 3 4 5; do
