@@ -72,10 +72,15 @@
 </section>
 
 <section class="panel al-panel" id="verificacion" aria-labelledby="verTitle">
-<span class="kicker">Control de calidad · se recalcula todos los días</span>
+<div class="al-ver-head"><div><span class="kicker">Control de calidad · se actualiza con cada lectura de la DMH</span>
 <h2 id="verTitle">¿Cómo le viene yendo a la previsión?</h2>
-<p id="verTexto">El modelo se vuelve a correr como si fuera cada uno de los últimos 30 días y se compara con lo que realmente marcó la escala.</p>
-<div class="tablewrap"><table class="al-tabla" id="verTabla"><thead><tr><th scope="col">Plazo</th><th scope="col">Error medio<br><small>últimos 30 días</small></th><th scope="col">Se quedó corto (+) o se pasó (−)<br><small>últimos 30 días</small></th><th scope="col">Error medio<br><small>crecidas 1993–2026</small></th></tr></thead><tbody></tbody></table></div>
+<p class="al-sub">Lo que dijimos que iba a marcar la escala, frente a lo que después midió la DMH.</p></div>
+<div class="al-seg al-seg-claro" role="group" aria-label="Plazo de la previsión"><button type="button" data-plazo="1" aria-pressed="true">Previsto 1 día antes</button><button type="button" data-plazo="3" aria-pressed="false">3 días antes</button><button type="button" data-plazo="7" aria-pressed="false">7 días antes</button></div></div>
+<div class="al-ver-resumen" id="verResumen"></div>
+<div class="tablewrap"><table class="al-tabla al-ver" id="verTabla"><thead><tr><th scope="col">Día</th><th scope="col">Previsto<br><small id="verEmitido">emitido el día anterior</small></th><th scope="col">Rango P10–P90</th><th scope="col">Medido DMH</th><th scope="col">Diferencia<br><small>medido − previsto</small></th><th scope="col">¿En el rango?</th></tr></thead><tbody></tbody></table></div>
+<h3 class="al-ver-h3">Tendencia del error · últimos 30 días</h3>
+<div class="plot al-plot-bajo"><svg id="chartError" class="al-svg" role="img" aria-label="Diferencia entre lo medido y lo previsto en los últimos 30 días"></svg><div class="tip" id="tipError" hidden></div></div>
+<p class="hint">Barra hacia arriba: el río subió <b>más</b> de lo previsto. Hacia abajo: subió menos. La franja gris es el error típico de las crecidas 1993–2026 para ese plazo. <span id="verNotaRec"></span></p>
 </section>
 
 <section class="panel al-panel" id="evolucion">

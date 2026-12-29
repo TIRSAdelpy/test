@@ -11,7 +11,7 @@ Las estimaciones son experimentales y **no son alertas oficiales**.
 
 | Workflow | Cuándo | Qué hace | Archivos que escribe |
 |---|---|---|---|
-| `actualizar-niveles.yml` | 05:00 y 09:00 (Paraguay) | Lee la DMH (6 estaciones) y recalcula la previsión de Alberdi | `data/niveles_dmh.json`, `data/historial_dmh.csv`, `data/pronostico_alberdi.json` |
+| `actualizar-niveles.yml` | cada 15 min de 06:00 a 11:45, y 14:00 y 18:00 (Paraguay); se detiene en cuanto encuentra la lectura del día | Lee la DMH (6 estaciones), recalcula la previsión de Alberdi y anota a qué hora publicó la DMH | `data/niveles_dmh.json`, `data/historial_dmh.csv`, `data/pronostico_alberdi.json`, `data/archivo_previsiones.csv`, `data/publicacion_dmh.csv` |
 | `actualizar-radar.yml` | cada 6 horas | Busca pasadas nuevas de Sentinel-1 y genera imágenes y % de agua | `data/radar/` |
 | `actualizar-lluvia.yml` | cada 2 horas | Lluvia prevista CHIRPS-GEFS | `data/pronostico_lluvia.json`, `data/historial_pronostico.csv`, `data/lluvia/` |
 

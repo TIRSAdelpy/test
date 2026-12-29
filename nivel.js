@@ -11,7 +11,7 @@
  const $ = id => document.getElementById(id);
  const REFRESCO_MS = 15 * 60 * 1000;
  const RECORD_DEF = {nivel_m: 10.14, fecha: '1992-06-10'};
- let P = null, N = null, C = null, NIV = {}, periodo = 14;
+ let P = null, N = null, C = null, NIV = {}, periodo = 14, A = [], plazo = 1;
  const ocultos = new Set();
 
  const json = p => G.traer(p).then(r => r.ok ? r.json() : null).catch(() => null);
@@ -92,24 +92,74 @@
   nota.hidden = !fuera.length;
   if (fuera.length) nota.textContent = 'El cambio reciente de ' + fuera.join(', ') + ' queda fuera del rango que el modelo vio antes: la estimación extrapola.';
   $('archiveVerification').innerHTML = 'Al ' + G.fecha(pv[6].fecha) + ': entre <b>' + G.m2(pv[6].p10) + '</b> y <b>' + G.m2(pv[6].p90) + ' m</b>, con <b>' + G.m2(pv[6].p50) + ' m</b> como estimación central.';
-  verificacion();
+
  }
+ /* ---------- seguimiento: previsto vs. medido ---------- */
+ function leerArchivo(csv) {
+  const l = (csv || '').trim().split(/\r?\n/), cab = (l.shift() || '').split(',');
+  A = l.map(x => { const c = x.split(','), o = {}; cab.forEach((k, i) => o[k] = c[i]); return o; })
+   .filter(r => r.fecha_prevista && r.p50).map(r => ({...r, plazo: +r.plazo_dias, p10: +r.p10, p50: +r.p50, p90: +r.p90}));
+ }
+ const cm = v => (v > 0 ? '+' : v < 0 ? '−' : '') + G.n1(Math.abs(v)) + ' cm';
  function verificacion() {
-  const v = P.verificacion_30_dias, ref = (P.referencia_historica || {}).error_medio_cm || [];
-  if (!v) return;
-  $('verTabla').tBodies[0].innerHTML = v.map((x, i) => {
-   const malo = x.error_medio_cm != null && ref[i] != null && x.error_medio_cm > 1.5 * ref[i];
-   return '<tr><th scope="row">' + x.h + (x.h === 1 ? ' día' : ' días') + '</th><td' + (malo ? ' class="al-malo"' : '') + '>' + (x.error_medio_cm == null ? '–' : G.n1(x.error_medio_cm) + ' cm') +
-    '</td><td>' + (x.sesgo_cm == null ? '–' : (x.sesgo_cm > 0 ? '+' : x.sesgo_cm < 0 ? '−' : '') + G.n1(Math.abs(x.sesgo_cm)) + ' cm') + '</td><td>' + (ref[i] == null ? '–' : G.n1(ref[i]) + ' cm') + '</td></tr>';
-  }).join('');
-  const v7 = v[6], r7 = ref[6];
-  if (v7 && v7.error_medio_cm != null && r7) {
-   const k = v7.error_medio_cm / r7;
-   $('verTexto').innerHTML = 'El modelo se volvió a correr como si fuera cada uno de los últimos 30 días y se comparó con lo que marcó la escala. ' +
-    (k > 1.5 ? 'A 7 días, el error de este último mes (<b>' + G.n1(v7.error_medio_cm) + ' cm</b>) es <b>' + G.n1(k) + ' veces</b> el de las crecidas anteriores: esta crecida es más difícil de prever.'
-     : 'A 7 días, el error de este último mes (<b>' + G.n1(v7.error_medio_cm) + ' cm</b>) está en línea con el de las crecidas anteriores.');
-  }
+  const ref = ((P && P.referencia_historica) || {}).error_medio_cm || [];
   if (ref.length === 7) $('metodoErrores').textContent = G.n1(ref[0]) + ' cm a 1 día, ' + G.n1(ref[2]) + ' cm a 3 días y ' + G.n1(ref[6]) + ' cm a 7 días';
+  const u = ultima();
+  const filas = A.filter(r => r.plazo === plazo);
+  const por = {}; filas.forEach(r => { por[r.fecha_prevista] = r; });
+  const tb = $('verTabla').tBodies[0];
+  $('verEmitido').textContent = plazo === 1 ? 'emitido el día anterior' : 'emitido ' + plazo + ' días antes';
+  if (!filas.length || !u) {
+   tb.innerHTML = '<tr><td colspan="6" class="al-gris2">El registro empieza a llenarse con la próxima previsión.</td></tr>';
+   $('verResumen').innerHTML = ''; G.lienzo($('chartError')); return;
+  }
+  // fila pendiente: el próximo día que todavía no midió la DMH
+  const prox = G.sumar(u, 1), pend = por[prox];
+  let h = pend ? '<tr class="al-pend"><th scope="row">' + G.fecha(prox) + '</th><td class="p50">' + G.m2(pend.p50) + ' m</td><td>' + G.m2(pend.p10) + ' – ' + G.m2(pend.p90) + '</td><td colspan="3">Esperando la medición de la DMH</td></tr>' : '';
+  const medidos = [];
+  for (let d = u, k = 0; k < 60 && medidos.length < 30; d = G.sumar(d, -1), k++) {
+   const r = por[d];
+   if (r && NIV[d] != null) medidos.push({d, r, m: NIV[d], e: (NIV[d] - r.p50) * 100, ok: NIV[d] >= r.p10 - 1e-9 && NIV[d] <= r.p90 + 1e-9});
+  }
+  const ult7 = medidos.slice(0, 7);
+  h += ult7.map(x => {
+   const rec = x.r.origen === 'reconstruida';
+   return '<tr><th scope="row">' + G.fecha(x.d) + (rec ? '<sup title="Recalculada">*</sup>' : '') + '</th><td class="p50">' + G.m2(x.r.p50) + ' m</td><td>' + G.m2(x.r.p10) + ' – ' + G.m2(x.r.p90) +
+    '</td><td><b>' + G.m2(x.m) + ' m</b></td><td class="' + (Math.abs(x.e) > 1.5 * (ref[plazo - 1] || 99) ? 'al-malo' : '') + '">' + cm(x.e) + '</td><td>' + (x.ok ? '<span class="al-si">Sí</span>' : '<span class="al-no">No</span>') + '</td></tr>';
+  }).join('');
+  tb.innerHTML = h || '<tr><td colspan="6" class="al-gris2">Todavía no hay mediciones para comparar con este plazo.</td></tr>';
+  $('verNotaRec').textContent = medidos.some(x => x.r.origen === 'reconstruida') ? '* Recalculada: el registro empezó el 29/12/2026; las previsiones anteriores se recalcularon con los mismos datos que había ese día. Las barras recalculadas se ven más claras.' : '';
+  if (ult7.length) {
+   const mae = ult7.reduce((a, x) => a + Math.abs(x.e), 0) / ult7.length;
+   const ses = ult7.reduce((a, x) => a + x.e, 0) / ult7.length;
+   const dentro = ult7.filter(x => x.ok).length, r0 = ref[plazo - 1];
+   $('verResumen').innerHTML =
+    '<div class="al-kpi"><span>Error medio · últimos ' + ult7.length + ' días</span><strong>' + G.n1(mae) + ' cm</strong><small>' + (r0 ? 'en crecidas anteriores: ' + G.n1(r0) + ' cm' : '') + '</small></div>' +
+    '<div class="al-kpi"><span>Tendencia del error</span><strong>' + cm(ses) + '</strong><small>' + (Math.abs(ses) < 1 ? 'sin sesgo claro' : ses > 0 ? 'el río viene subiendo más de lo previsto' : 'el río viene subiendo menos de lo previsto') + '</small></div>' +
+    '<div class="al-kpi"><span>Dentro del rango P10–P90</span><strong>' + dentro + ' de ' + ult7.length + '</strong><small>lo esperable es 8 de cada 10</small></div>';
+  } else $('verResumen').innerHTML = '';
+  graficoError(medidos.slice().reverse(), ref[plazo - 1]);
+ }
+ function graficoError(xs, r0) {
+  const svg = $('chartError'), tip = $('tipError');
+  const {w, h} = G.lienzo(svg);
+  if (!xs.length) return;
+  const m = {l: 50, r: 10, t: 10, b: 24};
+  const lim = Math.max(5, Math.ceil(Math.max(r0 || 0, ...xs.map(x => Math.abs(x.e))) * 1.15 / 5) * 5);
+  const y = G.escala(-lim, lim, h - m.b, m.t);
+  const paso = (w - m.l - m.r) / xs.length, bw = Math.max(3, Math.min(22, paso * .62));
+  const g = G.el('g', {}, svg);
+  if (r0) G.el('rect', {x: m.l, y: y(r0), width: w - m.l - m.r, height: y(-r0) - y(r0), class: 'g-banda-ref'}, g);
+  G.ticks(-lim, lim, 4).forEach(t => { G.el('line', {x1: m.l, x2: w - m.r, y1: y(t), y2: y(t), class: t === 0 ? 'g-cero2' : 'g-rej'}, g); G.el('text', {x: m.l - 6, y: y(t) + 4, 'text-anchor': 'end', class: 'g-et'}, g).textContent = (t > 0 ? '+' : '') + t + ' cm'; });
+  const puntos = [];
+  const cada = Math.ceil(xs.length / Math.max(3, Math.floor((w - m.l) / 60)));
+  xs.forEach((x, i) => {
+   const cx = m.l + paso * (i + .5), y0 = y(0), y1 = y(x.e);
+   G.el('rect', {x: cx - bw / 2, y: Math.min(y0, y1), width: bw, height: Math.max(1, Math.abs(y1 - y0)), rx: 2, class: x.e >= 0 ? 'g-err-pos' : 'g-err-neg', opacity: x.r.origen === 'reconstruida' ? .55 : 1}, svg);
+   if (i % cada === 0 || i === xs.length - 1) G.el('text', {x: cx, y: h - 6, 'text-anchor': 'middle', class: 'g-et'}, g).textContent = G.fecha(x.d);
+   puntos.push({x: cx, y: y1, html: '<b>' + G.fecha(x.d, true) + '</b><span>Previsto ' + G.m2(x.r.p50) + ' m · medido ' + G.m2(x.m) + ' m</span><span>Diferencia ' + cm(x.e) + '</span>' + (x.r.origen === 'reconstruida' ? '<span>(recalculada)</span>' : '')});
+  });
+  G.tooltip(svg, tip, puntos);
  }
 
  /* ---------- gráfico de evolución ---------- */
@@ -214,6 +264,11 @@
  }
 
  /* ---------- botones y carga ---------- */
+ document.querySelectorAll('#verificacion [data-plazo]').forEach(b => b.onclick = () => {
+  plazo = +b.dataset.plazo;
+  document.querySelectorAll('#verificacion [data-plazo]').forEach(o => o.setAttribute('aria-pressed', o === b));
+  verificacion();
+ });
  document.querySelectorAll('#evolucion [data-period]').forEach(b => b.onclick = () => {
   periodo = +b.dataset.period;
   document.querySelectorAll('#evolucion [data-period]').forEach(o => o.setAttribute('aria-pressed', o === b));
@@ -226,10 +281,11 @@
  };
  function avisar(t) { const n = $('notice'); n.textContent = t; n.hidden = false; clearTimeout(avisar.t); avisar.t = setTimeout(() => n.hidden = true, 2600); }
 
- function todo() { portada(); tablas(); evolucion(); crecidas(); }
+ function todo() { portada(); tablas(); verificacion(); evolucion(); crecidas(); }
  function cargar() {
-  Promise.all([json('data/pronostico_alberdi.json'), json('data/niveles_dmh.json'), C ? Promise.resolve(C) : json('data/crecidas_alberdi.json'), texto('data/historial_dmh.csv')])
-   .then(([p, n, c, csv]) => {
+  Promise.all([json('data/pronostico_alberdi.json'), json('data/niveles_dmh.json'), C ? Promise.resolve(C) : json('data/crecidas_alberdi.json'), texto('data/historial_dmh.csv'), texto('data/archivo_previsiones.csv')])
+   .then(([p, n, c, csv, arch]) => {
+    leerArchivo(arch);
     if (validar(p)) P = p;
     N = n || N; if (c && !C) { C = c; chips(); }
     armarNiveles(csv);
@@ -238,7 +294,8 @@
  }
  G.alCambiarTamano($('chart'), evolucion);
  G.alCambiarTamano($('chartCrecidas'), crecidas);
- addEventListener('vista', e => { if (e.detail === 'nivel') requestAnimationFrame(() => { evolucion(); crecidas(); }); });
+ G.alCambiarTamano($('chartError'), verificacion);
+ addEventListener('vista', e => { if (e.detail === 'nivel') requestAnimationFrame(() => { evolucion(); crecidas(); verificacion(); }); });
  cargar();
  setInterval(cargar, REFRESCO_MS);
 })();
