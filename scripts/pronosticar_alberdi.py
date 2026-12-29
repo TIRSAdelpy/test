@@ -17,6 +17,10 @@ estaciones. Lo que cambia para Alberdi salió de la validación 1993-2026
 Además publica:
   * verificacion: cómo le fue al modelo en los últimos 30 días (error real, en vivo).
   * record: si el nivel actual o la previsión superan el máximo previo de la serie.
+  * data/archivo_previsiones.csv: cada previsión emitida (una fila por día previsto), para
+    compararla después con lo que midió la DMH. Si el archivo no existe, se arranca con los
+    últimos 30 días RECONSTRUIDOS (lo que el modelo habría dicho con los datos de ese día),
+    marcados como origen = reconstruida.
 
 Uso:  python scripts/pronosticar_alberdi.py [--data-dir data] [--hoy AAAA-MM-DD]
 Requiere solo NumPy.
@@ -133,6 +137,56 @@ def verificar(series, corte: date, rezago: int):
     return out
 
 
+CAMPOS_ARCHIVO = ["emitida_con_lectura_del", "fecha_prevista", "plazo_dias", "p10", "p50", "p90",
+                  "rezago", "origen"]
+DIAS_RECONSTRUIR = 30
+
+
+def filas_archivo(series, corte: date, origen: str):
+    """Previsión que el modelo emite con la lectura de 'corte' (solo datos <= corte)."""
+    alb = series[OBJETIVO]
+    for rezago in (0, 1):
+        p = proyectar(series, corte, rezago)
+        if p is None:
+            continue
+        out = []
+        for h, ((delta, _), (bajo, alto)) in enumerate(zip(p, FRANJAS), 1):
+            p50 = alb[corte] + delta
+            out.append({"emitida_con_lectura_del": corte.isoformat(),
+                        "fecha_prevista": (corte + h * DIA).isoformat(), "plazo_dias": h,
+                        "p10": f"{p50 + bajo:.3f}", "p50": f"{p50:.3f}", "p90": f"{p50 + alto:.3f}",
+                        "rezago": rezago, "origen": origen})
+        return out
+    return []
+
+
+def archivar(data_dir: Path, series, nuevo: dict) -> None:
+    """Guarda la previsión emitida en archivo_previsiones.csv (una sola por lectura base)."""
+    ruta = data_dir / "archivo_previsiones.csv"
+    filas = []
+    if ruta.exists():
+        with ruta.open(encoding="utf-8", newline="") as f:
+            filas = list(csv.DictReader(f))
+    else:
+        corte = date.fromisoformat(nuevo["corte"])
+        for i in range(DIAS_RECONSTRUIR, 0, -1):
+            t = corte - i * DIA
+            if t in series[OBJETIVO]:
+                filas += filas_archivo(series, t, "reconstruida")
+        print(f"Archivo de previsiones creado con {len(filas) // 7} días reconstruidos.")
+    filas = [r for r in filas if r["emitida_con_lectura_del"] != nuevo["corte"]]
+    for d in nuevo["prevision"]:
+        filas.append({"emitida_con_lectura_del": nuevo["corte"], "fecha_prevista": d["fecha"],
+                      "plazo_dias": (date.fromisoformat(d["fecha"]) - date.fromisoformat(nuevo["corte"])).days,
+                      "p10": f"{d['p10']:.3f}", "p50": f"{d['p50']:.3f}", "p90": f"{d['p90']:.3f}",
+                      "rezago": nuevo["rezago_estaciones_dias"], "origen": "publicada"})
+    filas.sort(key=lambda r: (r["emitida_con_lectura_del"], int(r["plazo_dias"])))
+    with ruta.open("w", encoding="utf-8", newline="") as f:
+        w = csv.DictWriter(f, CAMPOS_ARCHIVO)
+        w.writeheader()
+        w.writerows(filas)
+
+
 def calcular(series, hoy: date):
     alb = series[OBJETIVO]
     corte = max((d for d in alb if d <= hoy), default=None)
@@ -179,8 +233,11 @@ def generar(data_dir: Path, hoy: date) -> None:
         print("Faltan lecturas para una nueva emisión. Se conserva el último pronóstico.")
         return
     if nuevo == {k: v for k, v in anterior.items() if k != "emision"}:
+        if not (data_dir / "archivo_previsiones.csv").exists():
+            archivar(data_dir, series, anterior)
         print("La previsión no cambió.")
         return
+    archivar(data_dir, series, nuevo)
     nuevo["emision"] = hoy.isoformat()
     archivo.write_text(json.dumps(nuevo, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(f"Pronóstico emitido el {hoy}. Lectura base: {nuevo['corte']}.")
