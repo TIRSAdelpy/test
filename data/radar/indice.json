@@ -1,7 +1,7 @@
 {
  "version": 2,
  "metodo": 2,
- "actualizado": "2026-12-29T13:24:31Z",
+ "actualizado": "2026-12-29T19:20:33Z",
  "fuente": "Copernicus Sentinel-1 GRD (ESA), vía Microsoft Planetary Computer",
  "escalas_db": {
   "vv": [
@@ -48,12 +48,210 @@
  },
  "pasadas": [
   {
+   "id": "S1C_IW_GRDH_1SDV_20260527T091959_20260527T092024_007837_00FEF1",
+   "fecha_utc": "2026-05-27T09:20:11Z",
+   "fecha_local": "2026-05-27 06:20",
+   "plataforma": "S1C",
+   "orbita": "descendente",
+   "orbita_relativa": 141,
+   "nivel_alberdi_m": 4.93,
+   "areas": {
+    "distrito": {
+     "pct_agua": 4.74,
+     "km2_agua": 33.835,
+     "pct_valido": 100.0,
+     "umbral_db": -36.46,
+     "km2_desborde": 1.81,
+     "pct_desborde": 0.27,
+     "img": "data/radar/img/distrito/20260527_0920_S1C.webp",
+     "agua": "data/radar/img/distrito/20260527_0920_S1C_agua.png",
+     "desborde": "data/radar/img/distrito/20260527_0920_S1C_desborde.png"
+    }
+   }
+  },
+  {
+   "id": "S1D_IW_GRDH_1SDV_20260528T092009_20260528T092034_002982_0051FC",
+   "fecha_utc": "2026-05-28T09:20:21Z",
+   "fecha_local": "2026-05-28 06:20",
+   "plataforma": "S1D",
+   "orbita": "descendente",
+   "orbita_relativa": 141,
+   "nivel_alberdi_m": 4.9,
+   "areas": {
+    "distrito": {
+     "pct_agua": 4.83,
+     "km2_agua": 34.534,
+     "pct_valido": 100.0,
+     "umbral_db": -36.66,
+     "km2_desborde": 2.257,
+     "pct_desborde": 0.33,
+     "img": "data/radar/img/distrito/20260528_0920_S1D.webp",
+     "agua": "data/radar/img/distrito/20260528_0920_S1D_agua.png",
+     "desborde": "data/radar/img/distrito/20260528_0920_S1D_desborde.png"
+    }
+   }
+  },
+  {
+   "id": "S1C_IW_GRDH_1SDV_20260603T091159_20260603T091224_007939_01024F",
+   "fecha_utc": "2026-06-03T09:12:12Z",
+   "fecha_local": "2026-06-03 06:12",
+   "plataforma": "S1C",
+   "orbita": "descendente",
+   "orbita_relativa": 68,
+   "nivel_alberdi_m": 4.81,
+   "areas": {
+    "distrito": {
+     "pct_agua": 4.69,
+     "km2_agua": 33.513,
+     "pct_valido": 99.4,
+     "umbral_db": -39.2,
+     "km2_desborde": 1.387,
+     "pct_desborde": 0.2,
+     "img": "data/radar/img/distrito/20260603_0912_S1C.webp",
+     "agua": "data/radar/img/distrito/20260603_0912_S1C_agua.png",
+     "desborde": "data/radar/img/distrito/20260603_0912_S1C_desborde.png"
+    }
+   }
+  },
+  {
+   "id": "S1D_IW_GRDH_1SDV_20260604T091209_20260604T091234_003084_00555E",
+   "fecha_utc": "2026-06-04T09:12:22Z",
+   "fecha_local": "2026-06-04 06:12",
+   "plataforma": "S1D",
+   "orbita": "descendente",
+   "orbita_relativa": 68,
+   "nivel_alberdi_m": 4.77,
+   "areas": {
+    "distrito": {
+     "pct_agua": 4.65,
+     "km2_agua": 33.225,
+     "pct_valido": 99.5,
+     "umbral_db": -38.42,
+     "km2_desborde": 1.461,
+     "pct_desborde": 0.21,
+     "img": "data/radar/img/distrito/20260604_0912_S1D.webp",
+     "agua": "data/radar/img/distrito/20260604_0912_S1D_agua.png",
+     "desborde": "data/radar/img/distrito/20260604_0912_S1D_desborde.png"
+    }
+   }
+  },
+  {
+   "id": "S1C_IW_GRDH_1SDV_20260608T092000_20260608T092025_008012_0104BD",
+   "fecha_utc": "2026-06-08T09:20:12Z",
+   "fecha_local": "2026-06-08 06:20",
+   "plataforma": "S1C",
+   "orbita": "descendente",
+   "orbita_relativa": 141,
+   "nivel_alberdi_m": 4.62,
+   "areas": {
+    "distrito": {
+     "pct_agua": 4.88,
+     "km2_agua": 34.84,
+     "pct_valido": 100.0,
+     "umbral_db": -34.32,
+     "km2_desborde": 2.751,
+     "pct_desborde": 0.4,
+     "img": "data/radar/img/distrito/20260608_0920_S1C.webp",
+     "agua": "data/radar/img/distrito/20260608_0920_S1C_agua.png",
+     "desborde": "data/radar/img/distrito/20260608_0920_S1C_desborde.png"
+    }
+   }
+  },
+  {
+   "id": "S1D_IW_GRDH_1SDV_20260609T092010_20260609T092035_003157_0057D1",
+   "fecha_utc": "2026-06-09T09:20:22Z",
+   "fecha_local": "2026-06-09 06:20",
+   "plataforma": "S1D",
+   "orbita": "descendente",
+   "orbita_relativa": 141,
+   "nivel_alberdi_m": null,
+   "areas": {
+    "distrito": {
+     "pct_agua": 4.78,
+     "km2_agua": 34.163,
+     "pct_valido": 100.0,
+     "umbral_db": -36.27,
+     "km2_desborde": 2.184,
+     "pct_desborde": 0.32,
+     "img": "data/radar/img/distrito/20260609_0920_S1D.webp",
+     "agua": "data/radar/img/distrito/20260609_0920_S1D_agua.png",
+     "desborde": "data/radar/img/distrito/20260609_0920_S1D_desborde.png"
+    }
+   }
+  },
+  {
+   "id": "S1D_IW_GRDH_1SDV_20260616T091210_20260616T091235_003259_005B26",
+   "fecha_utc": "2026-06-16T09:12:22Z",
+   "fecha_local": "2026-06-16 06:12",
+   "plataforma": "S1D",
+   "orbita": "descendente",
+   "orbita_relativa": 68,
+   "nivel_alberdi_m": 4.4,
+   "areas": {
+    "distrito": {
+     "pct_agua": 4.68,
+     "km2_agua": 33.47,
+     "pct_valido": 99.5,
+     "umbral_db": -38.42,
+     "km2_desborde": 1.254,
+     "pct_desborde": 0.18,
+     "img": "data/radar/img/distrito/20260616_0912_S1D.webp",
+     "agua": "data/radar/img/distrito/20260616_0912_S1D_agua.png",
+     "desborde": "data/radar/img/distrito/20260616_0912_S1D_desborde.png"
+    }
+   }
+  },
+  {
+   "id": "S1D_IW_GRDH_1SDV_20260621T092011_20260621T092036_003332_005D87",
+   "fecha_utc": "2026-06-21T09:20:23Z",
+   "fecha_local": "2026-06-21 06:20",
+   "plataforma": "S1D",
+   "orbita": "descendente",
+   "orbita_relativa": 141,
+   "nivel_alberdi_m": 4.48,
+   "areas": {
+    "distrito": {
+     "pct_agua": 4.87,
+     "km2_agua": 34.8,
+     "pct_valido": 100.0,
+     "umbral_db": -36.46,
+     "km2_desborde": 3.023,
+     "pct_desborde": 0.44,
+     "img": "data/radar/img/distrito/20260621_0920_S1D.webp",
+     "agua": "data/radar/img/distrito/20260621_0920_S1D_agua.png",
+     "desborde": "data/radar/img/distrito/20260621_0920_S1D_desborde.png"
+    }
+   }
+  },
+  {
+   "id": "S1C_IW_GRDH_1SDV_20260627T091958_20260627T092023_008289_010655",
+   "fecha_utc": "2026-06-27T09:20:10Z",
+   "fecha_local": "2026-06-27 06:20",
+   "plataforma": "S1C",
+   "orbita": "descendente",
+   "orbita_relativa": 141,
+   "nivel_alberdi_m": 4.57,
+   "areas": {
+    "distrito": {
+     "pct_agua": 4.67,
+     "km2_agua": 33.365,
+     "pct_valido": 100.0,
+     "umbral_db": -38.22,
+     "km2_desborde": 1.685,
+     "pct_desborde": 0.25,
+     "img": "data/radar/img/distrito/20260627_0920_S1C.webp",
+     "agua": "data/radar/img/distrito/20260627_0920_S1C_agua.png",
+     "desborde": "data/radar/img/distrito/20260627_0920_S1C_desborde.png"
+    }
+   }
+  },
+  {
    "id": "S1C_IW_GRDH_1SDV_20260704T091158_20260704T091223_008391_0109A8",
    "fecha_utc": "2026-07-04T09:12:10Z",
    "fecha_local": "2026-07-04 06:12",
    "plataforma": "S1C",
    "orbita": "descendente",
-   "orbita_relativa": 68,
+   "orbita_relativa": "68",
    "nivel_alberdi_m": 4.63,
    "areas": {
     "distrito": {
@@ -75,7 +273,7 @@
    "fecha_local": "2026-07-09 06:20",
    "plataforma": "S1C",
    "orbita": "descendente",
-   "orbita_relativa": 141,
+   "orbita_relativa": "141",
    "nivel_alberdi_m": 4.69,
    "areas": {
     "distrito": {
@@ -97,7 +295,7 @@
    "fecha_local": "2026-07-16 06:12",
    "plataforma": "S1C",
    "orbita": "descendente",
-   "orbita_relativa": 68,
+   "orbita_relativa": "68",
    "nivel_alberdi_m": 4.44,
    "areas": {
     "distrito": {
@@ -119,7 +317,7 @@
    "fecha_local": "2026-07-21 06:20",
    "plataforma": "S1C",
    "orbita": "descendente",
-   "orbita_relativa": 141,
+   "orbita_relativa": "141",
    "nivel_alberdi_m": 4.14,
    "areas": {
     "distrito": {
@@ -141,7 +339,7 @@
    "fecha_local": "2026-07-28 06:12",
    "plataforma": "S1C",
    "orbita": "descendente",
-   "orbita_relativa": 68,
+   "orbita_relativa": "68",
    "nivel_alberdi_m": 3.95,
    "areas": {
     "distrito": {
@@ -163,7 +361,7 @@
    "fecha_local": "2026-08-02 06:20",
    "plataforma": "S1C",
    "orbita": "descendente",
-   "orbita_relativa": 141,
+   "orbita_relativa": "141",
    "nivel_alberdi_m": 3.74,
    "areas": {
     "distrito": {
@@ -185,7 +383,7 @@
    "fecha_local": "2026-08-09 06:12",
    "plataforma": "S1C",
    "orbita": "descendente",
-   "orbita_relativa": 68,
+   "orbita_relativa": "68",
    "nivel_alberdi_m": 3.38,
    "areas": {
     "distrito": {
@@ -207,7 +405,7 @@
    "fecha_local": "2026-08-14 06:20",
    "plataforma": "S1C",
    "orbita": "descendente",
-   "orbita_relativa": 141,
+   "orbita_relativa": "141",
    "nivel_alberdi_m": 3.22,
    "areas": {
     "distrito": {
@@ -229,7 +427,7 @@
    "fecha_local": "2026-08-21 06:12",
    "plataforma": "S1C",
    "orbita": "descendente",
-   "orbita_relativa": 68,
+   "orbita_relativa": "68",
    "nivel_alberdi_m": 2.96,
    "areas": {
     "distrito": {
@@ -251,7 +449,7 @@
    "fecha_local": "2026-08-26 06:20",
    "plataforma": "S1C",
    "orbita": "descendente",
-   "orbita_relativa": 141,
+   "orbita_relativa": "141",
    "nivel_alberdi_m": 2.76,
    "areas": {
     "distrito": {
