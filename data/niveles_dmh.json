@@ -1,6 +1,6 @@
 {
  "version": 1,
- "actualizado": "2026-12-30T09:47:50Z",
+ "actualizado": "2026-12-30T10:43:02Z",
  "fuente": "Dirección de Meteorología e Hidrología (DMH)",
  "fuente_url": "https://www.meteorologia.gov.py/nivel-rio/indexconvencional.php",
  "zona_horaria": "America/Asuncion",
@@ -12,8 +12,12 @@
    "codigo": "2000086255",
    "url": "https://www.meteorologia.gov.py/nivel-rio/vermas_convencional.php?code=2000086255",
    "estado": "ok",
-   "ultima_fecha": "2026-12-29",
+   "ultima_fecha": "2026-12-30",
    "mediciones": [
+    {
+     "fecha": "2026-12-30",
+     "nivel_m": 9.74
+    },
     {
      "fecha": "2026-12-29",
      "nivel_m": 9.61
@@ -41,10 +45,6 @@
     {
      "fecha": "2026-12-23",
      "nivel_m": 8.81
-    },
-    {
-     "fecha": "2026-12-22",
-     "nivel_m": 8.65
     }
    ],
    "error": null
@@ -56,8 +56,12 @@
    "codigo": "2000086218",
    "url": "https://www.meteorologia.gov.py/nivel-rio/vermas_convencional.php?code=2000086218",
    "estado": "ok",
-   "ultima_fecha": "2026-12-29",
+   "ultima_fecha": "2026-12-30",
    "mediciones": [
+    {
+     "fecha": "2026-12-30",
+     "nivel_m": 9.33
+    },
     {
      "fecha": "2026-12-29",
      "nivel_m": 9.29
@@ -85,10 +89,6 @@
     {
      "fecha": "2026-12-23",
      "nivel_m": 8.82
-    },
-    {
-     "fecha": "2026-12-22",
-     "nivel_m": 8.68
     }
    ],
    "error": null
@@ -100,8 +100,12 @@
    "codigo": "2000086254",
    "url": "https://www.meteorologia.gov.py/nivel-rio/vermas_convencional.php?code=2000086254",
    "estado": "ok",
-   "ultima_fecha": "2026-12-29",
+   "ultima_fecha": "2026-12-30",
    "mediciones": [
+    {
+     "fecha": "2026-12-30",
+     "nivel_m": 10.79
+    },
     {
      "fecha": "2026-12-29",
      "nivel_m": 10.68
@@ -129,10 +133,6 @@
     {
      "fecha": "2026-12-23",
      "nivel_m": 9.56
-    },
-    {
-     "fecha": "2026-12-22",
-     "nivel_m": 9.34
     }
    ],
    "error": null
@@ -144,8 +144,12 @@
    "codigo": "2000086258",
    "url": "https://www.meteorologia.gov.py/nivel-rio/vermas_convencional.php?code=2000086258",
    "estado": "ok",
-   "ultima_fecha": "2026-12-29",
+   "ultima_fecha": "2026-12-30",
    "mediciones": [
+    {
+     "fecha": "2026-12-30",
+     "nivel_m": 8.9
+    },
     {
      "fecha": "2026-12-29",
      "nivel_m": 8.9
@@ -173,10 +177,6 @@
     {
      "fecha": "2026-12-23",
      "nivel_m": 8.75
-    },
-    {
-     "fecha": "2026-12-22",
-     "nivel_m": 8.7
     }
    ],
    "error": null
