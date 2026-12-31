@@ -1,6 +1,6 @@
 {
  "version": 1,
- "actualizado": "2026-12-30T10:43:02Z",
+ "actualizado": "2026-12-31T09:48:13Z",
  "fuente": "Dirección de Meteorología e Hidrología (DMH)",
  "fuente_url": "https://www.meteorologia.gov.py/nivel-rio/indexconvencional.php",
  "zona_horaria": "America/Asuncion",
@@ -188,12 +188,17 @@
    "codigo": "2000086260",
    "url": "https://www.meteorologia.gov.py/nivel-rio/vermas_diario.php?code=2000086260",
    "estado": "ok",
-   "ultima_fecha": "2026-12-30",
+   "ultima_fecha": "2026-12-31",
    "mediciones": [
     {
+     "fecha": "2026-12-31",
+     "nivel_m": 5.43,
+     "precip_mm": 3.0
+    },
+    {
      "fecha": "2026-12-30",
-     "nivel_m": 5.45,
-     "precip_mm": 0.0
+     "nivel_m": 5.44,
+     "precip_mm": 16.9
     },
     {
      "fecha": "2026-12-29",
@@ -223,11 +228,6 @@
     {
      "fecha": "2026-12-24",
      "nivel_m": 5.79,
-     "precip_mm": 0.0
-    },
-    {
-     "fecha": "2026-12-23",
-     "nivel_m": 5.82,
      "precip_mm": 0.0
     }
    ],
