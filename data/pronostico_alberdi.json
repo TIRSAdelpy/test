@@ -1,11 +1,10 @@
 {
   "version": 1,
   "estacion": "alberdi",
-  "corte": "2026-12-30",
+  "corte": "2026-12-31",
   "rezago_estaciones_dias": 0,
-  "inicio_observaciones": "2026-11-30",
+  "inicio_observaciones": "2026-12-01",
   "observaciones": [
-    5.12,
     5.25,
     5.43,
     5.6,
@@ -35,56 +34,57 @@
     10.37,
     10.55,
     10.68,
-    10.79
+    10.79,
+    10.97
   ],
   "prevision": [
     {
-      "fecha": "2026-12-31",
-      "p10": 10.8769,
-      "p50": 10.89759,
-      "p90": 10.92963,
-      "fuera_del_ajuste": []
-    },
-    {
       "fecha": "2027-01-01",
-      "p10": 10.97103,
-      "p50": 11.0023,
-      "p90": 11.06888,
+      "p10": 11.04462,
+      "p50": 11.06531,
+      "p90": 11.09735,
       "fuera_del_ajuste": []
     },
     {
       "fecha": "2027-01-02",
-      "p10": 11.04759,
-      "p50": 11.09955,
-      "p90": 11.17769,
+      "p10": 11.12743,
+      "p50": 11.1587,
+      "p90": 11.22528,
       "fuera_del_ajuste": []
     },
     {
       "fecha": "2027-01-03",
-      "p10": 11.12198,
-      "p50": 11.18565,
-      "p90": 11.29404,
+      "p10": 11.19323,
+      "p50": 11.24519,
+      "p90": 11.32333,
       "fuera_del_ajuste": []
     },
     {
       "fecha": "2027-01-04",
-      "p10": 11.17994,
-      "p50": 11.26622,
-      "p90": 11.3843,
+      "p10": 11.27057,
+      "p50": 11.33424,
+      "p90": 11.44263,
       "fuera_del_ajuste": []
     },
     {
       "fecha": "2027-01-05",
-      "p10": 11.23417,
-      "p50": 11.33898,
-      "p90": 11.48768,
+      "p10": 11.32209,
+      "p50": 11.40837,
+      "p90": 11.52645,
       "fuera_del_ajuste": []
     },
     {
       "fecha": "2027-01-06",
-      "p10": 11.27011,
-      "p50": 11.40537,
-      "p90": 11.57803,
+      "p10": 11.37209,
+      "p50": 11.4769,
+      "p90": 11.6256,
+      "fuera_del_ajuste": []
+    },
+    {
+      "fecha": "2027-01-07",
+      "p10": 11.40345,
+      "p50": 11.53871,
+      "p90": 11.71137,
       "fuera_del_ajuste": []
     }
   ],
@@ -93,43 +93,43 @@
       "h": 1,
       "casos": 30,
       "error_medio_cm": 3.0,
-      "sesgo_cm": 0.3
+      "sesgo_cm": 0.8
     },
     {
       "h": 2,
       "casos": 29,
       "error_medio_cm": 5.4,
-      "sesgo_cm": 0.7
+      "sesgo_cm": 1.1
     },
     {
       "h": 3,
       "casos": 28,
-      "error_medio_cm": 8.8,
-      "sesgo_cm": 1.1
+      "error_medio_cm": 8.7,
+      "sesgo_cm": 1.5
     },
     {
       "h": 4,
       "casos": 27,
-      "error_medio_cm": 12.4,
-      "sesgo_cm": 1.3
+      "error_medio_cm": 12.2,
+      "sesgo_cm": 1.8
     },
     {
       "h": 5,
       "casos": 26,
       "error_medio_cm": 16.4,
-      "sesgo_cm": 1.4
+      "sesgo_cm": 2.4
     },
     {
       "h": 6,
       "casos": 25,
-      "error_medio_cm": 21.4,
-      "sesgo_cm": 2.0
+      "error_medio_cm": 20.8,
+      "sesgo_cm": 2.9
     },
     {
       "h": 7,
       "casos": 24,
-      "error_medio_cm": 26.8,
-      "sesgo_cm": 3.6
+      "error_medio_cm": 26.1,
+      "sesgo_cm": 4.4
     }
   ],
   "referencia_historica": {
@@ -148,10 +148,10 @@
   "record": {
     "nivel_m": 10.14,
     "fecha": "1992-06-10",
-    "maximo_serie_m": 10.79,
-    "fecha_maximo_serie": "2026-12-30",
+    "maximo_serie_m": 10.97,
+    "fecha_maximo_serie": "2026-12-31",
     "supera_hoy": true,
     "supera_p50": true
   },
-  "emision": "2026-12-30"
+  "emision": "2026-12-31"
 }
