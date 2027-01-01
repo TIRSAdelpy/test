@@ -23,6 +23,7 @@ fecha,estacion_id,estacion,nivel_m,precip_mm
 2026-12-29,alberdi,Alberdi,10.68,
 2026-12-30,alberdi,Alberdi,10.79,
 2026-12-31,alberdi,Alberdi,10.97,
+2027-01-01,alberdi,Alberdi,11.03,
 2026-12-08,asuncion,Asunción,5.50,
 2026-12-09,asuncion,Asunción,5.73,
 2026-12-10,asuncion,Asunción,5.87,
@@ -47,6 +48,7 @@ fecha,estacion_id,estacion,nivel_m,precip_mm
 2026-12-29,asuncion,Asunción,9.29,
 2026-12-30,asuncion,Asunción,9.33,
 2026-12-31,asuncion,Asunción,9.39,
+2027-01-01,asuncion,Asunción,9.41,
 2026-12-08,paso-de-patria,Paso de Patria,6.00,
 2026-12-09,paso-de-patria,Paso de Patria,5.90,
 2026-12-10,paso-de-patria,Paso de Patria,5.85,
@@ -71,6 +73,7 @@ fecha,estacion_id,estacion,nivel_m,precip_mm
 2026-12-29,paso-de-patria,Paso de Patria,8.90,
 2026-12-30,paso-de-patria,Paso de Patria,8.90,
 2026-12-31,paso-de-patria,Paso de Patria,8.88,
+2027-01-01,paso-de-patria,Paso de Patria,8.85,
 2026-12-08,pilar,Pilar,6.34,
 2026-12-09,pilar,Pilar,6.41,
 2026-12-10,pilar,Pilar,6.50,
@@ -95,6 +98,7 @@ fecha,estacion_id,estacion,nivel_m,precip_mm
 2026-12-29,pilar,Pilar,9.61,
 2026-12-30,pilar,Pilar,9.74,
 2026-12-31,pilar,Pilar,9.83,
+2027-01-01,pilar,Pilar,9.92,
 2026-12-07,pozo-hondo,Pozo Hondo,4.08,
 2026-12-08,pozo-hondo,Pozo Hondo,4.18,
 2026-12-09,pozo-hondo,Pozo Hondo,3.72,
@@ -118,6 +122,7 @@ fecha,estacion_id,estacion,nivel_m,precip_mm
 2026-12-28,pozo-hondo,Pozo Hondo,3.27,
 2026-12-29,pozo-hondo,Pozo Hondo,3.07,
 2026-12-31,pozo-hondo,Pozo Hondo,3.42,
+2027-01-01,pozo-hondo,Pozo Hondo,3.44,
 2026-11-22,villa-florida,Villa Florida,3.02,5.4
 2026-11-23,villa-florida,Villa Florida,3.16,0.0
 2026-11-24,villa-florida,Villa Florida,3.21,2.6
