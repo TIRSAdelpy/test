@@ -1,6 +1,6 @@
 {
  "version": 1,
- "actualizado": "2027-01-02T09:35:15Z",
+ "actualizado": "2027-01-02T11:04:22Z",
  "fuente": "Dirección de Meteorología e Hidrología (DMH)",
  "fuente_url": "https://www.meteorologia.gov.py/nivel-rio/indexconvencional.php",
  "zona_horaria": "America/Asuncion",
@@ -12,8 +12,12 @@
    "codigo": "2000086255",
    "url": "https://www.meteorologia.gov.py/nivel-rio/vermas_convencional.php?code=2000086255",
    "estado": "ok",
-   "ultima_fecha": "2027-01-01",
+   "ultima_fecha": "2027-01-02",
    "mediciones": [
+    {
+     "fecha": "2027-01-02",
+     "nivel_m": 9.98
+    },
     {
      "fecha": "2027-01-01",
      "nivel_m": 9.92
@@ -41,10 +45,6 @@
     {
      "fecha": "2026-12-26",
      "nivel_m": 9.25
-    },
-    {
-     "fecha": "2026-12-25",
-     "nivel_m": 9.12
     }
    ],
    "error": null
@@ -56,8 +56,12 @@
    "codigo": "2000086218",
    "url": "https://www.meteorologia.gov.py/nivel-rio/vermas_convencional.php?code=2000086218",
    "estado": "ok",
-   "ultima_fecha": "2027-01-01",
+   "ultima_fecha": "2027-01-02",
    "mediciones": [
+    {
+     "fecha": "2027-01-02",
+     "nivel_m": 9.44
+    },
     {
      "fecha": "2027-01-01",
      "nivel_m": 9.41
@@ -85,10 +89,6 @@
     {
      "fecha": "2026-12-26",
      "nivel_m": 9.09
-    },
-    {
-     "fecha": "2026-12-25",
-     "nivel_m": 9.01
     }
    ],
    "error": null
@@ -100,8 +100,12 @@
    "codigo": "2000086254",
    "url": "https://www.meteorologia.gov.py/nivel-rio/vermas_convencional.php?code=2000086254",
    "estado": "ok",
-   "ultima_fecha": "2027-01-01",
+   "ultima_fecha": "2027-01-02",
    "mediciones": [
+    {
+     "fecha": "2027-01-02",
+     "nivel_m": 11.1
+    },
     {
      "fecha": "2027-01-01",
      "nivel_m": 11.03
@@ -129,10 +133,6 @@
     {
      "fecha": "2026-12-26",
      "nivel_m": 10.14
-    },
-    {
-     "fecha": "2026-12-25",
-     "nivel_m": 9.97
     }
    ],
    "error": null
@@ -144,8 +144,12 @@
    "codigo": "2000086258",
    "url": "https://www.meteorologia.gov.py/nivel-rio/vermas_convencional.php?code=2000086258",
    "estado": "ok",
-   "ultima_fecha": "2027-01-01",
+   "ultima_fecha": "2027-01-02",
    "mediciones": [
+    {
+     "fecha": "2027-01-02",
+     "nivel_m": 8.76
+    },
     {
      "fecha": "2027-01-01",
      "nivel_m": 8.85
@@ -173,10 +177,6 @@
     {
      "fecha": "2026-12-26",
      "nivel_m": 8.75
-    },
-    {
-     "fecha": "2026-12-25",
-     "nivel_m": 8.72
     }
    ],
    "error": null
@@ -192,7 +192,7 @@
    "mediciones": [
     {
      "fecha": "2027-01-02",
-     "nivel_m": 5.33,
+     "nivel_m": 5.32,
      "precip_mm": 0.0
     },
     {
@@ -240,8 +240,12 @@
    "codigo": "2000086067",
    "url": "https://www.meteorologia.gov.py/nivel-rio/vermas_convencional.php?code=2000086067",
    "estado": "ok",
-   "ultima_fecha": "2027-01-01",
+   "ultima_fecha": "2027-01-02",
    "mediciones": [
+    {
+     "fecha": "2027-01-02",
+     "nivel_m": 3.44
+    },
     {
      "fecha": "2027-01-01",
      "nivel_m": 3.44
@@ -269,10 +273,6 @@
     {
      "fecha": "2026-12-25",
      "nivel_m": 3.07
-    },
-    {
-     "fecha": "2026-12-24",
-     "nivel_m": 3.06
     }
    ],
    "error": null
